@@ -76,6 +76,35 @@ The point: the CPSP decision is the rare procurement event with a clear, dated, 
 
 ---
 
+## ⚡ Latest Developments: August 14, 2026
+
+The four weeks after July 19 were the delivery window, and the ledger split: everything Canada had scheduled arrived on time, while both scheduled tests of American follow-through were missed.
+
+**🇨🇦 CONFIRMED: first GCAP observer (July 21).** Quadrilateral joint statement in London (Streeting, Crosetto, Koizumi, McGuinty): direct insight and privileged access, no decision-making role, no financial obligations, a path to "future participation." Explicitly separate from the F-35 review. The UK added a £708M BAE technology award July 22; the demonstrator enters final assembly for a first flight in early 2028.
+
+**🇨🇦 Telesat ESCP-P contract signed (July 31, announced August 4).** C$2.3B base, up to C$2.7B over 15 years, service from 2028; 69 additional Lightspeed satellites built by MDA Space in Montréal (fleet to 225, +44%); the Defence Investment Agency's first multi-billion-dollar definitive contract and the largest in Telesat's history.
+
+**🇨🇦 Fighter review, now a trade chip.** McGuinty (August 10) placed the F-35 review inside Canada-US trade negotiations ("the prime minister... will not be hurried") as Washington threatened 50% tariffs on ~$28B of Canadian goods effective August 19; the November window was not reaffirmed. Saab-CAE signed a Gripen training/sustainment MoU July 17.
+
+**🇨🇦 Submarines: Kiel planning phase.** Four-day trilateral planning event with the German, Norwegian, and Canadian navies in late July; formal contract negotiations "in the coming weeks" (TKMS, August 10); contract still targeted by end-2027, first four boats 2034.
+
+**🇨🇦 Latvia thickened.** Danish battalion transferred into the Canadian-led brigade (~August 12-14); a further €64M of Canadian infrastructure spending reported August 13; first NATO drone intercept in Latvian airspace August 14.
+
+**🇨🇦 Also:** Canada urged the UK to join the DSRB (July 22; HQ, capital, and leadership still unset); HMCS Corner Brook fired the SINKEX torpedo at RIMPAC; Op NANOOK-TUUGAALIK launched August 14. Verified negatives: no second Canadian SAFE award, no FFLIT or LUV signatures, no Canada-Germany SPA ministerial round yet (end-2026 target).
+
+**🇩🇪🇪🇺 The missed test.** The US export approval for Germany's Tomahawk purchase, committed for August, is absent from the public record as of August 14 (no State/DSCA notification; quantities classified, so a non-public route cannot be excluded). Germany's draft 2027 budget lifts defence to €109.7B (+32.7%). SAFE disbursed to Greece (July 23), Estonia (€351.6M, August 12) and Ukraine (€3.47B, August 3); the Omnibus reached political agreement July 31; the five flagship EU defence projects still await Council adoption.
+
+**🇺🇸 Washington: drawdown machinery and trade leverage.** Europe posture review formally launched July 28 (due ~December); US leadership of the Ukraine Defense Contact Group ended July 31; the House passed a $1.15T FY2027 NDAA; Trump ordered a halt to US trade with Spain August 7. Hormuz stayed effectively shut under a disputed truce; the Europe-led reopening mission never sailed. The Patriot licence for Ukraine was walked back by August 11; Sweden and Saab accelerated the Gripen pipeline instead (30 aircraft/year); FREYJA targets an interceptor by end-2026.
+
+**🇫🇷🇵🇱 Pledges into law and steel.** France's revised programming law (+€36B, €436B envelope) was validated by the Constitutional Council August 6. Poland signed Europe's biggest Apache hub with Boeing (August 11) and launched its first Miecznik frigate (August 12).
+
+**🇰🇷🇯🇵 Asia.** Hanwha Aerospace's record Q2 (July 31: first quarterly OP above KRW 1T; backlog ~KRW 38T on NATO-member orders) and a US shipbuilding pivot; Korea-NATO procurement talks still have no first round; KF-21 completed development. Japan's white paper (August 4) named China "an unprecedented and the greatest strategic challenge"; Japan-Canada dialogues ran in Ottawa July 31; Pitch Black 26 concluded August 7 with Canada embedded.
+
+> ### 🔑 Key Finding: The Delivery Window
+> Canada's scheduled items all delivered (GCAP observer, Telesat contract, Kiel planning, Danish battalion under Canadian command); both scheduled tests of American follow-through were missed (no public Tomahawk export approval, Patriot licence walked back). France converted its pledge into constitutional law in a month. Canada's exposure is now dated: the 50% tariff threat lands August 19 with the fighter review openly on the table. Next block's questions: the tariff deadline, the Tomahawk notification, the NSPA GlobalEye signature, and a second Canadian SAFE award.
+
+---
+
 ## ⚡ Latest Developments: July 19, 2026
 
 Eleven days on from Ankara, the summit's commitments began converting into contracts, coalitions, and, in one case, a crisis.
