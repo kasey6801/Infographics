@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>When Leaders Fall for Flattery: A Stakeholder Engagement Field Guide</title>
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+</script>
+<style>
+:root{
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --paper:#E9E1CF; --paper-2:#E1D8C2; --card:#F3EDDD;
+  --ink:#1C1A15; --ink-soft:#4A463C; --line:#C5BAA0;
+  --stamp-red:#B23A2E; --seal-green:#2E6149;
+  --shadow:0 2px 0 rgba(28,26,21,.14);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#17150F; --paper-2:#1F1B14; --card:#221E17;
+  --ink:#ECE3D0; --ink-soft:#B3AA96; --line:#403829;
+  --stamp-red:#E08A7C; --seal-green:#69B294;
+  --shadow:0 2px 0 rgba(0,0,0,.45);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);line-height:1.6;min-height:100vh;
+  background:radial-gradient(1100px 620px at 12% -8%, rgba(255,255,255,.55), transparent 60%),
+             radial-gradient(1000px 680px at 108% 112%, rgba(28,26,21,.10), transparent 60%),var(--paper);
+  padding:2.4rem 0 4rem;}
+[data-theme="dark"] body{background:radial-gradient(1100px 620px at 12% -8%, rgba(255,255,255,.04), transparent 60%),
+  radial-gradient(1000px 680px at 108% 112%, rgba(0,0,0,.35), transparent 60%),var(--paper);}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+#theme-toggle{position:fixed;top:14px;right:14px;z-index:50;font-family:var(--mono);font-size:.72rem;
+  letter-spacing:.08em;text-transform:uppercase;background:var(--card);color:var(--ink);
+  border:1.5px solid var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:.42rem .6rem;cursor:pointer;}
+#theme-toggle:hover{transform:translateY(-1px)}
+:focus-visible{outline:2px solid var(--stamp-red);outline-offset:2px}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--stamp-red);margin-bottom:.5rem;}
+h1{font-size:clamp(1.7rem,4.5vw,2.35rem);font-weight:900;letter-spacing:-.02em;line-height:1.12;margin-bottom:.6rem;}
+.meta{color:var(--ink-soft);font-size:.92rem;margin-bottom:1.6rem;max-width:68ch;}
+h2{font-size:1.15rem;font-weight:800;margin:2rem 0 .6rem;}
+h4{font-size:.95rem;font-weight:700;margin:.9rem 0 .25rem;}
+p{margin-bottom:.7rem;}
+ul{padding-left:1.25rem;margin-bottom:.8rem;}
+li{margin-bottom:.35rem;}
+strong{font-weight:700}
+a{color:var(--stamp-red)} a:hover{text-decoration:underline}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin:1rem 0 .4rem;}
+.tile{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;
+  box-shadow:var(--shadow);padding:.7rem .7rem;text-align:center;}
+.tile .num{font-size:1.7rem;font-weight:900;color:var(--stamp-red);line-height:1.1;}
+.tile .lbl{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-soft);margin-top:.3rem;}
+
+.glance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin:1rem 0;}
+.glance-card{background:var(--card);border:1.5px solid var(--ink);border-radius:8px;
+  box-shadow:var(--shadow);padding:.85rem 1rem;transition:transform .12s ease,box-shadow .12s ease;}
+.glance-card:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(28,26,21,.14);}
+[data-theme="dark"] .glance-card:hover{box-shadow:0 4px 0 rgba(0,0,0,.45);}
+.glance-card h4{margin:0 0 .3rem;font-size:.92rem;}
+.glance-card p{margin:0;font-size:.85rem;color:var(--ink-soft);}
+.glance-card .src{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;
+  text-transform:uppercase;color:var(--seal-green);margin-top:.45rem;}
+
+.callout{background:var(--paper-2);border-left:4px solid var(--seal-green);border-radius:0 6px 6px 0;
+  padding:.75rem 1rem;font-size:.9rem;margin:.9rem 0;}
+
+ol.steps{list-style:none;padding-left:0;margin:1rem 0;counter-reset:step;}
+ol.steps li{counter-increment:step;position:relative;padding-left:2.7rem;margin-bottom:1rem;}
+ol.steps li::before{content:counter(step);position:absolute;left:0;top:.1rem;width:1.75rem;height:1.75rem;
+  border-radius:50%;background:#B23A2E;color:#F3EDDD;font-family:var(--mono);font-weight:700;font-size:.85rem;
+  display:flex;align-items:center;justify-content:center;}
+ol.steps li b{display:block;font-weight:700;margin-bottom:.15rem;}
+ol.steps li p{font-size:.9rem;color:var(--ink-soft);margin-bottom:.2rem;}
+ol.steps li .src{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--seal-green);}
+
+footer{margin-top:2.2rem;border-top:1.5px solid var(--ink);padding-top:1.1rem;}
+.refs p{padding-left:2.2rem;text-indent:-2.2rem;margin-bottom:.55rem;font-size:.9rem;}
+.cite{color:var(--ink-soft);font-size:.85rem;}
+.license{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink-soft);margin-top:1rem;}
+
+@media print{
+  #theme-toggle{display:none}
+}
+</style>
+</head>
+<body>
+<button id="theme-toggle" aria-label="Toggle dark mode">🌙 Dark</button>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Field guide &middot; 2026-08-02 &middot; <span style="text-transform:none">v1.0</span></p>
+  <h1>When Leaders Fall for Flattery</h1>
+  <p class="meta">
+    What peer-reviewed research on flattery means for stakeholder engagement in portfolio, program, and project work.<br>
+    <strong>Primary source:</strong> Rogers, Sezer, and Klein (2023), <em>Journal of Personality and Social Psychology</em>, 125(6): seven studies plus six supplementary studies, N = 4,612. Article: <a href="https://doi.org/10.1037/pspi0000433" target="_blank" rel="noopener">doi.org/10.1037/pspi0000433</a> &middot; Open data and materials: <a href="https://osf.io/wuc5k" target="_blank" rel="noopener">osf.io/wuc5k</a><br>
+    <strong>Guide prepared:</strong> 2026-08-02
+  </p>
+</header>
+
+<!-- ================= WHY ================= -->
+<h2 id="why">Why this matters for stakeholder engagement</h2>
+<p>
+Project, program, and portfolio managers control access to things people want: priority, budget, staffing, recognition, and a good word with the sponsor. That makes them frequent targets of ingratiation from vendors, team members, and stakeholders seeking favorable treatment. It also makes them frequent observers, watching sponsors and executives respond to the same tactics.
+</p>
+<p>
+This research shows that how a leader visibly responds to flattery is social information for the entire stakeholder network. Granting a favor to a flatterer does not just affect the flatterer; it changes how everyone watching judges the leader's competence, how committed they stay to the relationship, and how fair they believe the whole organization to be.
+</p>
+<div class="tiles">
+  <div class="tile"><div class="num">69%</div><div class="lbl">Watched their leader be flattered</div></div>
+  <div class="tile"><div class="num">39%</div><div class="lbl">Of those saw favors granted</div></div>
+  <div class="tile"><div class="num">4,612</div><div class="lbl">Participants across 13 studies</div></div>
+  <div class="tile"><div class="num">.42-.95</div><div class="lbl">Naivete effect sizes (Cohen's d)</div></div>
+</div>
+
+<!-- ================= EXECUTIVE SUMMARY ================= -->
+<h2 id="summary">Executive summary</h2>
+<p>
+Flattery is one of the oldest influence tactics and it usually pays off for the flatterer: better evaluations, favorable treatment, faster advancement. This research asked what it costs the target. Across seven studies and six supplementary studies, leaders who were observed granting favors to flatterers were judged to have naively "fallen for flattery": too gullible to see the self-interested motive behind the compliments.
+</p>
+<p>
+That single attribution did the damage. Observers rated favor-granting leaders as less competent, reported less commitment to working with them (including measurably withdrawing from future work), and judged the surrounding organization as less fair in how it allocates rewards. Established leaders received no offsetting warmth benefit; only strangers and brand-new leaders gained any. Refusing the favor protected the leader's standing, and refusing while visibly recognizing the flatterer's motive protected it best.
+</p>
+<div class="callout">
+The audience that matters is not the flatterer. It is everyone else watching how you respond.
+</div>
+
+<!-- ================= KEY POINTS ================= -->
+<h2 id="findings">Key points</h2>
+<div class="glance-grid">
+  <div class="glance-card">
+    <h4>Flattery of leaders is routine</h4>
+    <p>69 percent of surveyed working professionals had watched their leader receive flattery, and 39 percent of those saw it rewarded with favors: raises, bonuses, promotion help, or special benefits.</p>
+    <span class="src">Pilot study</span>
+  </div>
+  <div class="glance-card">
+    <h4>Rewarding flattery reads as naive</h4>
+    <p>Granting a favor after flattery raised observers' ratings of the leader as naive, gullible, and unaware (d = .42 to .95). Refusing the same request did not.</p>
+    <span class="src">Studies 1, 2, and throughout</span>
+  </div>
+  <div class="glance-card">
+    <h4>Naivete is the engine of the damage</h4>
+    <p>Mediation analyses show perceived naivete carries the effect: it lowers perceived competence, reduces commitment to the leader, and drags down judgments of organizational fairness.</p>
+    <span class="src">Mediation results, Studies 1-3</span>
+  </div>
+  <div class="glance-card">
+    <h4>The attribution is unique to flattery</h4>
+    <p>Nepotism damaged reputation and fairness too, but only flattery made the leader look naive. Merit-justified favors carried no penalty on any measure.</p>
+    <span class="src">Study 4</span>
+  </div>
+  <div class="glance-card">
+    <h4>Tenure removes the upside</h4>
+    <p>New or unfamiliar leaders gained a small warmth bump from granting favors. Established leaders, judged inside a real relationship, gained nothing and paid the same costs.</p>
+    <span class="src">Studies 1-3, Supplementary Study 5</span>
+  </div>
+  <div class="glance-card">
+    <h4>Excessive flattery magnifies costs</h4>
+    <p>Fawning compliments, whether about work or appearance, made favor-granting look worse than rewarding merited recognition or ordinary pleasantries.</p>
+    <span class="src">Study 5</span>
+  </div>
+  <div class="glance-card">
+    <h4>Harmed observers withdraw</h4>
+    <p>When the favor damaged the observer's own outcomes, judgments hardened and behavior followed: participants signed up for less future work with the favor-granting evaluator.</p>
+    <span class="src">Study 6</span>
+  </div>
+  <div class="glance-card">
+    <h4>Words need matching behavior</h4>
+    <p>Claiming awareness of the flatterer's motives helped only when the leader also refused the favor. Granting it while sounding savvy saved nothing.</p>
+    <span class="src">Study 7</span>
+  </div>
+</div>
+
+<!-- ================= MITIGATION ================= -->
+<h2 id="mitigation">Mitigation strategies</h2>
+<p>
+The negative impacts documented above (lost credibility, weakened stakeholder commitment, eroded fairness perceptions) are avoidable. Each strategy below is tied to the evidence.
+</p>
+<ol class="steps">
+  <li>
+    <b>Refuse unmeritocratic favors, gracefully</b>
+    <p>Refusal was the strongest reputational protection in every study. Decline requests that ride on compliments rather than merit, and preserve the relationship by acknowledging the person without paying for the praise.</p>
+    <span class="src">Studies 1-7</span>
+  </li>
+  <li>
+    <b>Name the dynamic while refusing</b>
+    <p>Leaders who signaled they understood why they were being flattered, and still refused, appeared least naive and most competent. A light observation to a colleague is enough to register awareness.</p>
+    <span class="src">Study 7</span>
+  </li>
+  <li>
+    <b>Anchor decisions to visible merit criteria</b>
+    <p>Merit-justified favors carried no naivete, commitment, or fairness penalty and could even increase warmth. Publish prioritization criteria, tie resource and escalation decisions to them, and make the rationale observable to the people not in the room.</p>
+    <span class="src">Study 4</span>
+  </li>
+  <li>
+    <b>Run the observer test</b>
+    <p>Before granting a stakeholder request, ask how the decision would read to a team member watching from the next desk. The authors propose this as the practical replacement for the front-page-of-the-newspaper test.</p>
+    <span class="src">Practical implications</span>
+  </li>
+  <li>
+    <b>Expect the pull and pre-commit</b>
+    <p>Reciprocity, indebtedness, and the discomfort of refusing are what make flattery work on its target. Deciding criteria before the conversation takes the decision out of the flattered moment.</p>
+    <span class="src">Theory: why recipients reward flatterers</span>
+  </li>
+  <li>
+    <b>Treat responses as governance signals</b>
+    <p>Every visible response to ingratiation tells the portfolio who gets resources and why. Consistent merit-based responses compound into perceived organizational fairness, which the studies link directly to stakeholder commitment.</p>
+    <span class="src">Organizational consequences, Studies 2-4</span>
+  </li>
+</ol>
+
+<!-- ================= REFERENCES ================= -->
+<footer>
+<h2 id="references" style="margin-top:0">References</h2>
+<div class="refs">
+<p>Rogers, B. A., Sezer, O., &amp; Klein, N. (2023). Too na&iuml;ve to lead: When leaders fall for flattery. <em>Journal of Personality and Social Psychology, 125</em>(6), 1394-1419. <a href="https://doi.org/10.1037/pspi0000433" target="_blank" rel="noopener">https://doi.org/10.1037/pspi0000433</a> (The primary source: all findings above.)</p>
+<p>Rogers, B. A., Sezer, O., &amp; Klein, N. (2023). <em>Too na&iuml;ve to lead: Data, syntax, and materials</em> [Data set]. OSF. <a href="https://osf.io/wuc5k" target="_blank" rel="noopener">https://osf.io/wuc5k</a> (Open materials for the pilot, Studies 1-7, and Supplementary Studies 1-6.)</p>
+<p>Barasch, A., Levine, E. E., &amp; Schweitzer, M. E. (2016). Bliss is ignorance: How the magnitude of expressed happiness influences perceived naivet&eacute; and interpersonal exploitation. <em>Organizational Behavior and Human Decision Processes, 137</em>, 184-206. <a href="https://doi.org/10.1016/j.obhdp.2016.05.006" target="_blank" rel="noopener">https://doi.org/10.1016/j.obhdp.2016.05.006</a> (Source of the naivete measure used across the studies.)</p>
+<p>Chan, E., &amp; Sengupta, J. (2010). Insincere flattery actually works: A dual attitudes perspective. <em>Journal of Marketing Research, 47</em>(1), 122-133. <a href="https://doi.org/10.1509/jmkr.47.1.122" target="_blank" rel="noopener">https://doi.org/10.1509/jmkr.47.1.122</a> (Why flattery works on its target even when insincere.)</p>
+<p>Cialdini, R. B., &amp; Goldstein, N. J. (2004). Social influence: Compliance and conformity. <em>Annual Review of Psychology, 55</em>(1), 591-621. <a href="https://doi.org/10.1146/annurev.psych.55.090902.142015" target="_blank" rel="noopener">https://doi.org/10.1146/annurev.psych.55.090902.142015</a> (The social influence framework behind observer inferences.)</p>
+<p>Colquitt, J. A. (2001). On the dimensionality of organizational justice: A construct validation of a measure. <em>Journal of Applied Psychology, 86</em>(3), 386-400. <a href="https://doi.org/10.1037/0021-9010.86.3.386" target="_blank" rel="noopener">https://doi.org/10.1037/0021-9010.86.3.386</a> (The fairness measures behind the organizational consequences.)</p>
+<p>Fiske, S. T., Cuddy, A. J. C., &amp; Glick, P. (2007). Universal dimensions of social cognition: Warmth and competence. <em>Trends in Cognitive Sciences, 11</em>(2), 77-83. <a href="https://doi.org/10.1016/j.tics.2006.11.005" target="_blank" rel="noopener">https://doi.org/10.1016/j.tics.2006.11.005</a> (The warmth and competence dimensions used to measure reputation.)</p>
+<p>Foulk, T. A., &amp; Long, D. M. (2016). Impressed by impression management: Newcomer reactions to ingratiated supervisors. <em>Journal of Applied Psychology, 101</em>(10), 1487-1497. <a href="https://doi.org/10.1037/apl0000146" target="_blank" rel="noopener">https://doi.org/10.1037/apl0000146</a> (Why newcomers judge favor-granting leaders differently.)</p>
+<p>Gordon, R. A. (1996). Impact of ingratiation on judgments and evaluations: A meta-analytic investigation. <em>Journal of Personality and Social Psychology, 71</em>(1), 54-70. <a href="https://doi.org/10.1037/0022-3514.71.1.54" target="_blank" rel="noopener">https://doi.org/10.1037/0022-3514.71.1.54</a> (Meta-analysis: ingratiation pays for the ingratiator.)</p>
+<p>Park, S. H., Westphal, J. D., &amp; Stern, I. (2011). Set up for a fall: The insidious effects of flattery and opinion conformity toward corporate leaders. <em>Administrative Science Quarterly, 56</em>(2), 257-302. <a href="https://doi.org/10.1177/0001839211429102" target="_blank" rel="noopener">https://doi.org/10.1177/0001839211429102</a> (How flattery distorts executive judgment.)</p>
+<p>Vonk, R. (1998). The slime effect: Suspicion and dislike of likeable behavior toward superiors. <em>Journal of Personality and Social Psychology, 74</em>(4), 849-864. <a href="https://doi.org/10.1037/0022-3514.74.4.849" target="_blank" rel="noopener">https://doi.org/10.1037/0022-3514.74.4.849</a> (Observers' cynicism toward upward ingratiation.)</p>
+<p>Vonk, R. (2002). Self-serving interpretations of flattery: Why ingratiation works. <em>Journal of Personality and Social Psychology, 82</em>(4), 515-526. <a href="https://doi.org/10.1037/0022-3514.82.4.515" target="_blank" rel="noopener">https://doi.org/10.1037/0022-3514.82.4.515</a> (Why recipients believe the compliments.)</p>
+<p>Westphal, J. D., &amp; Stern, I. (2006). The other pathway to the boardroom: Interpersonal influence behavior as a substitute for elite credentials. <em>Administrative Science Quarterly, 51</em>(2), 169-204. <a href="https://doi.org/10.2189/asqu.51.2.169" target="_blank" rel="noopener">https://doi.org/10.2189/asqu.51.2.169</a> (Flattery's payoff at the board level.)</p>
+</div>
+<p class="cite">
+Note: Findings, statistics, and study anchors are drawn from the published article (Rogers, Sezer, &amp; Klein, 2023); stakeholder engagement framing and the mitigation playbook are this guide's application of the authors' practical implications to portfolio, program, and project work. This guide is for personal reference and is not a substitute for the source.
+</p>
+<p class="license">Released under the <a href="https://github.com/kasey6801/Infographics/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme-toggle');
+  function label(){btn.textContent=root.getAttribute('data-theme')==='dark'?'☀️ Light':'🌙 Dark';}
+  label();
+  btn.addEventListener('click',function(){
+    if(root.getAttribute('data-theme')==='dark'){root.removeAttribute('data-theme');try{localStorage.setItem('theme','light');}catch(e){}}
+    else{root.setAttribute('data-theme','dark');try{localStorage.setItem('theme','dark');}catch(e){}}
+    label();
+  });
+})();
+</script>
+</body>
+</html>

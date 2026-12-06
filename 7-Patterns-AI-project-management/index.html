@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>The Seven Patterns of AI: A Field Guide for Project Managers</title>
+<script>
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+</script>
+<style>
+:root{
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --paper:#E9E1CF; --paper-2:#E1D8C2; --card:#F3EDDD;
+  --ink:#1C1A15; --ink-soft:#4A463C; --line:#C5BAA0;
+  --stamp-red:#B23A2E; --seal-green:#2E6149;
+  --shadow:0 2px 0 rgba(28,26,21,.14);
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#17150F; --paper-2:#1F1B14; --card:#221E17;
+  --ink:#ECE3D0; --ink-soft:#B3AA96; --line:#403829;
+  --stamp-red:#E08A7C; --seal-green:#69B294;
+  --shadow:0 2px 0 rgba(0,0,0,.45);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--sans);color:var(--ink);line-height:1.6;min-height:100vh;
+  background:radial-gradient(1100px 620px at 12% -8%, rgba(255,255,255,.55), transparent 60%),
+             radial-gradient(1000px 680px at 108% 112%, rgba(28,26,21,.10), transparent 60%),var(--paper);
+  padding:2.4rem 0 4rem;}
+[data-theme="dark"] body{background:radial-gradient(1100px 620px at 12% -8%, rgba(255,255,255,.04), transparent 60%),
+  radial-gradient(1000px 680px at 108% 112%, rgba(0,0,0,.35), transparent 60%),var(--paper);}
+.wrap{max-width:760px;margin:0 auto;padding:0 22px}
+#theme-toggle{position:fixed;top:14px;right:14px;z-index:50;font-family:var(--mono);font-size:.72rem;
+  letter-spacing:.08em;text-transform:uppercase;background:var(--card);color:var(--ink);
+  border:1.5px solid var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:.42rem .6rem;cursor:pointer;}
+#theme-toggle:hover{transform:translateY(-1px)}
+:focus-visible{outline:2px solid var(--stamp-red);outline-offset:2px}
+.eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--stamp-red);margin-bottom:.5rem;}
+h1{font-size:clamp(1.7rem,4.5vw,2.35rem);font-weight:900;letter-spacing:-.02em;line-height:1.12;margin-bottom:.6rem;}
+.meta{color:var(--ink-soft);font-size:.92rem;margin-bottom:1.6rem;max-width:68ch;}
+h2{font-size:1.15rem;font-weight:800;margin:2rem 0 .6rem;}
+h3{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--ink-soft);margin:1.15rem 0 .45rem;}
+h4{font-size:.95rem;font-weight:700;margin:.9rem 0 .25rem;}
+p{margin-bottom:.7rem;}
+ul{padding-left:1.25rem;margin-bottom:.8rem;}
+li{margin-bottom:.35rem;}
+strong{font-weight:700}
+a{color:var(--stamp-red)} a:hover{text-decoration:underline}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin:1rem 0 .4rem;}
+.tile{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;
+  box-shadow:var(--shadow);padding:.7rem .7rem;text-align:center;}
+.tile .num{font-size:1.7rem;font-weight:900;color:var(--stamp-red);line-height:1.1;}
+.tile .lbl{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink-soft);margin-top:.3rem;}
+
+.glance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin:1rem 0;}
+.glance-card{background:var(--card);border:1.5px solid var(--ink);border-radius:8px;
+  box-shadow:var(--shadow);padding:.85rem 1rem;transition:transform .12s ease,box-shadow .12s ease;}
+.glance-card:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(28,26,21,.14);}
+[data-theme="dark"] .glance-card:hover{box-shadow:0 4px 0 rgba(0,0,0,.45);}
+.glance-card h4{margin:0 0 .3rem;font-size:.92rem;}
+.glance-card p{margin:0;font-size:.85rem;color:var(--ink-soft);}
+
+details{background:var(--card);border:1.5px solid var(--ink);border-radius:8px;
+  box-shadow:var(--shadow);margin:0 0 .9rem;padding:0 1.3rem;overflow:hidden;}
+details[open]{padding-bottom:1.1rem;}
+details>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:.6rem;
+  margin:0 -1.3rem;padding:.85rem 1.3rem;font-family:var(--mono);font-size:.85rem;font-weight:700;
+  letter-spacing:.04em;background:var(--paper-2);}
+details>summary::-webkit-details-marker{display:none}
+details>summary:hover{color:var(--stamp-red)}
+details>summary .chev{color:var(--stamp-red);font-size:.75rem;transition:transform .16s ease;flex:none;}
+details[open]>summary .chev{transform:rotate(90deg)}
+details>summary .pg{font-weight:400;font-size:.72rem;color:var(--ink-soft);letter-spacing:.02em;}
+details[open]>summary{margin-bottom:.9rem;border-bottom:1.5px solid var(--ink);}
+
+.toolbar{display:flex;gap:.5rem;margin:1rem 0;}
+.toolbar button{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;
+  background:transparent;color:var(--ink-soft);border:1.5px solid var(--line);border-radius:6px;
+  padding:.34rem .65rem;cursor:pointer;}
+.toolbar button:hover{border-color:var(--ink);color:var(--ink)}
+
+.fig{margin:1.1rem 0;background:var(--paper);border:1.5px solid var(--ink);border-radius:8px;
+  box-shadow:var(--shadow);padding:1rem;text-align:center;overflow-x:auto;}
+.fig svg{max-width:100%;height:auto;}
+.fig .caption{font-size:.82rem;color:var(--ink-soft);margin-top:.6rem;text-align:left;line-height:1.55;}
+
+.callout{background:var(--paper-2);border-left:4px solid var(--seal-green);border-radius:0 6px 6px 0;
+  padding:.75rem 1rem;font-size:.9rem;margin:.9rem 0;}
+
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:.6rem;margin:.4rem 0 .9rem;}
+.chip{background:var(--paper-2);border:1.5px solid var(--line);border-radius:6px;padding:.55rem .7rem;}
+.chip b{display:block;font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--ink);margin-bottom:.25rem;}
+.chip span{font-size:.82rem;color:var(--ink-soft);line-height:1.45;display:block;}
+
+.pmwork{background:var(--paper-2);border-left:4px solid var(--seal-green);border-radius:0 6px 6px 0;
+  padding:.75rem 1rem;margin:1.05rem 0 .2rem;}
+.pmwork .lbl{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.12em;
+  text-transform:uppercase;color:var(--seal-green);margin-bottom:.35rem;}
+.pmwork p{font-size:.88rem;margin-bottom:.5rem;}
+.pmwork p:last-child{margin-bottom:0;}
+
+.scroll-x{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;font-size:.86rem;margin:.6rem 0;}
+th,td{text-align:left;padding:.5rem .6rem;border-bottom:1px solid var(--line);vertical-align:top;}
+th{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);}
+
+footer{margin-top:2.2rem;border-top:1.5px solid var(--ink);padding-top:1.1rem;}
+.refs p{padding-left:2.2rem;text-indent:-2.2rem;margin-bottom:.55rem;font-size:.9rem;}
+.cite{color:var(--ink-soft);font-size:.85rem;}
+.license{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--ink-soft);margin-top:1rem;}
+
+svg text{font-family:var(--sans);}
+.sn{fill:var(--paper-2);stroke:var(--ink);stroke-width:1.5;}
+.shub{fill:var(--ink);}
+.stxt{fill:var(--ink);}
+.spaper{fill:var(--paper);}
+.sline{stroke:var(--line);stroke-width:1.5;}
+
+@media print{
+  #theme-toggle,.toolbar{display:none}
+  details{display:block} details>summary{pointer-events:none}
+}
+</style>
+</head>
+<body>
+<button id="theme-toggle" aria-label="Toggle dark mode">🌙 Dark</button>
+<div class="wrap">
+
+<header>
+  <p class="eyebrow">Field guide &middot; 2026-07-16 &middot; <span style="text-transform:none">v1.0</span></p>
+  <h1>The Seven Patterns of AI</h1>
+  <p class="meta">
+    A project manager's mental model for what an AI system is actually doing.<br>
+    <strong>Primary sources:</strong> PMI's <em>Seven Patterns of AI: Quick Reference Guide</em> (2026) and <em>The Standard for Artificial Intelligence in Portfolio, Program, and Project Management</em> (PMI, 2026), cited inline by page. Cross-referenced with PMI's Seven Patterns blog post and IIL's practitioner taxonomy (Kopko).<br>
+    <strong>Guide prepared:</strong> 2026-07-16
+  </p>
+</header>
+
+<!-- ================= WHY PATTERNS ================= -->
+<h2 id="why">Why patterns, not tools</h2>
+<p>
+AI arrives in project work as a parade of tools. The seven patterns cut through that: instead of classifying AI by algorithm or technology, they classify it by the <strong>type of insight it produces</strong>, whether it is identifying something, predicting something, personalizing something, or acting toward a goal (PMI, 2026a). The standard uses the patterns to categorize problem domains so practitioners can match AI solutions to needs (PMI, 2026b, pp. 205-206). The strategic question is not "should we use AI?" but "which pattern fits this problem?" (Kopko, n.d.).
+</p>
+<p>
+Each pattern below carries the same field kit, drawn from PMI's quick reference guide: what it is, where it commonly appears, the data it needs, who should be in the room when interpreting it, and how to use it responsibly. An "In project work" note then grounds each pattern in portfolio, program, and project practice, with page citations to the standard.
+</p>
+<div class="tiles">
+  <div class="tile"><div class="num">7</div><div class="lbl">Patterns of AI</div></div>
+  <div class="tile"><div class="num">1</div><div class="lbl">Question to ask first</div></div>
+  <div class="tile"><div class="num">3</div><div class="lbl">Responsible-use checks each</div></div>
+  <div class="tile"><div class="num">26%</div><div class="lbl">CPMAI exam domain using them</div></div>
+</div>
+<p class="cite" style="margin-top:.4rem">
+Pattern-to-problem mapping is an explicit enabler in the PMI-CPMAI exam's largest domain, Identify Business Needs and Solutions (26% of scored questions), and the Seven Patterns of AI is a listed exam reference (PMI, 2025).
+</p>
+
+<!-- ================= RING DIAGRAM ================= -->
+<div class="fig">
+<svg viewBox="0 0 900 430" role="img" aria-label="Ring diagram of the seven patterns of AI around a central hub">
+  <title>The Seven Patterns of AI</title>
+  <g class="sline">
+    <line x1="450" y1="215" x2="450" y2="52"/>
+    <line x1="450" y1="215" x2="165" y2="115"/>
+    <line x1="450" y1="215" x2="735" y2="115"/>
+    <line x1="450" y1="215" x2="125" y2="255"/>
+    <line x1="450" y1="215" x2="775" y2="255"/>
+    <line x1="450" y1="215" x2="255" y2="378"/>
+    <line x1="450" y1="215" x2="645" y2="378"/>
+  </g>
+  <circle cx="450" cy="215" r="70" class="shub"/>
+  <text x="450" y="203" text-anchor="middle" class="spaper" font-size="13" font-weight="700">The Seven</text>
+  <text x="450" y="220" text-anchor="middle" class="spaper" font-size="13" font-weight="700">Patterns</text>
+  <text x="450" y="237" text-anchor="middle" class="spaper" font-size="13" font-weight="700">of AI</text>
+  <g font-size="12.5" font-weight="600">
+    <g><rect x="360" y="12" width="180" height="42" rx="8" class="sn"/>
+       <text x="450" y="38" text-anchor="middle" class="stxt">Recognition</text></g>
+    <g><rect x="70" y="86" width="190" height="56" rx="8" class="sn"/>
+       <text x="165" y="109" text-anchor="middle" class="stxt">Patterns and</text>
+       <text x="165" y="126" text-anchor="middle" class="stxt">Anomalies</text></g>
+    <g><rect x="640" y="86" width="190" height="56" rx="8" class="sn"/>
+       <text x="735" y="109" text-anchor="middle" class="stxt">Conversational and</text>
+       <text x="735" y="126" text-anchor="middle" class="stxt">Human Interaction</text></g>
+    <g><rect x="28" y="228" width="195" height="56" rx="8" class="sn"/>
+       <text x="125" y="251" text-anchor="middle" class="stxt">Autonomous</text>
+       <text x="125" y="268" text-anchor="middle" class="stxt">Systems</text></g>
+    <g><rect x="678" y="228" width="195" height="56" rx="8" class="sn"/>
+       <text x="775" y="251" text-anchor="middle" class="stxt">Hyper-</text>
+       <text x="775" y="268" text-anchor="middle" class="stxt">Personalization</text></g>
+    <g><rect x="150" y="352" width="210" height="56" rx="8" class="sn"/>
+       <text x="255" y="375" text-anchor="middle" class="stxt">Predictive Analytics and</text>
+       <text x="255" y="392" text-anchor="middle" class="stxt">Decision Support</text></g>
+    <g><rect x="545" y="352" width="200" height="56" rx="8" class="sn"/>
+       <text x="645" y="383" text-anchor="middle" class="stxt">Goal-Driven Systems</text></g>
+  </g>
+</svg>
+<div class="caption">The Seven Patterns of AI for categorizing problem domains. Original recreation adapted from Figure 6-1 (PMI, 2026b, p. 206). PMI's quick reference guide names three of the patterns slightly differently: Conversation and Human Interaction, Hyperpersonalization, and Predictive Analytics and Decisions (PMI, 2026a).</div>
+</div>
+
+<!-- ================= PATTERNS ================= -->
+<h2 id="patterns">The patterns, one by one</h2>
+<div class="toolbar">
+  <button type="button" id="expand-all">Expand all</button>
+  <button type="button" id="collapse-all">Collapse all</button>
+</div>
+
+<!-- 1. Recognition -->
+<details id="p1">
+<summary><span class="chev">▶</span>1. Recognition <span class="pg">see &middot; read &middot; hear</span></summary>
+<p>Systems that detect, identify, or classify unstructured inputs, such as images, text, audio, or video, to convert raw information into meaningful categories (PMI, 2026a).</p>
+<h3>Common uses</h3>
+<p>Image detection, document and handwriting reading, speech-to-text conversion, and facial recognition.</p>
+<h3>Data it needs</h3>
+<div class="chips">
+  <div class="chip"><b>Representative examples</b><span>Clear, high-quality samples of the items the system is to identify.</span></div>
+  <div class="chip"><b>Consistent inputs</b><span>Readable scans, stable audio, or clear visuals.</span></div>
+  <div class="chip"><b>Varied real-world cases</b><span>Examples across times of day, accents, formats, and contexts.</span></div>
+</div>
+<h3>Who to involve</h3>
+<ul>
+  <li>People who interpret images, documents, or audio.</li>
+  <li>People who understand why some inputs are harder to identify.</li>
+  <li>People who know what "correct" identification looks like.</li>
+</ul>
+<h3>Responsible use</h3>
+<ul>
+  <li>Use diverse examples to prevent uneven performance and bias.</li>
+  <li>Keep humans involved for nuance and contextual meaning.</li>
+  <li>Make flagged outputs explainable and reviewable whenever possible.</li>
+</ul>
+<div class="pmwork">
+  <p class="lbl">In project work</p>
+  <p>Reading project documents, drawings, invoices, and site photos into structured data. In physical delivery projects this is the pattern behind construction progress monitoring from imagery, automated quality inspection, and safety compliance checks (Kopko, n.d.). The standard's examples of AI as a deliverable include machine vision systems that inspect parts, detect defects, and verify product assembly (PMI, 2026b, p. 8), and it names pattern recognition among the AI application areas for PPPM (PMI, 2026b, p. 64).</p>
+</div>
+</details>
+
+<!-- 2. Conversational and Human Interaction -->
+<details id="p2">
+<summary><span class="chev">▶</span>2. Conversational and Human Interaction <span class="pg">talk &middot; summarize &middot; translate</span></summary>
+<p>Systems that let people interact with technology using natural human communication, such as text or voice, allowing a flexible, contextual, back-and-forth exchange rather than rigid commands (PMI, 2026a).</p>
+<h3>Common uses</h3>
+<p>Chatbots, voice assistants, document summarization and content explanations, and language translation.</p>
+<h3>Data it needs</h3>
+<div class="chips">
+  <div class="chip"><b>Natural language inputs</b><span>Examples of real questions, phrases, or requests.</span></div>
+  <div class="chip"><b>Context signals</b><span>Information that helps interpret intent clearly.</span></div>
+  <div class="chip"><b>Varied wording styles</b><span>Different ways people commonly express the same request.</span></div>
+</div>
+<h3>Who to involve</h3>
+<ul>
+  <li>People who frequently answer user or customer questions.</li>
+  <li>People who spot where misunderstandings commonly occur.</li>
+  <li>People who understand how phrasing changes meaning.</li>
+</ul>
+<h3>Responsible use</h3>
+<ul>
+  <li>Disclose when users are interacting with AI.</li>
+  <li>Add guardrails to prevent incorrect or overly confident wrong answers.</li>
+  <li>Escalate complex or sensitive requests to humans.</li>
+</ul>
+<div class="pmwork">
+  <p class="lbl">In project work</p>
+  <p>The pattern most project managers use every day: meeting summarization, status report drafting, requirements extraction, and lessons-learned digests (Kopko, n.d.). The standard describes GenAI creating meeting minutes, suggesting follow-up actions, and transforming a detailed technical status report into an executive-level update (PMI, 2026b, p. 7), plus chatbots and virtual assistants that answer process and tool questions across a portfolio (PMI, 2026b, pp. 144, 150).</p>
+  <p>IIL's CRISP framework, spelling out Context, Role, Instruction, Scope, and Parameters, is a practical structure for prompts in this pattern (Kopko, n.d.).</p>
+</div>
+</details>
+
+<!-- 3. Predictive Analytics and Decision Support -->
+<details id="p3">
+<summary><span class="chev">▶</span>3. Predictive Analytics and Decision Support <span class="pg">forecast &middot; recommend</span></summary>
+<p>Systems that analyze historical and real-time data to estimate what may happen next, surfacing likely outcomes, patterns, or risks to support human decision-making (PMI, 2026a).</p>
+<h3>Common uses</h3>
+<p>Risk forecasting, demand prediction, maintenance prediction, and scenario insights.</p>
+<h3>Data it needs</h3>
+<div class="chips">
+  <div class="chip"><b>Historical examples</b><span>Past data that shows patterns, outcomes, or trends.</span></div>
+  <div class="chip"><b>Current inputs</b><span>Recent data that mirrors current situations.</span></div>
+  <div class="chip"><b>Historical depth</b><span>Enough examples over time to discover meaningful signals.</span></div>
+</div>
+<h3>Who to involve</h3>
+<ul>
+  <li>People who understand historical patterns or past decisions.</li>
+  <li>People who interpret early signals of change.</li>
+  <li>People who assess risks and time-sensitive outcomes.</li>
+</ul>
+<h3>Responsible use</h3>
+<ul>
+  <li>Treat predictions as guidance, not certainties.</li>
+  <li>Keep humans accountable for the decisions predictions inform.</li>
+  <li>Communicate assumptions, limits, and confidence levels.</li>
+</ul>
+<div class="pmwork">
+  <p class="lbl">In project work</p>
+  <p>The pattern with the most direct operational impact on project delivery: schedule and cost completion predictions, resource demand modeling, and delivery probability estimates (Kopko, n.d.). The standard describes AI analyzing historical project data to predict risks and suggest mitigation strategies (PMI, 2026b, p. 204) and predicting portfolio landing positions against actual spending patterns (PMI, 2026b, p. 149). Recommendation-style decision support, such as surfacing relevant lessons learned or mitigation options from organizational history, sits inside this pattern too (Kopko, n.d.).</p>
+</div>
+</details>
+
+<!-- 4. Patterns and Anomalies -->
+<details id="p4">
+<summary><span class="chev">▶</span>4. Patterns and Anomalies <span class="pg">baseline &middot; flag deviations</span></summary>
+<p>Systems that learn what typical behavior looks like and flag unusual activity, deviations, or emerging risks that may need human awareness or review (PMI, 2026a).</p>
+<h3>Common uses</h3>
+<p>Anomaly alerts, fraud and risk detection, operational monitoring, and threat signals.</p>
+<h3>Data it needs</h3>
+<div class="chips">
+  <div class="chip"><b>Activity over time</b><span>Logs, readings, counts, or signals that show patterns.</span></div>
+  <div class="chip"><b>Consistent tracking</b><span>Time-stamped or ordered data for comparison.</span></div>
+  <div class="chip"><b>Enough baseline examples</b><span>Sufficient "normal" cases to define typical behavior.</span></div>
+</div>
+<h3>Who to involve</h3>
+<ul>
+  <li>People who regularly monitor operations or dashboards.</li>
+  <li>People who know what everyday behavior looks like.</li>
+  <li>People who understand the impact of unexpected shifts.</li>
+</ul>
+<h3>Responsible use</h3>
+<ul>
+  <li>Treat anomalies as something to look into, not conclusions.</li>
+  <li>Avoid overreacting to expected noise or statistical variation.</li>
+  <li>Establish escalation paths for reviewing alerts.</li>
+</ul>
+<div class="pmwork">
+  <p class="lbl">In project work</p>
+  <p>Early warnings before they surface in the standard dashboard: schedule variance, budget burn, and resource utilization deviations (Kopko, n.d.). The standard lists patterns-and-anomalies detection as a core portfolio use case and describes exception alarms that flag projects trending toward cost or completion deviations so the portfolio manager can investigate with the project manager (PMI, 2026b, pp. 149-150). Anomaly detection is also embedded in security and infrastructure monitoring of AI systems themselves (PMI, 2026b, pp. 80, 166).</p>
+</div>
+</details>
+
+<!-- 5. Hyper-Personalization -->
+<details id="p5">
+<summary><span class="chev">▶</span>5. Hyper-Personalization <span class="pg">tailor to the individual</span></summary>
+<p>Systems that build and update individual profiles to deliver tailored recommendations, content, or experiences based on each person's evolving needs at scale (PMI, 2026a).</p>
+<h3>Common uses</h3>
+<p>Personalized recommendations, personalized financial insights, adaptive learning paths, and personalized content delivery at scale.</p>
+<h3>Data it needs</h3>
+<div class="chips">
+  <div class="chip"><b>Individual-level information</b><span>Preferences, behaviors, or recommendations.</span></div>
+  <div class="chip"><b>Feedback signals</b><span>Responses or behaviors that refine personalization.</span></div>
+  <div class="chip"><b>Evolving inputs</b><span>Fresh data over time to maintain relevance.</span></div>
+</div>
+<h3>Who to involve</h3>
+<ul>
+  <li>People who understand meaningful individual differences.</li>
+  <li>People who know when personalization is helpful versus intrusive.</li>
+  <li>People who track changing needs or preferences.</li>
+</ul>
+<h3>Responsible use</h3>
+<ul>
+  <li>Avoid reinforcing biases or overnarrowing exposure.</li>
+  <li>Explain how personal data shapes recommendations.</li>
+  <li>Use personalization only when it benefits the individual.</li>
+</ul>
+<div class="pmwork">
+  <p class="lbl">In project work</p>
+  <p>Tailoring communication and learning to the individual. The standard describes AI generating status updates and stakeholder messages tailored to each audience (PMI, 2026b, p. 208), and lists recommendation engines and personalized learning systems among AI deliverables (PMI, 2026b, p. 8). For project teams this looks like adaptive upskilling paths and role-specific report views; the standard names recommendation and personalization among the AI application areas for PPPM (PMI, 2026b, p. 64).</p>
+</div>
+</details>
+
+<!-- 6. Goal-Driven Systems -->
+<details id="p6">
+<summary><span class="chev">▶</span>6. Goal-Driven Systems <span class="pg">optimize toward a goal</span></summary>
+<p>Systems that optimize toward a defined goal by testing actions, learning from outcomes, and adjusting strategies over time (PMI, 2026a).</p>
+<h3>Common uses</h3>
+<p>Scenario simulation, route and traffic optimization, automated bidding and pricing strategies, and strategy optimization where trade-offs and constraints must be balanced over time.</p>
+<h3>Data it needs</h3>
+<div class="chips">
+  <div class="chip"><b>Clear objectives</b><span>Defined goals, constraints, and success criteria.</span></div>
+  <div class="chip"><b>Action and outcome data</b><span>Information about what actions were taken and what happened.</span></div>
+  <div class="chip"><b>Feedback indicators</b><span>Indicators that measure progress toward or away from the goal.</span></div>
+</div>
+<h3>Who to involve</h3>
+<ul>
+  <li>People who understand workflow goals and constraints.</li>
+  <li>People who interpret trade-offs between actions and outcomes.</li>
+  <li>People who evaluate recommended strategies.</li>
+</ul>
+<h3>Responsible use</h3>
+<ul>
+  <li>Ensure goals align with values and desired outcomes.</li>
+  <li>Keep humans responsible for final actions.</li>
+  <li>Test system behavior safely, preferably in simulation.</li>
+</ul>
+<div class="pmwork">
+  <p class="lbl">In project work</p>
+  <p>Optimization under constraints: multi-project resource allocation, schedule compression, and portfolio balancing, where the system generates scenarios for decision-makers rather than making the decision itself (Kopko, n.d.). The standard describes AI recommending optimal resource distributions across a portfolio based on real-time data (PMI, 2026b, pp. 149, 207), AI-driven project scheduling optimization as a deliverable (PMI, 2026b, p. 8), and "what-if" scenario planning to extrapolate portfolio outcomes (PMI, 2026b, p. 150).</p>
+</div>
+</details>
+
+<!-- 7. Autonomous Systems -->
+<details id="p7">
+<summary><span class="chev">▶</span>7. Autonomous Systems <span class="pg">act with oversight</span></summary>
+<p>Systems that sense their environment, make decisions, and take actions on their own within human-defined goals, constraints, and safety boundaries, with people providing oversight rather than step-by-step control (PMI, 2026a).</p>
+<h3>Common uses</h3>
+<p>Autonomous vehicles and robots, autonomous software agents, and autonomous business processes and workflows.</p>
+<h3>Data it needs</h3>
+<div class="chips">
+  <div class="chip"><b>Real-time signals</b><span>Inputs about conditions that let the system sense and respond.</span></div>
+  <div class="chip"><b>Rules and boundaries</b><span>Human-defined constraints and policies that govern when the system acts.</span></div>
+  <div class="chip"><b>Continuous awareness</b><span>Ongoing data that allows the system to adapt without human intervention.</span></div>
+</div>
+<h3>Who to involve</h3>
+<ul>
+  <li>People who understand the operating environment.</li>
+  <li>People who manage safety or compliance boundaries.</li>
+  <li>People who recognize when intervention is needed.</li>
+</ul>
+<h3>Responsible use</h3>
+<ul>
+  <li>Keep accountability with people, not the system.</li>
+  <li>Confirm safe operating conditions before deployment.</li>
+  <li>Maintain active oversight and monitoring to detect unsafe or unexpected behavior early.</li>
+</ul>
+<div class="pmwork">
+  <p class="lbl">In project work</p>
+  <p>The least common pattern in project work today, and the one moving fastest. The standard describes agentic AI systems becoming virtual team members, for example a project controller agent that automatically validates expense reports, classifies costs, and generates text explaining each expense's importance to the project (PMI, 2026b, pp. 9-10). It lists autonomous systems among the AI application areas for PPPM (PMI, 2026b, p. 64). Autonomy operates inside human-defined boundaries with active oversight, and accountability stays with people (PMI, 2026a).</p>
+</div>
+</details>
+
+<!-- ================= OTHER NAMES ================= -->
+<h2 id="names">Other names you will see</h2>
+<p>
+The patterns travel under different labels. The standard itself lists AI application areas for PPPM in more technical terms (PMI, 2026b, p. 64), and practitioner taxonomies such as IIL's seven patterns (Kopko, n.d.) map closely onto PMI's. A rough translation:
+</p>
+<div class="scroll-x">
+<table>
+  <thead><tr><th>PMI pattern</th><th>Also appears as</th></tr></thead>
+  <tbody>
+    <tr><td>Recognition</td><td>Computer vision &middot; classification &middot; pattern recognition</td></tr>
+    <tr><td>Conversational and Human Interaction</td><td>Natural language processing (NLP) &middot; conversational AI &middot; NLG</td></tr>
+    <tr><td>Predictive Analytics and Decision Support</td><td>Forecasting &middot; predictive analytics &middot; recommendation</td></tr>
+    <tr><td>Patterns and Anomalies</td><td>Anomaly detection &middot; fraud detection</td></tr>
+    <tr><td>Hyper-Personalization</td><td>Recommendation and personalization &middot; adaptive content</td></tr>
+    <tr><td>Goal-Driven Systems</td><td>Optimization &middot; reinforcement learning &middot; scenario simulation</td></tr>
+    <tr><td>Autonomous Systems</td><td>Agentic AI &middot; AI agents &middot; robotics &middot; autonomous workflows</td></tr>
+  </tbody>
+</table>
+</div>
+<p class="cite">
+Vendor sheets and job postings usually name the technology; the pattern names the insight. Translating a tool's label back to its pattern is the quickest way to judge whether it fits your problem.
+</p>
+
+<!-- ================= USING THE PATTERNS ================= -->
+<h2 id="using">Using the patterns</h2>
+<div class="glance-grid">
+  <div class="glance-card">
+    <h4>Problem before tool</h4>
+    <p>Start with the business problem, identify the pattern that fits it, then evaluate tools. Working the other direction, from tool to problem, is how AI initiatives lose strategic clarity (Kopko, n.d.).</p>
+  </div>
+  <div class="glance-card">
+    <h4>Data before patterns</h4>
+    <p>Each pattern's data box above is its entry criteria. Pattern selection without data quality governance produces predictable failure (Kopko, n.d.); the standard makes data quality one of its eight guiding principles for the same reason (PMI, 2026b, pp. 16-17).</p>
+  </div>
+  <div class="glance-card">
+    <h4>Automate, assist, augment</h4>
+    <p>The standard maps AI's value to project teams on a spectrum: automating routine work such as meeting notes and report generation, assisting with risk analysis and cost and schedule estimation, and augmenting decision-making and business case creation (PMI, 2026b, p. 9). One pattern can sit at any point on that spectrum.</p>
+  </div>
+  <div class="glance-card">
+    <h4>Humans in the loop</h4>
+    <p>The patterns become operational responsibly when paired with human oversight: AI evaluates and prioritizes while humans capture qualitative context, AI predicts delays while practitioners monitor and adjust models, AI optimizes allocation while managers weigh team dynamics, and AI automates reporting while practitioners oversee accuracy and compliance (PMI, 2026b, pp. 206-207).</p>
+  </div>
+</div>
+<div class="callout">
+Most project managers will use the Conversational and Predictive patterns daily and the other five situationally; no project needs all seven (Kopko, n.d.). Whatever the mix, the standard's position holds across every pattern: "AI is a supplement that augments human capabilities rather than replacing them" (PMI, 2026b, p. 207).
+</div>
+
+<!-- ================= REFERENCES ================= -->
+<footer>
+<h2 id="references" style="margin-top:0">References</h2>
+<div class="refs">
+<p>Kopko, M. (n.d.). <em>The 7 AI patterns every project professional should know</em>. IIL Blog. <a href="https://blog.iil.com/the-7-ai-patterns-every-project-professional-should-know/" target="_blank" rel="noopener">https://blog.iil.com/the-7-ai-patterns-every-project-professional-should-know/</a></p>
+<p>Project Management Institute. (2024). <em>The seven patterns of AI</em>. PMI Blog. <a href="https://www.pmi.org/blog/seven-patterns-of-ai" target="_blank" rel="noopener">https://www.pmi.org/blog/seven-patterns-of-ai</a></p>
+<p>Project Management Institute. (2025). <em>PMI-CPMAI examination content outline</em>. Project Management Institute.</p>
+<p>Project Management Institute. (2026a). <em>Seven patterns of AI: Quick reference guide</em>. Project Management Institute. (A companion resource to PMI Essentials: Seven AI Project Patterns)</p>
+<p>Project Management Institute. (2026b). <em>The standard for artificial intelligence in portfolio, program, and project management</em>. Project Management Institute. (Approved American National Standard ANSI/PMI 26-007-2028; ISBN 978-1-62825-891-2)</p>
+</div>
+<p class="cite">
+Note: Pattern definitions, data considerations, perspectives, and responsible-use guidance are paraphrased from PMI's quick reference guide (2026a); project-work applications cite the standard (2026b) by page. The figure is an original recreation adapted from the standard's Figure 6-1 (PMI, 2026b, p. 206). The source copies are PMI member benefits licensed to the reader; this guide is for personal reference and is not a substitute for the sources.
+</p>
+<p class="license">Released under the <a href="https://github.com/kasey6801/Infographics/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p>
+</footer>
+
+</div>
+<script>
+(function(){
+  var root=document.documentElement, btn=document.getElementById('theme-toggle');
+  function label(){btn.textContent=root.getAttribute('data-theme')==='dark'?'☀️ Light':'🌙 Dark';}
+  label();
+  btn.addEventListener('click',function(){
+    if(root.getAttribute('data-theme')==='dark'){root.removeAttribute('data-theme');try{localStorage.setItem('theme','light');}catch(e){}}
+    else{root.setAttribute('data-theme','dark');try{localStorage.setItem('theme','dark');}catch(e){}}
+    label();
+  });
+  var all=document.querySelectorAll('details');
+  var ex=document.getElementById('expand-all'), co=document.getElementById('collapse-all');
+  if(ex){ex.addEventListener('click',function(){all.forEach(function(d){d.open=true;});});}
+  if(co){co.addEventListener('click',function(){all.forEach(function(d){d.open=false;});});}
+})();
+</script>
+</body>
+</html>
