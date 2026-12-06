@@ -29,7 +29,7 @@ The Step 0 design-first phase is framed as planning before execution with five g
 - **No terminal commands are shown.** The source guide itself says the command tables are a reference for understanding what Claude does on your behalf, not a syllabus. For this audience, showing bash would undercut the argument.
 - **Content that made the cut:** the you-decide-Claude-executes division of labor, the four-tool table in project-office terms, the artifact mapping, Step 0, the AI-does-what-you-ask safety habits, build-versus-buy criteria for a first project, and the condensed setup checklist.
 - **Content that did not:** JavaScript vs. Python explainers, curl and git command tables, the release workflow details, and the documentation update matrix. All remain one click away in the source.
-- Structure follows the collection style guide: warm paper-and-ink palette, system fonts, one self-contained HTML file, dark mode with the shared `theme` localStorage key, MIT license footer, no em dashes.
+- Structure follows the collection style guide: Royal violet palette, system fonts, one self-contained HTML file, dark mode with the shared `theme` localStorage key, MIT license footer, no em dashes.
 
 ## Sources
 

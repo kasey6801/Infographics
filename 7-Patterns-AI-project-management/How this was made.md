@@ -76,7 +76,7 @@ content was checked line by line against the quick reference guide.
 ### Step 6: Restyle to the collection's design language
 
 The page follows STYLE_GUIDE.md: one self-contained file, system fonts only, no external
-resources, paper-and-ink palette via CSS variables, hard offset shadows, mono uppercase
+resources, Royal violet palette via CSS variables, hard offset shadows, mono uppercase
 labels, `<details>` sections with expand/collapse toolbar, shared `theme` localStorage key
 with a no-flash head script, and the MIT license footer.
 
@@ -126,8 +126,8 @@ with a no-flash head script, and the MIT license footer.
 > with the quote "AI is a supplement that augments human capabilities rather than replacing
 > them" (p. 207); (8) an APA references footer with an MIT license line.
 >
-> Design rules: system font stack only, no external resources, warm paper-and-ink palette
-> (#E9E1CF paper, #1C1A15 ink, #B23A2E red accent, #2E6149 green accent), 1.5px ink borders
+> Design rules: system font stack only, no external resources, Royal violet palette
+> (#E4DEF3 page, #1B191F ink, #6840A6 violet accent, #2E6149 green accent), 1.5px ink borders
 > with hard offset shadows, mono uppercase section labels, dark mode via
 > `[data-theme="dark"]` variable overrides with a no-flash head script and a fixed
 > top-right toggle persisting to localStorage key `theme`, expand/collapse-all toolbar for

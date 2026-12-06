@@ -21,25 +21,25 @@
     color-scheme:light;
     --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-    --paper:#E9E1CF;
-    --paper-2:#E1D8C2;
-    --card:#F3EDDD;
-    --ink:#1C1A15;
-    --ink-soft:#4A463C;
-    --line:#C5BAA0;
-    --stamp-red:#B23A2E;
+    --paper:#E4DEF3;
+    --paper-2:#DCD4ED;
+    --card:#F0EAFC;
+    --ink:#1B191F;
+    --ink-soft:#484450;
+    --line:#BFB5D3;
+    --accent:#6840A6;
     --seal-green:#2E6149;
-    --shadow:0 2px 0 rgba(28,26,21,.14);
+    --shadow:0 2px 0 rgba(27,25,31,.14);
   }
   [data-theme="dark"]{
     color-scheme:dark;
-    --paper:#17150F;
-    --paper-2:#1F1B14;
-    --card:#221E17;
-    --ink:#ECE3D0;
-    --ink-soft:#B3AA96;
-    --line:#403829;
-    --stamp-red:#E08A7C;
+    --paper:#16141A;
+    --paper-2:#1D1A22;
+    --card:#201D25;
+    --ink:#E7E0F6;
+    --ink-soft:#AEA6BE;
+    --line:#3B3647;
+    --accent:#AD96E0;
     --seal-green:#69B294;
     --shadow:0 2px 0 rgba(0,0,0,.45);
   }
@@ -53,7 +53,7 @@
     -webkit-font-smoothing:antialiased;
     background:
       radial-gradient(1000px 560px at 12% -6%, rgba(255,255,255,.5), transparent 60%),
-      radial-gradient(900px 640px at 106% 108%, rgba(28,26,21,.08), transparent 58%),
+      radial-gradient(900px 640px at 106% 108%, rgba(27,25,31,.08), transparent 58%),
       var(--paper);
     min-height:100vh;
     padding:28px 0 64px;
@@ -76,16 +76,16 @@
     transition:transform .12s ease;
   }
   #theme-toggle:hover{transform:translateY(-1px)}
-  :focus-visible{outline:3px solid var(--stamp-red);outline-offset:2px}
+  :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
   /* header */
   header{margin-bottom:26px}
   .eyebrow{
     font-family:var(--mono);font-size:.74rem;letter-spacing:.18em;
-    text-transform:uppercase;color:var(--stamp-red);margin:0 0 10px;
+    text-transform:uppercase;color:var(--accent);margin:0 0 10px;
   }
   h1{font-size:clamp(2rem,5vw,2.9rem);font-weight:900;letter-spacing:-.02em;line-height:1.04;margin:0}
-  h1 .accent{color:var(--stamp-red)}
+  h1 .accent{color:var(--accent)}
   .lede{font-size:1.08rem;color:var(--ink-soft);max-width:62ch;margin:.7rem 0 0}
 
   /* panels */
@@ -100,7 +100,7 @@
     display:flex;align-items:center;gap:10px;
   }
   .panel > h2 .n{
-    color:#F3EDDD;background:#B23A2E;border-radius:6px;
+    color:#F0EAFC;background:#6840A6;border-radius:6px;
     width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;
     font-size:11px;font-weight:700;flex:0 0 auto;
   }
@@ -114,16 +114,16 @@
 
   /* inverted command line (stays dark in both themes) */
   .cmd{
-    background:#1C1A15;color:#E9E1CF;border-radius:8px;border:1.5px solid #1C1A15;
+    background:#1B191F;color:#E4DEF3;border-radius:8px;border:1.5px solid #1B191F;
     padding:.7rem .9rem;font-family:var(--mono);font-size:.92rem;
     display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;margin:.2rem 0 1rem;
   }
-  .cmd .tok{color:#E08A7C;font-weight:700}
-  .cmd .arg{color:#B3AA96}
+  .cmd .tok{color:#AD96E0;font-weight:700}
+  .cmd .arg{color:#AEA6BE}
 
   /* dark code block (stays dark in both themes) */
   pre{
-    background:#1C1A15;color:#E9E1CF;border:1.5px solid #1C1A15;border-radius:8px;
+    background:#1B191F;color:#E4DEF3;border:1.5px solid #1B191F;border-radius:8px;
     padding:.9rem 1rem;overflow:auto;margin:.2rem 0 0;
     font-family:var(--mono);font-size:.78rem;line-height:1.55;
   }
@@ -134,7 +134,7 @@
   ol.steps li{counter-increment:s;position:relative;padding-left:2.3rem;line-height:1.5}
   ol.steps li::before{
     content:counter(s);position:absolute;left:0;top:.05rem;
-    width:1.55rem;height:1.55rem;background:#B23A2E;color:#F3EDDD;border-radius:50%;
+    width:1.55rem;height:1.55rem;background:#6840A6;color:#F0EAFC;border-radius:50%;
     display:inline-flex;align-items:center;justify-content:center;
     font-family:var(--mono);font-size:.8rem;font-weight:700;
   }
@@ -142,7 +142,7 @@
   /* rule / benefit lists */
   ul.rules,ul.why{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:.5rem}
   ul.rules li,ul.why li{position:relative;padding-left:1.4rem;line-height:1.5}
-  ul.rules li::before{content:"\25A0";position:absolute;left:0;top:.02rem;color:var(--stamp-red);font-size:.66rem}
+  ul.rules li::before{content:"\25A0";position:absolute;left:0;top:.02rem;color:var(--accent);font-size:.66rem}
   ul.why li::before{content:"\25B8";position:absolute;left:0;top:0;color:var(--seal-green);font-size:.82rem}
 
   /* callouts under the anatomy sample */
@@ -159,14 +159,14 @@
     display:flex;align-items:center;gap:.6rem;padding:.8rem 1rem;
     font-family:var(--mono);font-size:.84rem;font-weight:600;color:var(--ink);background:var(--paper-2);
   }
-  .sample .chev{color:var(--stamp-red);font-size:.78rem;display:inline-block;transform:rotate(90deg)}
+  .sample .chev{color:var(--accent);font-size:.78rem;display:inline-block;transform:rotate(90deg)}
   .sample .path{word-break:break-all}
   .sample .count{margin-left:auto;font-size:.64rem;letter-spacing:.1em;color:var(--ink-soft);text-transform:uppercase;flex:0 0 auto}
   .sample .fbody{padding:.1rem 1rem 1rem}
   .sample .entry{padding:1rem 0 .1rem}
   .sample .entry-date{
     font-family:var(--mono);font-size:.8rem;font-weight:700;letter-spacing:.08em;color:var(--ink);
-    margin-bottom:.6rem;display:inline-block;border-bottom:2px solid var(--stamp-red);padding-bottom:.15rem;
+    margin-bottom:.6rem;display:inline-block;border-bottom:2px solid var(--accent);padding-bottom:.15rem;
   }
   .sample .lbl{
     font-family:var(--mono);font-size:.64rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
@@ -175,12 +175,12 @@
   .sample ol.prompts{list-style:none;counter-reset:p;display:flex;flex-direction:column;gap:.4rem;margin:0;padding:0}
   .sample ol.prompts li{
     counter-increment:p;position:relative;padding:.4rem .6rem .4rem 2.1rem;
-    background:var(--paper);border:1px solid var(--line);border-radius:6px;border-left:3px solid var(--stamp-red);
+    background:var(--paper);border:1px solid var(--line);border-radius:6px;border-left:3px solid var(--accent);
     font-size:.9rem;color:var(--ink);
   }
   .sample ol.prompts li::before{
     content:counter(p);position:absolute;left:.55rem;top:.4rem;
-    font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--stamp-red);
+    font-family:var(--mono);font-size:.72rem;font-weight:700;color:var(--accent);
   }
   .sample ul.changes{list-style:none;display:flex;flex-direction:column;gap:.35rem;margin:0;padding:0}
   .sample ul.changes li{position:relative;padding-left:1.2rem;font-size:.9rem}
@@ -190,7 +190,7 @@
     margin-top:30px;border-top:1.5px solid var(--line);padding-top:16px;
     color:var(--ink-soft);font-size:.85rem;line-height:1.6;
   }
-  footer a{color:var(--stamp-red)}
+  footer a{color:var(--accent)}
 </style>
 </head>
 <body>

@@ -187,7 +187,7 @@ Paste the following into Claude Code (or a comparable coding agent):
 > centipawn loss against the engine's choice at depth 3 (Best <= 20, Good <= 49, Inaccuracy
 > <= 149, Mistake <= 299, Blunder >= 300, clamped at 1000, with positions already beyond
 > 1000 marked "decided" and ungraded) and shows per-side accuracy as the mean of
-> 100*e^(-loss/350). Style: system font stack, cream-paper palette with a dark mode driven
+> 100*e^(-loss/350). Style: system font stack, Royal violet palette with a dark mode driven
 > by a data-theme attribute and a persistent toggle, accessible (aria-labels on every
 > square, aria-live status line, focus-visible outlines, Escape closes the picker).
 

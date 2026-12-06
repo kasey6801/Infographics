@@ -32,8 +32,8 @@ details change:
 
 ## 3. Initial build
 
-- Produced one self-contained HTML file in a warm "manila / dossier" aesthetic.
-- Used weight-driven hierarchy, a monospace "log/stamp" voice for labels, and the guide's colour language: red = exposed, green = protected, orange = brand/structure.
+- Produced one self-contained HTML file in a "dossier" aesthetic (originally warm manila, recolored to Royal violet in December 2026).
+- Used weight-driven hierarchy, a monospace "log/stamp" voice for labels, and the guide's colour language: red = exposed, green = protected, violet = structure, orange = Cloudflare brand and the "some" level.
 - Added a gentle scroll-reveal and a hover/tap reveal for the redaction bars.
 
 ## 4. Iterative refinement
@@ -94,8 +94,9 @@ person with little networking knowledge. Organise everything around one central
 question: "What can your ISP see?"
 
 DESIGN
-- Warm "manila / dossier" aesthetic on a light parchment background; ink text;
-  accents: red = exposed, green = protected, orange = brand/structure.
+- "Dossier" aesthetic on a pale violet (#E4DEF3) background; ink text; accents:
+  red = exposed, green = protected, violet (#6840A6) = structure, orange = Cloudflare
+  brand and the "some" exposure level.
 - System fonts only (a sans stack and a monospace stack via CSS variables).
   Do NOT load Google Fonts or any external resource.
 - Use weight for hierarchy; a monospace "log/label/stamp" voice for eyebrows.

@@ -16,6 +16,6 @@ A field guide translating peer-reviewed research on flattery into stakeholder en
 
 ## Build
 
-Single self-contained HTML file per the collection's STYLE_GUIDE.md: paper-and-ink field guide theme, system fonts only, inline CSS and minimal inline JS, dark mode via `data-theme` with the shared localStorage key, no external assets, MIT license footer.
+Single self-contained HTML file per the collection's STYLE_GUIDE.md: Royal violet field guide theme, system fonts only, inline CSS and minimal inline JS, dark mode via `data-theme` with the shared localStorage key, no external assets, MIT license footer.
 
 **Prepared:** 2026-08-02 with Claude Code.

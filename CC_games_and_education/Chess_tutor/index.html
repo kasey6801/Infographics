@@ -8,21 +8,22 @@
   :root{
     --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-    --paper:#E9E1CF;
-    --paper-2:#E1D8C2;
-    --card:#F3EDDD;
-    --ink:#1C1A15;
-    --ink-soft:#4A463C;
-    --line:#C5BAA0;
-    --stamp-red:#B23A2E;
+    --paper:#E4DEF3;
+    --paper-2:#DCD4ED;
+    --card:#F0EAFC;
+    --ink:#1B191F;
+    --ink-soft:#484450;
+    --line:#BFB5D3;
+    --accent:#6840A6;
     --seal-green:#2E6149;
-    --shadow:0 2px 0 rgba(28,26,21,.14);
+    --alert:#B23A2E;
+    --shadow:0 2px 0 rgba(27,25,31,.14);
     /* board */
-    --sq-light:#F3EDDD;
-    --sq-dark:#B9AC8C;
-    --hl-last:rgba(178,58,46,.22);
-    --hl-check:rgba(178,58,46,.55);
-    --amber:#B07D2A;
+    --sq-light:#F0EAFC;
+    --sq-dark:#AFA3CB;
+    --hl-last:rgba(104,64,166,.44);
+    --hl-check:rgba(178,58,46,.62);
+    --amber:#8F6114;
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
@@ -31,19 +32,19 @@
     font-family:var(--sans);line-height:1.6;-webkit-font-smoothing:antialiased;
     background-image:
       radial-gradient(circle at 18% 12%, rgba(255,255,255,.35), transparent 40%),
-      radial-gradient(circle at 82% 78%, rgba(28,26,21,.05), transparent 45%);
+      radial-gradient(circle at 82% 78%, rgba(27,25,31,.05), transparent 45%);
   }
   .wrap{max-width:980px;margin:0 auto;padding:0 22px}
   .back{
     display:inline-block;margin:32px 0 0;font-family:var(--mono);font-size:.85rem;
-    color:var(--stamp-red);text-decoration:none
+    color:var(--accent);text-decoration:none
   }
   .back:hover{text-decoration:underline}
 
   header{padding:24px 0 26px;border-bottom:2px solid var(--ink)}
   .eyebrow{
     font-family:var(--mono);font-size:.78rem;letter-spacing:.18em;text-transform:uppercase;
-    color:var(--stamp-red);margin:0 0 12px
+    color:var(--accent);margin:0 0 12px
   }
   h1{font-size:clamp(1.9rem,4.5vw,2.7rem);margin:0 0 14px;line-height:1.08;letter-spacing:-.01em}
   .lede{font-size:1.12rem;color:var(--ink-soft);max-width:62ch;margin:0}
@@ -52,8 +53,8 @@
   h2{font-size:1.32rem;margin:40px 0 12px;padding-top:8px}
   p{color:var(--ink-soft);margin:0 0 14px}
   strong{color:var(--ink)}
-  a{color:var(--stamp-red)}
-  code{font-family:var(--mono);font-size:.88em;background:rgba(28,26,21,.06);padding:1px 5px;border-radius:4px}
+  a{color:var(--accent)}
+  code{font-family:var(--mono);font-size:.88em;background:rgba(27,25,31,.06);padding:1px 5px;border-radius:4px}
 
   /* ---------- game layout ---------- */
   .game-layout{display:grid;grid-template-columns:auto minmax(250px,1fr);gap:26px;align-items:start}
@@ -72,10 +73,10 @@
   }
   .sq.light{background:var(--sq-light)}
   .sq.dark{background:var(--sq-dark)}
-  .sq:focus-visible{outline:3px solid var(--stamp-red);outline-offset:-3px;z-index:2}
+  .sq:focus-visible{outline:3px solid var(--accent);outline-offset:-3px;z-index:2}
   .sq .glyph{position:relative;z-index:1;pointer-events:none}
-  .pw{color:#F6F1E1;text-shadow:-1px -1px 0 #1C1A15,1px -1px 0 #1C1A15,-1px 1px 0 #1C1A15,1px 1px 0 #1C1A15}
-  .pb{color:#201D16;text-shadow:-1px -1px 0 rgba(246,241,225,.38),1px -1px 0 rgba(246,241,225,.38),-1px 1px 0 rgba(246,241,225,.38),1px 1px 0 rgba(246,241,225,.38)}
+  .pw{color:#F8F5FF;text-shadow:-1px -1px 0 #1B191F,1px -1px 0 #1B191F,-1px 1px 0 #1B191F,1px 1px 0 #1B191F}
+  .pb{color:#1B191F;text-shadow:-1px -1px 0 rgba(248,245,255,.38),1px -1px 0 rgba(248,245,255,.38),-1px 1px 0 rgba(248,245,255,.38),1px 1px 0 rgba(248,245,255,.38)}
   .sq .coord{
     position:absolute;font-family:var(--mono);font-size:.62rem;font-weight:600;
     pointer-events:none;z-index:1
@@ -89,7 +90,7 @@
     content:'';position:absolute;inset:0;
     background:radial-gradient(circle, var(--hl-check) 0%, transparent 72%)
   }
-  .sq.sel::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--stamp-red)}
+  .sq.sel::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 3px var(--accent)}
   .sq.move::after{
     content:'';position:absolute;inset:0;
     background:radial-gradient(circle, rgba(46,97,73,.55) 0 13%, transparent 15%)
@@ -98,12 +99,12 @@
 
   #arrows{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
   .arrow-1{color:var(--seal-green)}
-  .arrow-2{color:var(--stamp-red)}
+  .arrow-2{color:var(--accent)}
   .arrow-3{color:var(--ink-soft)}
 
   #promo{
     position:absolute;inset:0;z-index:6;display:flex;align-items:center;justify-content:center;
-    background:rgba(28,26,21,.45)
+    background:rgba(27,25,31,.45)
   }
   #promo[hidden]{display:none}
   .promo-inner{
@@ -115,7 +116,7 @@
     background:var(--paper-2);border:1.5px solid var(--ink);border-radius:8px
   }
   .promo-btn:hover{transform:translateY(-1px)}
-  .promo-btn:focus-visible{outline:3px solid var(--stamp-red);outline-offset:2px}
+  .promo-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
   #status{
     font-weight:600;color:var(--ink);margin:12px 0 0;min-height:1.6em;
@@ -140,7 +141,7 @@
     font-family:var(--mono);font-size:.82rem;background:var(--paper-2);color:var(--ink);
     border:1.5px solid var(--line);border-radius:6px;padding:5px 8px
   }
-  .controls select:focus-visible,.controls input:focus-visible{outline:3px solid var(--stamp-red);outline-offset:2px}
+  .controls select:focus-visible,.controls input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
   .controls .chk{justify-content:flex-start}
   .controls input[type=checkbox]{width:16px;height:16px;accent-color:var(--seal-green)}
   .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
@@ -151,15 +152,15 @@
   }
   .btn:hover:not(:disabled){transform:translateY(-1px)}
   .btn:disabled{opacity:.45;cursor:default}
-  .btn:focus-visible{outline:3px solid var(--stamp-red);outline-offset:2px}
-  .btn.primary{background:var(--stamp-red);color:#F3EDDD;border-color:var(--stamp-red)}
+  .btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+  .btn.primary{background:var(--accent);color:#F0EAFC;border-color:var(--accent)}
 
   #tutor-list{list-style:none;margin:0;padding:0}
   #tutor-list li{display:flex;gap:9px;margin:0 0 10px;font-size:.9rem;color:var(--ink-soft)}
   #tutor-list li:last-child{margin-bottom:0}
   .hint-chip{flex:0 0 auto;width:12px;height:12px;border-radius:3px;margin-top:5px}
   .hint-chip.c1{background:var(--seal-green)}
-  .hint-chip.c2{background:var(--stamp-red)}
+  .hint-chip.c2{background:var(--accent)}
   .hint-chip.c3{background:var(--ink-soft)}
   .hint-san{font-family:var(--mono);font-weight:700;color:var(--ink)}
   .hint-score{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft)}
@@ -171,8 +172,8 @@
   #tutor-list .hint-text{flex:1;min-width:0}
   #tutor-list summary{cursor:pointer;list-style:none}
   #tutor-list summary::-webkit-details-marker{display:none}
-  #tutor-list summary:focus-visible{outline:3px solid var(--stamp-red);outline-offset:2px;border-radius:4px}
-  #tutor-list .more-label{font-family:var(--mono);font-size:.7rem;color:var(--stamp-red);margin-left:6px;white-space:nowrap}
+  #tutor-list summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:4px}
+  #tutor-list .more-label{font-family:var(--mono);font-size:.7rem;color:var(--accent);margin-left:6px;white-space:nowrap}
   #tutor-list .more-label::after{content:'More ▾'}
   #tutor-list details[open] .more-label::after{content:'Less ▴'}
   #tutor-list .hint-more{
@@ -185,7 +186,7 @@
   }
   #movelist li{padding:2px 0;border-bottom:1px dashed var(--line)}
   #movelist li:last-child{border-bottom:0}
-  #movelist .mvno{color:var(--stamp-red);display:inline-block;min-width:2.4em}
+  #movelist .mvno{color:var(--accent);display:inline-block;min-width:2.4em}
 
   /* ---------- report ---------- */
   #report-section{margin-top:8px}
@@ -211,32 +212,33 @@
     display:inline-block;font-family:var(--mono);font-size:.68rem;letter-spacing:.06em;
     text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1.5px solid transparent
   }
-  .b-best{background:var(--seal-green);color:#F3EDDD}
+  .b-best{background:var(--seal-green);color:#F0EAFC}
   .b-good{background:var(--paper-2);color:var(--ink);border-color:var(--line)}
-  .b-inacc{background:var(--amber);color:#F3EDDD}
-  .b-mist{background:transparent;color:var(--stamp-red);border-color:var(--stamp-red)}
-  .b-blun{background:var(--stamp-red);color:#F3EDDD}
+  .b-inacc{background:var(--amber);color:#F0EAFC}
+  .b-mist{background:transparent;color:var(--alert);border-color:var(--alert)}
+  .b-blun{background:var(--alert);color:#F0EAFC}
   .b-dec{background:transparent;color:var(--ink-soft);border-color:var(--line)}
   .report-note{font-size:.86rem}
 
   footer{border-top:2px solid var(--ink);padding:22px 0 60px;margin-top:36px;color:var(--ink-soft);font-size:.9rem}
-  footer a{color:var(--stamp-red)}
+  footer a{color:var(--accent)}
 
   /* ---------- dark mode ---------- */
   [data-theme="dark"]{
     color-scheme:dark;
-    --paper:#17150F;
-    --paper-2:#1F1B14;
-    --card:#221E17;
-    --ink:#ECE3D0;
-    --ink-soft:#B3AA96;
-    --line:#403829;
-    --stamp-red:#E08A7C;
+    --paper:#16141A;
+    --paper-2:#1D1A22;
+    --card:#201D25;
+    --ink:#E7E0F6;
+    --ink-soft:#AEA6BE;
+    --line:#3B3647;
+    --accent:#AD96E0;
     --seal-green:#69B294;
+    --alert:#E08A7C;
     --shadow:0 2px 0 rgba(0,0,0,.45);
-    --sq-light:#4E442E;
-    --sq-dark:#332C20;
-    --hl-last:rgba(224,138,124,.28);
+    --sq-light:#4C4462;
+    --sq-dark:#302B3D;
+    --hl-last:rgba(173,150,224,.58);
     --hl-check:rgba(224,138,124,.6);
     --amber:#D9A34A;
   }
@@ -246,12 +248,12 @@
       radial-gradient(circle at 82% 78%, rgba(0,0,0,.25), transparent 45%);
   }
   [data-theme="dark"] code{background:rgba(255,255,255,.07)}
-  [data-theme="dark"] .pb{text-shadow:-1px -1px 0 rgba(236,227,208,.55),1px -1px 0 rgba(236,227,208,.55),-1px 1px 0 rgba(236,227,208,.55),1px 1px 0 rgba(236,227,208,.55)}
-  /* keep red fills dark-red so cream text stays high-contrast */
-  [data-theme="dark"] .btn.primary{background:#B23A2E;border-color:#B23A2E;color:#F3EDDD}
-  [data-theme="dark"] .b-blun{background:#B23A2E;color:#F3EDDD}
-  [data-theme="dark"] .b-best{background:#2E6149;color:#F3EDDD}
-  [data-theme="dark"] .b-inacc{background:#8A6221;color:#F3EDDD}
+  [data-theme="dark"] .pb{text-shadow:-1px -1px 0 rgba(231,224,246,.55),1px -1px 0 rgba(231,224,246,.55),-1px 1px 0 rgba(231,224,246,.55),1px 1px 0 rgba(231,224,246,.55)}
+  /* keep filled buttons and badges deep so the light text stays high-contrast */
+  [data-theme="dark"] .btn.primary{background:#6840A6;border-color:#6840A6;color:#F0EAFC}
+  [data-theme="dark"] .b-blun{background:#B23A2E;color:#F0EAFC}
+  [data-theme="dark"] .b-best{background:#2E6149;color:#F0EAFC}
+  [data-theme="dark"] .b-inacc{background:#8A6221;color:#F0EAFC}
 
   #theme-toggle{
     position:fixed;top:14px;right:14px;z-index:10;
@@ -262,7 +264,7 @@
     transition:transform .12s ease;
   }
   #theme-toggle:hover{transform:translateY(-1px)}
-  #theme-toggle:focus-visible{outline:3px solid var(--stamp-red);outline-offset:3px}
+  #theme-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 <script>
   /* apply saved/OS theme before paint */
@@ -333,7 +335,7 @@
             <p class="tutor-book" id="tutor-book" hidden></p>
             <ol id="tutor-list"></ol>
             <p class="tutor-empty" id="tutor-empty">Arrows appear here on your turn: green is
-            the engine's top choice, red and grey are the runners-up.</p>
+            the engine's top choice, purple and grey are the runners-up.</p>
           </div>
 
           <div class="panel-box">
@@ -1818,7 +1820,7 @@ function maybeTutor() {
   if (bk) tutorBookEl.textContent = 'Book: ' + bk.name + '. ' + bk.plan;
   if (!G.tutorOn) { tutorEmptyEl.textContent = 'Tutor arrows are off.'; return; }
   if (G.phase !== 'playerTurn') {
-    tutorEmptyEl.textContent = 'Arrows appear here on your turn: green is the engine’s top choice, red and grey are the runners-up.';
+    tutorEmptyEl.textContent = 'Arrows appear here on your turn: green is the engine’s top choice, purple and grey are the runners-up.';
     return;
   }
   tutorEmptyEl.textContent = 'Thinking about your best options…';

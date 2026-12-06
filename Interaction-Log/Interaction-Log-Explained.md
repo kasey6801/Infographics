@@ -4,7 +4,7 @@ This is the companion explainer for `index.html` (the Interaction Log field-guid
 what the page shows, the design choices behind it, how the underlying log and its command actually
 work, and a single prompt at the end that recreates the whole HTML file from scratch.
 
-The page is one self-contained HTML file: warm "field guide" styling, five numbered panels, and a
+The page is one self-contained HTML file: Royal violet "field guide" styling, five numbered panels, and a
 static rendered sample of a log entry. It is an explainer about a workflow, not an interactive tool,
 so there is no calculator and no live simulator. There is no server and no network call.
 
@@ -73,7 +73,7 @@ slash command. On each run the skill:
    one line: folder, date, and how many prompts and changes were logged.
 
 If `Interaction-Log.html` does not exist yet, the skill first creates it from a built-in base
-template (the same warm palette, a header, an empty `<main id="log">`, and expand and collapse
+template (its own built-in palette, a header, an empty `<main id="log">`, and expand and collapse
 controls), so the first run works with no setup.
 
 ---
@@ -91,23 +91,23 @@ controls), so the first run works with no setup.
 
 ## 5. Theming and style
 
-The look is the shared "field guide" language: warm paper and ink, bold 1.5px ink borders, a hard
+The look is the shared "field guide" language: Royal violet surfaces and ink, bold 1.5px ink borders, a hard
 printed offset shadow, mono uppercase eyebrows and labels, and a heavy display headline.
 
 Palette (CSS variables in `:root`, light is the default):
 
 ```css
---paper:#E9E1CF; --paper-2:#E1D8C2; --card:#F3EDDD;
---ink:#1C1A15;   --ink-soft:#4A463C; --line:#C5BAA0;
---stamp-red:#B23A2E;   /* links, eyebrows, prompt accents, step badges */
+--paper:#E4DEF3; --paper-2:#DCD4ED; --card:#F0EAFC;
+--ink:#1B191F;   --ink-soft:#484450; --line:#BFB5D3;
+--accent:#6840A6;   /* links, eyebrows, prompt accents, step badges */
 --seal-green:#2E6149;  /* change bullets, benefit list */
---shadow:0 2px 0 rgba(28,26,21,.14);
+--shadow:0 2px 0 rgba(27,25,31,.14);
 ```
 
 The static sample panel reuses the log's own entry styling so the replica looks exactly like the
 real thing, minus the collapse behaviour (it is a static diagram, not a live `<details>`). The
-numbered step badges and the panel number chips keep a hardcoded `#B23A2E` background with cream
-text so the contrast stays high in dark mode, where `--stamp-red` lightens. The command line and the
+numbered step badges and the panel number chips keep a hardcoded `#6840A6` background with light
+text so the contrast stays high in dark mode, where `--accent` lightens. The command line and the
 markup `pre` block stay dark in both themes, as the style guide prescribes for inverted panels.
 
 Dark mode is standard: variables are overridden under `[data-theme="dark"]` on `<html>`, the body's
@@ -119,7 +119,7 @@ paint to avoid a flash. All `localStorage` access is wrapped in `try/catch`.
 
 ## 6. Accessibility and security
 
-- Semantic structure, an `aria-label`ed toggle button, stamp-red `:focus-visible` outlines, and
+- Semantic structure, an `aria-label`ed toggle button, violet `:focus-visible` outlines, and
   strong contrast in both themes.
 - No external resources, no fonts to download, no analytics, no network calls.
 - No user input and no `innerHTML` writes: the page is fully static markup, so there is no XSS
@@ -145,27 +145,27 @@ HARD CONSTRAINTS
 - Include a "referrer" no-referrer meta and an MIT License line in the footer linking to LICENSE.
 - All localStorage access wrapped in try/catch.
 
-STYLE (warm "field guide", paper and ink)
+STYLE (Royal violet "field guide")
 - Light default with a standard dark mode. Palette as CSS variables in :root:
-  --paper:#E9E1CF; --paper-2:#E1D8C2; --card:#F3EDDD; --ink:#1C1A15; --ink-soft:#4A463C;
-  --line:#C5BAA0; --stamp-red:#B23A2E; --seal-green:#2E6149; --shadow:0 2px 0 rgba(28,26,21,.14).
-- Dark mode overrides under [data-theme="dark"] on <html>: --paper:#17150F; --paper-2:#1F1B14;
-  --card:#221E17; --ink:#ECE3D0; --ink-soft:#B3AA96; --line:#403829; --stamp-red:#E08A7C;
+  --paper:#E4DEF3; --paper-2:#DCD4ED; --card:#F0EAFC; --ink:#1B191F; --ink-soft:#484450;
+  --line:#BFB5D3; --accent:#6840A6; --seal-green:#2E6149; --shadow:0 2px 0 rgba(27,25,31,.14).
+- Dark mode overrides under [data-theme="dark"] on <html>: --paper:#16141A; --paper-2:#1D1A22;
+  --card:#201D25; --ink:#E7E0F6; --ink-soft:#AEA6BE; --line:#3B3647; --accent:#AD96E0;
   --seal-green:#69B294; --shadow:0 2px 0 rgba(0,0,0,.45).
 - Panels: --card background, 1.5px solid --ink border, radius ~10px, hard offset --shadow. Mono
-  uppercase section labels with wide letter-spacing and a stamp-red numbered chip. Heavy clamp() h1
-  with one word accented in stamp-red. Body line-height ~1.58. Centered .wrap, max-width ~820px,
+  uppercase section labels with wide letter-spacing and a violet numbered chip. Heavy clamp() h1
+  with one word accented in violet. Body line-height ~1.58. Centered .wrap, max-width ~820px,
   padding 0 22px. Body on --paper with two faint radial gradients (toned to .04 in dark).
-- Number-badge chips and step circles use a hardcoded #B23A2E background with cream (#F3EDDD) text so
+- Number-badge chips and step circles use a hardcoded #6840A6 background with light (#F0EAFC) text so
   they stay high-contrast in dark mode.
-- Any inverted panel (a command line, a code pre block) stays dark in both themes: #1C1A15 background,
-  #E9E1CF text.
+- Any inverted panel (a command line, a code pre block) stays dark in both themes: #1B191F background,
+  #E4DEF3 text.
 - Fixed top-right theme toggle (mono) showing "moon Dark" / "sun Light", aria-labelled. A head script
   sets the theme before paint from localStorage('theme') with a prefers-color-scheme fallback
-  (try/catch). Global stamp-red :focus-visible outlines.
+  (try/catch). Global violet :focus-visible outlines.
 
 LAYOUT
-- Header: mono stamp-red eyebrow "Workflow, Activity log", an h1 "The Interaction Log" with "Log"
+- Header: mono violet eyebrow "Workflow, Activity log", an h1 "The Interaction Log" with "Log"
   accented, and a one-line lede describing a self-contained activity log at a project root, grouped
   by folder then date, newest first, kept current with one command.
 - Five numbered .panel sections:
@@ -174,7 +174,7 @@ LAYOUT
   2) Anatomy of an entry: render a STATIC replica of a log entry (do not use a live <details>): a
      folder header row (a rotated chevron, a monospace folder path, and a right-aligned date count),
      then a folder body with one dated section containing an ISO date heading, a "Prompts" label with
-     a numbered list styled with a stamp-red left border and counter, and a "Summary of changes" label
+     a numbered list styled with a violet left border and counter, and a "Summary of changes" label
      with a list of green triangle bullets whose file paths are wrapped in <code>. Follow with short
      callouts naming each part, then a dark <pre> block showing the entry markup (HTML-escaped).
   3) How to create it: show the command "/Interaction-log [optional note]" in an inverted dark line,

@@ -4,7 +4,7 @@ This is the companion explainer for `index.html` (the EV vs ICE Decision Guide).
 how the page is put together, the math behind every number, and a single prompt at the end that
 recreates the whole HTML file from scratch.
 
-The guide is one self-contained HTML file: warm "field guide" styling, an interactive
+The guide is one self-contained HTML file: Royal violet "field guide" styling, an interactive
 total-cost-of-ownership (TCO) calculator that compares an electric vehicle (EV) against an
 internal-combustion-engine vehicle (ICE), and a dual-pole gauge that swings toward whichever is
 cheaper to own. Hybrids and plug-in hybrids are out of scope by design.
@@ -241,23 +241,23 @@ becomes 19,000 km), a small rounding step that is expected for a stepped slider.
 
 ## 6. Theming and style
 
-The look is the shared "field guide" language: warm paper and ink, bold 1.5px ink borders, a hard
+The look is the shared "field guide" language: Royal violet surfaces and ink, bold 1.5px ink borders, a hard
 printed offset shadow, mono uppercase eyebrows and labels, and a heavy display headline.
 
 Palette (CSS variables in `:root`, light is the default):
 
 ```css
---paper:#E9E1CF; --paper-2:#E1D8C2; --card:#F3EDDD;
---ink:#1C1A15;   --ink-soft:#4A463C; --line:#C5BAA0;
---stamp-red:#B23A2E;   /* links, eyebrows, CTAs, slider thumbs */
+--paper:#E4DEF3; --paper-2:#DCD4ED; --card:#F0EAFC;
+--ink:#1B191F;   --ink-soft:#484450; --line:#BFB5D3;
+--accent:#6840A6;   /* links, eyebrows, CTAs, slider thumbs */
 --seal-green:#2E6149;  /* EV accent */
 --warp:#E8590C;        /* sparing brand orange */
---shadow:0 2px 0 rgba(28,26,21,.14);
+--shadow:0 2px 0 rgba(27,25,31,.14);
 ```
 
 Drivetrain accents are kept separate from the link color: **EV uses seal-green**, **ICE uses a
-combustion orange**, and stamp-red stays reserved for links, eyebrows, and the step badges. The
-five stacked-bar segments are their own earth-tone variables (`--seg-buy`, `--seg-maint`,
+combustion orange**, and violet stays reserved for links, eyebrows, and the step badges. The
+five stacked-bar segments are their own muted variables (`--seg-buy`, `--seg-maint`,
 `--seg-fin`, `--seg-ins`) plus the EV/ICE accent for energy.
 
 Dark mode is standard. The variables are overridden under `[data-theme="dark"]` on `<html>`, the
@@ -272,7 +272,7 @@ in `try/catch` so a sandboxed preview that blocks storage degrades gracefully in
 ## 7. Accessibility and security
 
 - Semantic structure, labelled inputs, an `aria-label`ed icon-free toggle button, a radiogroup for
-  units, and stamp-red `:focus-visible` outlines. The reset control is keyboard operable
+  units, and violet `:focus-visible` outlines. The reset control is keyboard operable
   (`role="button"`, `tabindex`, Enter/Space).
 - No external resources, no fonts to download, no analytics, no network calls.
 - The only `innerHTML` writes are built from hardcoded class literals plus numbers that have passed
@@ -299,16 +299,16 @@ HARD CONSTRAINTS
 - Include a "referrer" no-referrer meta and an MIT License line in the footer linking to LICENSE.
 - No localStorage usage except wrapped in try/catch.
 
-STYLE (warm "field guide", paper and ink)
+STYLE (Royal violet "field guide")
 - Light default with a standard dark mode. Palette as CSS variables in :root:
-  --paper:#E9E1CF; --paper-2:#E1D8C2; --card:#F3EDDD; --ink:#1C1A15; --ink-soft:#4A463C;
-  --line:#C5BAA0; --stamp-red:#B23A2E; --seal-green:#2E6149; --warp:#E8590C;
-  --shadow:0 2px 0 rgba(28,26,21,.14).
-- Dark mode overrides under [data-theme="dark"] on <html>: --paper:#17150F; --paper-2:#1F1B14;
-  --card:#221E17; --ink:#ECE3D0; --ink-soft:#B3AA96; --line:#403829; --stamp-red:#E08A7C;
+  --paper:#E4DEF3; --paper-2:#DCD4ED; --card:#F0EAFC; --ink:#1B191F; --ink-soft:#484450;
+  --line:#BFB5D3; --accent:#6840A6; --seal-green:#2E6149; --warp:#E8590C;
+  --shadow:0 2px 0 rgba(27,25,31,.14).
+- Dark mode overrides under [data-theme="dark"] on <html>: --paper:#16141A; --paper-2:#1D1A22;
+  --card:#201D25; --ink:#E7E0F6; --ink-soft:#AEA6BE; --line:#3B3647; --accent:#AD96E0;
   --seal-green:#69B294; --shadow:0 2px 0 rgba(0,0,0,.45).
-- Drivetrain accents: EV = seal-green, ICE = a combustion orange (about #C2410C light, #F0883C
-  dark). Keep stamp-red for links, eyebrows, step badges, and slider thumbs.
+- Drivetrain accents: EV = seal-green, ICE = a combustion orange (about #B33A09 light, #F0883C
+  dark). Keep violet for links, eyebrows, step badges, and slider thumbs.
 - Cards/panels: --card background, 1.5px solid --ink border, radius ~10px, hard offset --shadow.
   Mono uppercase eyebrows and section labels with wide letter-spacing. Heavy clamp() h1. Body
   line-height ~1.58. Centered .wrap, max-width ~980px, padding 0 22px. Body sits on --paper with
@@ -316,10 +316,10 @@ STYLE (warm "field guide", paper and ink)
 - Fixed top-right theme toggle button (mono) showing "moon Dark" / "sun Light", aria-labelled. A
   head script sets the theme before paint from localStorage('theme') with a prefers-color-scheme
   fallback (try/catch). Light is the absence of data-theme; dark is data-theme="dark".
-- Global stamp-red :focus-visible outlines.
+- Global violet :focus-visible outlines.
 
 LAYOUT
-- Header: mono stamp-red eyebrow, an h1 "EV vs ICE" (EV in green, ICE in orange), a one-line lede,
+- Header: mono violet eyebrow, an h1 "EV vs ICE" (EV in green, ICE in orange), a one-line lede,
   and an explainer paragraph defining EV and ICE and stating hybrids/PHEVs are excluded.
 - A units segmented toggle (Imperial / Metric) above the panels.
 - Two-column grid (collapses to one on narrow screens): left = input panels, right = a sticky

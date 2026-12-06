@@ -8,17 +8,20 @@
   :root{
     --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-    --paper:#E9E1CF;
-    --paper-2:#E1D8C2;
-    --ink:#1C1A15;
-    --ink-soft:#4A463C;
-    --line:#C5BAA0;
-    --stamp-red:#B23A2E;
+    --paper:#E4DEF3;
+    --paper-2:#DCD4ED;
+    --card:#F0EAFC;
+    --ink:#1B191F;
+    --ink-soft:#484450;
+    --line:#BFB5D3;
+    --accent:#6840A6;
     --seal-green:#2E6149;
-    --warp:#E8590C;       /* cloudflare-ish brand orange, used sparingly */
+    --warp:#E8590C;       /* Cloudflare orange: brand marks and the "some" level only */
+    --some:#B04408;       /* the same orange, deep enough for small text */
+    --on-dark:#AD96E0;    /* accent on the always-dark panels */
     --read:#B23A2E;       /* "exposed" tone */
     --hidden:#2E6149;     /* "protected" tone */
-    --shadow: 0 2px 0 rgba(28,26,21,.14);
+    --shadow: 0 2px 0 rgba(27,25,31,.14);
   }
 
   *{box-sizing:border-box}
@@ -28,7 +31,7 @@
     background:var(--paper);
     background-image:
       radial-gradient(circle at 18% 12%, rgba(255,255,255,.35), transparent 40%),
-      radial-gradient(circle at 82% 78%, rgba(28,26,21,.05), transparent 45%);
+      radial-gradient(circle at 82% 78%, rgba(27,25,31,.05), transparent 45%);
     color:var(--ink);
     font-family:var(--sans);
     line-height:1.55;
@@ -51,7 +54,7 @@
   p{margin:0 0 14px}
   .lede{font-size:clamp(17px,2.4vw,21px);color:var(--ink-soft);max-width:62ch}
   .mono{font-family:var(--mono)}
-  .sec-num{font-family:var(--mono);font-size:13px;color:var(--warp);letter-spacing:.1em}
+  .sec-num{font-family:var(--mono);font-size:13px;color:var(--accent);letter-spacing:.1em}
 
   /* ---------- hero ---------- */
   header{padding:64px 0 26px;position:relative}
@@ -61,17 +64,17 @@
     font-family:var(--mono);font-size:12px;letter-spacing:.14em;
     padding:7px 14px;border-radius:3px 3px 0 0;text-transform:uppercase;
   }
-  .filetab .dot{width:8px;height:8px;border-radius:50%;background:var(--warp)}
+  .filetab .dot{width:8px;height:8px;border-radius:50%;background:var(--on-dark)}
   .hero-line{height:3px;background:var(--ink);margin-top:-1px}
   /* hero: how the data gets used */
   .uses{margin-top:30px}
   .uses-label{font-family:var(--mono);font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:13px;display:block}
   .uses-grid{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-  .use{flex:0 1 calc(33.333% - 8px);background:var(--paper-2);border:1.5px solid var(--ink);border-radius:6px;padding:15px;box-shadow:var(--shadow)}
+  .use{flex:0 1 calc(33.333% - 8px);background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:15px;box-shadow:var(--shadow)}
   .use .ug{font-size:22px;line-height:1;display:block;margin-bottom:9px}
   .use h4{font-family:var(--sans);font-weight:800;font-size:14.5px;margin:0 0 5px;line-height:1.1}
   .use p{font-size:12.8px;color:var(--ink-soft);margin:0;line-height:1.4}
-  .uses-caveat{margin-top:14px;font-size:13px;color:var(--ink-soft);font-style:italic;border-left:3px solid var(--warp);padding-left:13px}
+  .uses-caveat{margin-top:14px;font-size:13px;color:var(--ink-soft);font-style:italic;border-left:3px solid var(--accent);padding-left:13px}
 
   /* ---------- generic section ---------- */
   section{padding:42px 0;border-top:1px solid var(--line)}
@@ -80,7 +83,7 @@
   /* ---------- primer cards ---------- */
   .who{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;align-items:stretch}
   .card{
-    background:var(--paper-2);border:1.5px solid var(--ink);border-radius:6px;
+    background:var(--card);border:1.5px solid var(--ink);border-radius:6px;
     padding:18px 18px 16px;box-shadow:var(--shadow);position:relative;
     display:flex;flex-direction:column;
   }
@@ -89,8 +92,8 @@
     text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px;display:block;
   }
   .card .glyph{font-size:26px;line-height:1;margin-bottom:10px;display:block}
-  .card.watcher{border-color:var(--stamp-red)}
-  .card.watcher .role{color:var(--stamp-red)}
+  .card.watcher{border-color:var(--read)}
+  .card.watcher .role{color:var(--read)}
   .device-note{
     margin-top:13px;padding:11px 12px;border-radius:6px;
     background:rgba(178,58,46,.07);border:1px solid rgba(178,58,46,.32);
@@ -99,24 +102,24 @@
   .dn-flag{
     display:inline-flex;align-items:center;gap:5px;margin-bottom:6px;
     font-family:var(--mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;
-    color:var(--stamp-red);font-weight:700;
+    color:var(--read);font-weight:700;
   }
   .isp-note{
     margin-top:13px;padding:11px 12px;border-radius:6px;
-    background:rgba(28,26,21,.05);border:1px solid var(--line);
+    background:rgba(27,25,31,.05);border:1px solid var(--line);
     font-size:12.5px;line-height:1.42;color:var(--ink-soft);
   }
   .isp-note .dn-flag{color:var(--ink-soft)}
   .note{
     margin-top:22px;font-size:15px;color:var(--ink-soft);
-    border-left:3px solid var(--warp);padding:8px 0 8px 14px;
+    border-left:3px solid var(--accent);padding:8px 0 8px 14px;
   }
   .note b{color:var(--ink)}
 
   /* ---------- the redaction hero (signature) ---------- */
   .scenarios{display:flex;flex-direction:column;gap:16px}
   .scn{
-    background:#F2EBDB;border:1.5px solid var(--ink);border-radius:6px;
+    background:#F0EAFC;border:1.5px solid var(--ink);border-radius:6px;
     padding:16px 18px;box-shadow:var(--shadow);
   }
   .scn-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:12px;flex-wrap:wrap}
@@ -127,8 +130,8 @@
     background:var(--ink);color:var(--paper);border-radius:4px;
     padding:13px 14px;overflow-x:auto;white-space:nowrap;
   }
-  .logline .t{color:#9b9580}
-  .logline .field{color:#F2EBDB}
+  .logline .t{color:#9C95AB}
+  .logline .field{color:#F0EAFC}
   /* redaction bar */
   .rd{position:relative;display:inline-block;border-radius:2px;cursor:pointer}
   .rd .w{background:var(--paper);color:var(--paper);border-radius:2px;padding:0 3px;transition:color .18s,background .18s}
@@ -145,8 +148,8 @@
 
   /* ---------- three switches ---------- */
   .switches{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .switch{background:var(--paper-2);border:1.5px solid var(--ink);border-radius:6px;padding:18px;box-shadow:var(--shadow)}
-  .switch .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--warp);text-transform:uppercase}
+  .switch{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:18px;box-shadow:var(--shadow)}
+  .switch .k{font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
   .opts{list-style:none;margin:12px 0 0;padding:0;font-size:14px}
   .opts li{padding:8px 0;border-top:1px dashed var(--line)}
   .opts li:first-child{border-top:none}
@@ -157,7 +160,7 @@
   .matrix{display:flex;flex-direction:column;gap:12px}
   .row{
     display:grid;grid-template-columns:1.15fr 1.35fr .9fr;gap:0;
-    background:var(--paper-2);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:var(--shadow);
+    background:var(--card);border:1.5px solid var(--ink);border-radius:6px;overflow:hidden;box-shadow:var(--shadow);
   }
   .row > div{padding:15px 16px}
   .row .want{border-right:1px solid var(--line)}
@@ -188,7 +191,7 @@
   /* ---------- the catch ---------- */
   .catch{background:var(--ink);color:var(--paper);border-radius:8px;padding:30px 26px;position:relative;overflow:hidden}
   .catch h2{color:var(--paper)}
-  .catch p{color:#D8CFB9;max-width:60ch}
+  .catch p{color:#D3CBE3;max-width:60ch}
   .catch .stamp{
     position:absolute;top:18px;right:18px;
     font-family:var(--mono);font-weight:700;font-size:13px;letter-spacing:.1em;
@@ -196,20 +199,20 @@
     transform:rotate(7deg);opacity:.9;
   }
   .trade{display:flex;align-items:center;gap:14px;margin-top:18px;flex-wrap:wrap;font-family:var(--mono);font-size:13px}
-  .trade .chip{border:1.5px solid #5a5648;border-radius:999px;padding:6px 13px;color:var(--paper)}
-  .trade .arrow{color:var(--warp);font-size:18px}
+  .trade .chip{border:1.5px solid #5A5468;border-radius:999px;padding:6px 13px;color:var(--paper)}
+  .trade .arrow{color:var(--on-dark);font-size:18px}
 
   /* ---------- zero trust contrast ---------- */
   .zt{margin-top:18px}
   .zt-intro{font-size:15.5px;color:var(--ink-soft);margin:0 0 16px;max-width:64ch}
   .zt-intro b{color:var(--ink)}
   .zt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-  .zt-col{background:var(--paper-2);border:1.5px solid var(--ink);border-radius:6px;padding:18px;box-shadow:var(--shadow);border-left-width:5px}
+  .zt-col{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;padding:18px;box-shadow:var(--shadow);border-left-width:5px}
   .zt-col.you{border-left-color:var(--seal-green)}
-  .zt-col.org{border-left-color:var(--stamp-red)}
+  .zt-col.org{border-left-color:var(--read)}
   .zt-tag{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:4px}
   .zt-col.you .zt-tag{color:var(--seal-green)}
-  .zt-col.org .zt-tag{color:var(--stamp-red)}
+  .zt-col.org .zt-tag{color:var(--read)}
   .zt-col h3{margin-bottom:12px}
   .zt-list{list-style:none;margin:0;padding:0;font-size:13.8px;line-height:1.45}
   .zt-list li{padding:7px 0 7px 22px;position:relative;border-top:1px dashed var(--line);color:var(--ink-soft)}
@@ -217,20 +220,20 @@
   .zt-list li::before{position:absolute;left:0;top:7px;font-family:var(--mono)}
   .zt-col.you .zt-list li::before{content:"✓";color:var(--seal-green)}
   .zt-col.org .zt-list li::before{content:"👁";font-size:12px}
-  .zt-bottom{margin-top:16px;font-size:14.5px;border-left:3px solid var(--stamp-red);padding:8px 0 8px 14px;color:var(--ink)}
-  .zt-bottom b{color:var(--stamp-red)}
+  .zt-bottom{margin-top:16px;font-size:14.5px;border-left:3px solid var(--accent);padding:8px 0 8px 14px;color:var(--ink)}
+  .zt-bottom b{color:var(--accent)}
 
   /* ---------- resources ---------- */
   .links{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
   .lnk{
     display:flex;flex-direction:column;text-decoration:none;color:var(--ink);
-    background:var(--paper-2);border:1.5px solid var(--ink);border-radius:6px;
+    background:var(--card);border:1.5px solid var(--ink);border-radius:6px;
     padding:18px;box-shadow:var(--shadow);transition:transform .15s ease,box-shadow .15s ease,background .15s ease;
   }
-  .lnk:hover,.lnk:focus-visible{transform:translateY(-3px);box-shadow:0 6px 0 rgba(28,26,21,.16);background:#ECE4D2;outline:none}
+  .lnk:hover,.lnk:focus-visible{transform:translateY(-3px);box-shadow:0 6px 0 rgba(27,25,31,.16);background:#E8E0F8;outline:none}
   .lnk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
   .lnk-title{font-family:var(--sans);font-weight:800;font-size:17px;line-height:1.1}
-  .lnk-ext{font-family:var(--mono);color:var(--warp);font-size:18px;flex-shrink:0;transition:transform .15s ease}
+  .lnk-ext{font-family:var(--mono);color:var(--accent);font-size:18px;flex-shrink:0;transition:transform .15s ease}
   .lnk:hover .lnk-ext{transform:translate(2px,-2px)}
   .lnk-desc{font-size:13.5px;color:var(--ink-soft);line-height:1.4;flex-grow:1}
   .lnk-url{
@@ -238,7 +241,7 @@
     color:var(--ink);margin-top:14px;padding-top:11px;border-top:1px dashed var(--line);
     word-break:break-all;
   }
-  .lnk-url::before{content:"↳ ";color:var(--warp)}
+  .lnk-url::before{content:"↳ ";color:var(--accent)}
 
   /* ---------- footer ---------- */
   footer{padding:36px 0 60px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:13px}
@@ -263,18 +266,20 @@
     html{scroll-behavior:auto}
     .rd .w{transition:none}
   }
-  .rd:focus-visible{outline:2px solid var(--warp);outline-offset:2px}
+  .rd:focus-visible{outline:2px solid var(--on-dark);outline-offset:2px}
 
   /* ---------- dark mode ---------- */
   [data-theme="dark"]{
-    --paper:#17150F;
-    --paper-2:#211C15;
-    --ink:#ECE3D0;
-    --ink-soft:#B3AA96;
-    --line:#3D3528;
-    --stamp-red:#E08A7C;
+    --paper:#16141A;
+    --paper-2:#1D1A22;
+    --card:#201D25;
+    --ink:#E7E0F6;
+    --ink-soft:#AEA6BE;
+    --line:#3B3647;
+    --accent:#AD96E0;
     --seal-green:#69B294;
     --warp:#F2914A;
+    --some:#F2914A;
     --read:#E08A7C;
     --hidden:#69B294;
     --shadow:0 2px 0 rgba(0,0,0,.45);
@@ -285,27 +290,27 @@
       radial-gradient(circle at 82% 78%, rgba(0,0,0,.28), transparent 45%);
   }
   /* keep the intentionally-dark panels dark (terminal / app mockup / emphasis) */
-  [data-theme="dark"] .filetab{background:#100D08;color:#E6DCC8}
-  [data-theme="dark"] .logline{background:#100D08;color:#E6DCC8}
-  [data-theme="dark"] .app-mode:not(.off){background:#100D08;color:#E6DCC8}
-  [data-theme="dark"] .catch{background:#221C13}
-  [data-theme="dark"] .catch h2{color:#ECE3D0}
-  [data-theme="dark"] .trade .chip{color:#E6DCC8}
+  [data-theme="dark"] .filetab{background:#0E0C12;color:#E4DEF3}
+  [data-theme="dark"] .logline{background:#0E0C12;color:#E4DEF3}
+  [data-theme="dark"] .app-mode:not(.off){background:#0E0C12;color:#E4DEF3}
+  [data-theme="dark"] .catch{background:#201D25}
+  [data-theme="dark"] .catch h2{color:#E7E0F6}
+  [data-theme="dark"] .trade .chip{color:#E4DEF3}
   /* fix hardcoded light surfaces */
-  [data-theme="dark"] .scn{background:#211C15}
+  [data-theme="dark"] .scn{background:#201D25}
   [data-theme="dark"] .isp-note{background:rgba(255,255,255,.04)}
-  [data-theme="dark"] .lnk:hover,[data-theme="dark"] .lnk:focus-visible{background:#2A2419;box-shadow:0 6px 0 rgba(0,0,0,.4)}
+  [data-theme="dark"] .lnk:hover,[data-theme="dark"] .lnk:focus-visible{background:#2A2633;box-shadow:0 6px 0 rgba(0,0,0,.4)}
 
   #theme-toggle{
     position:fixed;top:14px;right:14px;z-index:50;
     font-family:var(--mono);font-size:.78rem;
-    background:var(--paper-2);color:var(--ink);
+    background:var(--card);color:var(--ink);
     border:1.5px solid var(--ink);border-radius:8px;
     padding:7px 12px;cursor:pointer;box-shadow:var(--shadow);
     transition:transform .12s ease;
   }
   #theme-toggle:hover{transform:translateY(-1px)}
-  #theme-toggle:focus-visible{outline:3px solid var(--stamp-red);outline-offset:3px}
+  #theme-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 </style>
 <script>
   /* apply saved/OS theme before paint to avoid a flash of the wrong mode */
@@ -579,7 +584,7 @@
         <div class="sees">
           <span class="g">What your ISP sees</span>
           <div class="meter"><span class="seg on-amber"></span><span class="seg on-amber"></span><span class="seg off"></span></div>
-          <span class="lvl" style="color:var(--warp)">SOME</span>
+          <span class="lvl" style="color:var(--some)">SOME</span>
           <small>Lookups hidden, but ISP still sees the sites you connect to.</small>
         </div>
       </div>
@@ -594,7 +599,7 @@
         <div class="sees">
           <span class="g">What your ISP sees</span>
           <div class="meter"><span class="seg on-amber"></span><span class="seg on-amber"></span><span class="seg off"></span></div>
-          <span class="lvl" style="color:var(--warp)">SOME</span>
+          <span class="lvl" style="color:var(--some)">SOME</span>
           <small>You keep trust with your ISP for traffic; only DNS goes to Cloudflare.</small>
         </div>
       </div>
@@ -704,7 +709,7 @@
   <footer>
     <div class="where">Where to find these: open the 1.1.1.1 / WARP app → Settings &amp; Connectivity.</div>
     A plain-English explainer of the available options. Not affiliated with or endorsed by Cloudflare. "Sees some" means your ISP can still identify the sites you reach even when your DNS lookups are encrypted.
-    <div style="margin-top:8px">Released under the <a href="https://github.com/kasey6801/Infographics/blob/main/LICENSE" target="_blank" rel="noopener" style="color:var(--stamp-red)">MIT License</a>.</div>
+    <div style="margin-top:8px">Released under the <a href="https://github.com/kasey6801/Infographics/blob/main/LICENSE" target="_blank" rel="noopener" style="color:var(--accent)">MIT License</a>.</div>
   </footer>
 
 </div>

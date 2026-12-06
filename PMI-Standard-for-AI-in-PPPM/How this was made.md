@@ -48,7 +48,7 @@ The page was produced 2026-07-12 as a knowledge asset in the PDU claim workflow 
 
 ### Step 7: Restyle to the collection's design language
 
-The page was originally built in a blue report style (Segoe UI, white background, no dark mode). After moving into this collection it was restyled to the paper-and-ink field-guide style in `CC_Infographics/STYLE_GUIDE.md`: the shared CSS variable palette, mono uppercase eyebrows and section labels, 1.5px ink borders with hard offset shadows, a fixed top-right theme toggle with a no-flash head script and dark-mode overrides, stamp-red focus outlines, a print rule that forces the collapsibles open, and an MIT License footer. The six SVG figures were re-themed through CSS classes (ink hubs with paper text, paper-2 node boxes, a hardcoded stamp-red pill where cream text must stay high-contrast in dark mode) so they follow the theme toggle. All prose and citations were carried over unchanged, and a verification pass confirmed tag balance, zero em/en dashes, and no external resources beyond the LICENSE link.
+The page was originally built in a blue report style (Segoe UI, white background, no dark mode). After moving into this collection it was restyled to the field-guide style in `CC_Infographics/STYLE_GUIDE.md` (recolored to Royal violet in December 2026): the shared CSS variable palette, mono uppercase eyebrows and section labels, 1.5px ink borders with hard offset shadows, a fixed top-right theme toggle with a no-flash head script and dark-mode overrides, violet focus outlines, a print rule that forces the collapsibles open, and an MIT License footer. The six SVG figures were re-themed through CSS classes (ink hubs with paper text, paper-2 node boxes, a hardcoded violet pill where light text must stay high-contrast in dark mode) so they follow the theme toggle. All prose and citations were carried over unchanged, and a verification pass confirmed tag balance, zero em/en dashes, and no external resources beyond the LICENSE link.
 
 ---
 
@@ -128,18 +128,18 @@ Structure:
    PMI member benefit, and the overview is for personal reference and not a
    substitute for the standard.
 
-Design: paper-and-ink field-guide style. CSS variables for a warm paper
-background, ink text, a stamp-red accent, and a seal-green secondary
+Design: Royal violet field-guide style. CSS variables for a pale violet
+background (#E4DEF3), ink text, a violet accent (#6840A6), and a seal-green secondary
 accent, with dark-mode overrides under [data-theme="dark"]. Monospace
 uppercase eyebrows and section labels, hard offset shadows (0 2px 0),
 cards and stat tiles with 1.5px ink borders, a fixed top-right theme
 toggle persisted in localStorage under the shared key "theme" with a
-no-flash head script, stamp-red :focus-visible outlines, a centered
+no-flash head script, violet :focus-visible outlines, a centered
 reading column around 760px, a print rule that forces the collapsibles
 open, and an MIT License footer. Theme the SVG figures through CSS
 classes (ink hubs with paper text, paper-toned node boxes, line-colored
-connectors) so they follow the toggle, keeping any red pill at #B23A2E
-with cream text so contrast holds in dark mode. System fonts only,
+connectors) so they follow the toggle, keeping any violet pill at #6840A6
+with light text so contrast holds in dark mode. System fonts only,
 minimal inline JavaScript, everything in the one file.
 
 After building, verify: HTML tag balance, zero em/en dashes, no external

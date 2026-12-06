@@ -15,22 +15,22 @@
 :root{
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  --paper:#E9E1CF; --paper-2:#E1D8C2; --card:#F3EDDD;
-  --ink:#1C1A15; --ink-soft:#4A463C; --line:#C5BAA0;
-  --stamp-red:#B23A2E; --seal-green:#2E6149;
-  --shadow:0 2px 0 rgba(28,26,21,.14);
+  --paper:#E4DEF3; --paper-2:#DCD4ED; --card:#F0EAFC;
+  --ink:#1B191F; --ink-soft:#484450; --line:#BFB5D3;
+  --accent:#6840A6; --seal-green:#2E6149; --alert:#B23A2E;
+  --shadow:0 2px 0 rgba(27,25,31,.14);
 }
 [data-theme="dark"]{
   color-scheme:dark;
-  --paper:#17150F; --paper-2:#1F1B14; --card:#221E17;
-  --ink:#ECE3D0; --ink-soft:#B3AA96; --line:#403829;
-  --stamp-red:#E08A7C; --seal-green:#69B294;
+  --paper:#16141A; --paper-2:#1D1A22; --card:#201D25;
+  --ink:#E7E0F6; --ink-soft:#AEA6BE; --line:#3B3647;
+  --accent:#AD96E0; --seal-green:#69B294; --alert:#E08A7C;
   --shadow:0 2px 0 rgba(0,0,0,.45);
 }
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:var(--sans);color:var(--ink);line-height:1.6;min-height:100vh;
   background:radial-gradient(1100px 620px at 12% -8%, rgba(255,255,255,.55), transparent 60%),
-             radial-gradient(1000px 680px at 108% 112%, rgba(28,26,21,.10), transparent 60%),var(--paper);
+             radial-gradient(1000px 680px at 108% 112%, rgba(27,25,31,.10), transparent 60%),var(--paper);
   padding:2.4rem 0 4rem;}
 [data-theme="dark"] body{background:radial-gradient(1100px 620px at 12% -8%, rgba(255,255,255,.04), transparent 60%),
   radial-gradient(1000px 680px at 108% 112%, rgba(0,0,0,.35), transparent 60%),var(--paper);}
@@ -39,9 +39,9 @@ body{font-family:var(--sans);color:var(--ink);line-height:1.6;min-height:100vh;
   letter-spacing:.08em;text-transform:uppercase;background:var(--card);color:var(--ink);
   border:1.5px solid var(--ink);border-radius:6px;box-shadow:var(--shadow);padding:.42rem .6rem;cursor:pointer;}
 #theme-toggle:hover{transform:translateY(-1px)}
-:focus-visible{outline:2px solid var(--stamp-red);outline-offset:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .eyebrow{font-family:var(--mono);font-size:.72rem;font-weight:600;letter-spacing:.16em;
-  text-transform:uppercase;color:var(--stamp-red);margin-bottom:.5rem;}
+  text-transform:uppercase;color:var(--accent);margin-bottom:.5rem;}
 h1{font-size:clamp(1.7rem,4.5vw,2.35rem);font-weight:900;letter-spacing:-.02em;line-height:1.12;margin-bottom:.6rem;}
 .meta{color:var(--ink-soft);font-size:.92rem;margin-bottom:1.6rem;max-width:68ch;}
 h2{font-size:1.15rem;font-weight:800;margin:2rem 0 .6rem;}
@@ -51,19 +51,19 @@ p{margin-bottom:.7rem;}
 ul{padding-left:1.25rem;margin-bottom:.8rem;}
 li{margin-bottom:.35rem;}
 strong{font-weight:700}
-a{color:var(--stamp-red)} a:hover{text-decoration:underline}
+a{color:var(--accent)} a:hover{text-decoration:underline}
 
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.7rem;margin:1rem 0 .4rem;}
 .tile{background:var(--card);border:1.5px solid var(--ink);border-radius:6px;
   box-shadow:var(--shadow);padding:.7rem .7rem;text-align:center;}
-.tile .num{font-size:1.7rem;font-weight:900;color:var(--stamp-red);line-height:1.1;}
+.tile .num{font-size:1.7rem;font-weight:900;color:var(--accent);line-height:1.1;}
 .tile .lbl{font-family:var(--mono);font-size:.62rem;letter-spacing:.08em;text-transform:uppercase;
   color:var(--ink-soft);margin-top:.3rem;}
 
 .glance-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.8rem;margin:1rem 0;}
 .glance-card{background:var(--card);border:1.5px solid var(--ink);border-radius:8px;
   box-shadow:var(--shadow);padding:.85rem 1rem;transition:transform .12s ease,box-shadow .12s ease;}
-.glance-card:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(28,26,21,.14);}
+.glance-card:hover{transform:translateY(-2px);box-shadow:0 4px 0 rgba(27,25,31,.14);}
 [data-theme="dark"] .glance-card:hover{box-shadow:0 4px 0 rgba(0,0,0,.45);}
 .glance-card h4{margin:0 0 .3rem;font-size:.92rem;}
 .glance-card p{margin:0 0 .35rem;font-size:.85rem;color:var(--ink-soft);}
@@ -75,10 +75,10 @@ a{color:var(--stamp-red)} a:hover{text-decoration:underline}
 
 /* Status block for claims that are reported but not adopted policy. Deliberately
    distinct from .callout so a draft is never mistaken for a plan commitment. */
-.reported{background:transparent;border:2px dashed var(--stamp-red);border-radius:8px;
+.reported{background:transparent;border:2px dashed var(--alert);border-radius:8px;
   padding:.85rem 1rem;margin:1rem 0;}
 .reported .status{display:inline-block;font-family:var(--mono);font-size:.6rem;font-weight:700;
-  letter-spacing:.14em;text-transform:uppercase;color:#F3EDDD;background:#B23A2E;
+  letter-spacing:.14em;text-transform:uppercase;color:#F0EAFC;background:#B23A2E;
   border-radius:3px;padding:.15rem .45rem;margin-bottom:.45rem;}
 .reported h4{margin:0 0 .3rem;font-size:.92rem;}
 .reported p{margin:0 0 .4rem;font-size:.85rem;color:var(--ink-soft);}
@@ -88,14 +88,14 @@ a{color:var(--stamp-red)} a:hover{text-decoration:underline}
 /* Five-block signal meter, reused across every sector card. */
 .meter{display:inline-flex;gap:2px;vertical-align:middle;margin-left:.35rem;}
 .meter i{width:9px;height:9px;border:1.5px solid var(--ink);border-radius:1px;background:transparent;}
-.meter i.on{background:var(--stamp-red);}
+.meter i.on{background:var(--accent);}
 .sector-head{display:flex;align-items:center;justify-content:space-between;gap:.5rem;}
 .sector-head h4{margin:0;}
 
 ol.steps{list-style:none;padding-left:0;margin:1rem 0;counter-reset:step;}
 ol.steps li{counter-increment:step;position:relative;padding-left:2.7rem;margin-bottom:1rem;}
 ol.steps li::before{content:counter(step);position:absolute;left:0;top:.1rem;width:1.75rem;height:1.75rem;
-  border-radius:50%;background:#B23A2E;color:#F3EDDD;font-family:var(--mono);font-weight:700;font-size:.85rem;
+  border-radius:50%;background:#6840A6;color:#F0EAFC;font-family:var(--mono);font-weight:700;font-size:.85rem;
   display:flex;align-items:center;justify-content:center;}
 ol.steps li b{display:block;font-weight:700;margin-bottom:.15rem;}
 ol.steps li p{font-size:.9rem;color:var(--ink-soft);margin-bottom:.2rem;}
@@ -130,10 +130,10 @@ svg text{font-family:var(--sans);}
 .spaper{fill:var(--paper);}
 .sline{stroke:var(--line);stroke-width:1.5;}
 .sarrow{stroke:var(--ink-soft);stroke-width:1.6;fill:none;}
-.sred{fill:#B23A2E;} .sredstroke{stroke:#B23A2E;fill:none;stroke-width:2.4;}
+.saccent{fill:#6840A6;} .saccentstroke{stroke:#6840A6;fill:none;stroke-width:2.4;}
 .sgreen{fill:#2E6149;} .sgreenstroke{stroke:#2E6149;fill:none;stroke-width:2.4;}
-.scream{fill:#F3EDDD;}
-[data-theme="dark"] .sred{fill:#E08A7C;} [data-theme="dark"] .sredstroke{stroke:#E08A7C;}
+.slight{fill:#F0EAFC;}
+[data-theme="dark"] .saccent{fill:#AD96E0;} [data-theme="dark"] .saccentstroke{stroke:#AD96E0;}
 [data-theme="dark"] .sgreen{fill:#69B294;} [data-theme="dark"] .sgreenstroke{stroke:#69B294;}
 
 footer{margin-top:2.2rem;border-top:1.5px solid var(--ink);padding-top:1.1rem;}
@@ -204,14 +204,14 @@ The useful question is therefore narrow. Not what China says it wants, but which
     <line x1="490" y1="86" x2="490" y2="98" class="sline"/><text x="490" y="112">13th</text>
     <line x1="525" y1="86" x2="525" y2="98" class="sline"/><text x="525" y="112">14th</text>
   </g>
-  <line x1="561" y1="84" x2="561" y2="100" class="sredstroke"/>
-  <text x="561" y="112" text-anchor="middle" font-size="8.5" class="sred" font-weight="700">15th</text>
+  <line x1="561" y1="84" x2="561" y2="100" class="saccentstroke"/>
+  <text x="561" y="112" text-anchor="middle" font-size="8.5" class="saccent" font-weight="700">15th</text>
   <text x="40"  y="132" text-anchor="start"  font-size="9" class="ssoft">1953</text>
   <text x="315" y="132" text-anchor="middle" font-size="9" class="ssoft">1991</text>
   <text x="590" y="132" text-anchor="end"    font-size="9" class="ssoft">2030</text>
   <text x="40"  y="30" text-anchor="start" font-size="9" class="ssoft">Ticks mark the first year of each plan. Spacing is proportional to time.</text>
 </svg>
-<div class="caption">Fifteen plans across seventy-seven years. The 15th plan, marked in red, runs 2026 to 2030. The third band covers accession to the World Trade Organization (WTO) in 2001 and the export expansion that followed. Note the gaps: no plan covered 1963 to 1965, and the sequence was disrupted through the Great Leap Forward and the Cultural Revolution.</div>
+<div class="caption">Fifteen plans across seventy-seven years. The 15th plan, marked in purple, runs 2026 to 2030. The third band covers accession to the World Trade Organization (WTO) in 2001 and the export expansion that followed. Note the gaps: no plan covered 1963 to 1965, and the sequence was disrupted through the Great Leap Forward and the Cultural Revolution.</div>
 </div>
 
 <!-- ================= SCORECARD ================= -->
@@ -250,8 +250,8 @@ The 14th plan ran 2021 to 2025 and closed before the 15th was adopted, so its re
   <rect x="390" y="72" width="52" height="108" rx="3" class="sn"/>
   <text x="416" y="66" text-anchor="middle" font-size="11" class="stxt" font-weight="700">14.5%</text>
   <text x="416" y="196" text-anchor="middle" font-size="9.5" class="ssoft">2021</text>
-  <rect x="500" y="84" width="52" height="96" rx="3" class="sred"/>
-  <text x="526" y="78" text-anchor="middle" font-size="11" class="sred" font-weight="700">&lt;13%</text>
+  <rect x="500" y="84" width="52" height="96" rx="3" class="saccent"/>
+  <text x="526" y="78" text-anchor="middle" font-size="11" class="saccent" font-weight="700">&lt;13%</text>
   <text x="526" y="196" text-anchor="middle" font-size="9.5" class="ssoft">2024</text>
   <text x="335" y="222" font-size="9.5" class="ssoft">The sector the plan could not direct fell instead, taking</text>
   <text x="335" y="236" font-size="9.5" class="ssoft">local government revenue with it.</text>
@@ -459,15 +459,15 @@ For most of the 14th plan period the story outside China was exported deflation.
   <text x="52" y="124" text-anchor="end" font-size="9" class="ssoft">+2%</text>
   <text x="52" y="209" text-anchor="end" font-size="9" class="ssoft">-1.5%</text>
 
-  <path d="M70,205 L150,192 L230,158" class="sredstroke"/>
-  <path d="M230,158 L470,68" class="sredstroke" stroke-dasharray="5 4"/>
-  <path d="M470,68 L550,83" class="sredstroke"/>
+  <path d="M70,205 L150,192 L230,158" class="saccentstroke"/>
+  <path d="M230,158 L470,68" class="saccentstroke" stroke-dasharray="5 4"/>
+  <path d="M470,68 L550,83" class="saccentstroke"/>
 
-  <circle cx="70"  cy="205" r="4.5" class="sred"/>
-  <circle cx="150" cy="192" r="4.5" class="sred"/>
-  <circle cx="230" cy="158" r="4.5" class="sred"/>
-  <circle cx="470" cy="68"  r="4.5" class="sred"/>
-  <circle cx="550" cy="83"  r="4.5" class="sred"/>
+  <circle cx="70"  cy="205" r="4.5" class="saccent"/>
+  <circle cx="150" cy="192" r="4.5" class="saccent"/>
+  <circle cx="230" cy="158" r="4.5" class="saccent"/>
+  <circle cx="470" cy="68"  r="4.5" class="saccent"/>
+  <circle cx="550" cy="83"  r="4.5" class="saccent"/>
 
   <text x="70"  y="224" text-anchor="middle" font-size="9" class="ssoft">Jan</text>
   <text x="150" y="224" text-anchor="middle" font-size="9" class="ssoft">Feb</text>

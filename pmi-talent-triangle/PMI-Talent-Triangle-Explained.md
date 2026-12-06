@@ -37,7 +37,7 @@ The page started as a summary of the three categories, written from the definiti
 
 ### Step 3: Apply the CC_Infographics design language
 
-The page follows the field-guide style defined in `CC_Infographics/STYLE_GUIDE.md`: a paper-and-ink palette driven by CSS variables, monospace uppercase eyebrows and labels, hard offset shadows, cards with 1.5px ink borders, a fixed top-right theme toggle with a no-flash script in the head, and dark-mode overrides under `[data-theme="dark"]`. System fonts only, no external resources, no em dashes anywhere.
+The page follows the field-guide style defined in `CC_Infographics/STYLE_GUIDE.md`: a Royal violet palette driven by CSS variables, monospace uppercase eyebrows and labels, hard offset shadows, cards with 1.5px ink borders, a fixed top-right theme toggle with a no-flash script in the head, and dark-mode overrides under `[data-theme="dark"]`. System fonts only, no external resources, no em dashes anywhere.
 
 ### Step 4: Build Figure 1 analytically
 
@@ -142,8 +142,8 @@ Structure:
 6. An APA reference list with hanging indents and live links
    (target="_blank" rel="noopener").
 
-Design: paper-and-ink field-guide style. CSS variables for a warm paper
-background, ink text, a stamp-red accent, and a seal-green secondary accent.
+Design: Royal violet field-guide style. CSS variables for a pale violet
+background (#E4DEF3), ink text, a violet accent (#6840A6), and a seal-green secondary accent.
 Monospace uppercase eyebrows, hard offset shadows (0 2px 0), cards with 1.5px
 ink borders, dark mode via [data-theme="dark"] overrides, a fixed top-right
 theme toggle persisted in localStorage with a no-flash head script, and a

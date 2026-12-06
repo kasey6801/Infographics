@@ -26,7 +26,7 @@ bundle in `skills/dist/`).
    card, keeping the details that show the skill's judgment: the over-claiming warning,
    the runtime-matched 0.75 value, and the unverified-date flag.
 3. Followed the collection's `STYLE_GUIDE.md`: single self-contained HTML file, system
-   font stack, paper-and-ink palette, hard offset shadows, mono uppercase section
+   font stack, Royal violet palette, hard offset shadows, mono uppercase section
    labels, dark `pre` blocks in both themes, dark mode via `data-theme` with the shared
    `theme` localStorage key, MIT footer.
 4. Structured the page for the target audience: a short chatbot-vs-agent explanation, a
@@ -42,7 +42,7 @@ bundle in `skills/dist/`).
 
 > Build a single self-contained HTML guide in
 > `CC_Infographics/pdu-claims-with-claude/` following the collection's STYLE_GUIDE.md
-> (paper-and-ink field-guide look, system fonts, dark-mode toggle, MIT footer). The
+> (Royal violet field-guide look, system fonts, dark-mode toggle, MIT footer). The
 > page introduces the pdu-claim-info Claude skill to project managers who are new to
 > agentic LLM use. Read the skill's SKILL.md and the README section in the
 > kasey6801/claude-skills repo first, and use the real install commands. Include: a
