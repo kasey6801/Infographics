@@ -138,7 +138,7 @@ with a no-flash head script, and the MIT license footer.
 
 - [x] `index.html` in its own folder for a clean URL
 - [x] This companion `.md`
-- [x] Landing-page card in the Workflow section with "Open guide" and "How this was made"
+- [x] Landing-page card in the Project, Program and Portfolio Management section with "Open guide" and "How this was made"
       links
 - [x] Landing page "Last Updated" date bumped
 - [ ] Commit and push (deliberately left for a manual review pass; preview locally with

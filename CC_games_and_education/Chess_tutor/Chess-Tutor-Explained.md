@@ -1,7 +1,7 @@
 # Chess Tutor: How This Was Made
 
 A companion document for [`index.html`](index.html), the interactive chess tutor in the
-Games &amp; Education section of the Infographics collection. It explains what the page is,
+Entertainment section of the Infographics collection. It explains what the page is,
 the design decisions behind it, how the engine works, and how to regenerate the whole thing
 from a single prompt.
 

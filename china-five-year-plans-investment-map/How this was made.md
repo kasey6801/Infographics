@@ -89,7 +89,7 @@ as a finding aid. No figure on the page is cited to Wikipedia.
 
 5. **Set the prose register.** This repo has no writing guide; `STYLE_GUIDE.md` is a design
    reference whose only prose rule is "no em dashes". The governing register was therefore taken
-   from `CAD-NATO-Defense-Spending/index.html`, the neighbouring page in the Reviews section and
+   from `CAD-NATO-Defense-Spending/index.html`, the neighbouring page in the Topic Explorer section and
    the closest analogue in subject. Its signature is explicit epistemic labeling, separating
    confirmed from reported from estimated, and a caveats block naming every soft figure. Both
    were carried over.
