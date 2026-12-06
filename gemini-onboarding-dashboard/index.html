@@ -6,11 +6,12 @@
 <title>Gemini Onboarding — Marketing & Sales</title>
 <style>
   :root{
-    --g1:#4285F4; --g2:#9b72cb; --g3:#d96570; --g4:#f6a83c;
-    --ink:#1f2230; --muted:#6b7280; --line:#e7e8ee;
-    --bg:#f6f7fb; --card:#ffffff; --soft:#f1f3f9;
-    --grad:linear-gradient(115deg,#4285F4 0%,#9b72cb 45%,#d96570 80%,#f6a83c 100%);
-    --shadow:0 1px 3px rgba(20,20,40,.06),0 8px 24px rgba(20,20,40,.06);
+    --accent:#6840A6; --btn:#6840A6;
+    --c1:#4A4A9C; --c2:#6840A6; --c3:#85338B; --c4:#2E6149; /* prompt categories */
+    --ink:#1B191F; --muted:#484450; --line:#BFB5D3;
+    --bg:#E4DEF3; --card:#F0EAFC; --soft:#DCD4ED;
+    --grad:linear-gradient(115deg,#3A2270 0%,#6840A6 60%,#7E54BF 100%);
+    --shadow:0 1px 3px rgba(27,25,31,.06),0 8px 24px rgba(27,25,31,.06);
   }
   *{box-sizing:border-box}
   body{margin:0;background:var(--bg);color:var(--ink);
@@ -64,7 +65,7 @@
 
   .pill{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.3px;text-transform:uppercase;
     padding:3px 9px;border-radius:7px;color:#fff}
-  .p-blue{background:var(--g1)} .p-purple{background:var(--g2)} .p-pink{background:var(--g3)} .p-amber{background:#e08a1e}
+  .p-indigo{background:var(--c1)} .p-violet{background:var(--c2)} .p-plum{background:var(--c3)} .p-green{background:var(--c4)}
 
   /* Overview surfaces */
   .surf{display:flex;gap:13px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -73,7 +74,7 @@
     justify-content:center;font-size:19px;background:var(--soft)}
   .surf h4{margin:0 0 2px;font-size:15px}
   .surf p{margin:0;font-size:13.5px;color:var(--muted)}
-  .surf .where{font-size:12px;color:var(--g2);font-weight:600;margin-top:3px}
+  .surf .where{font-size:12px;color:var(--accent);font-weight:600;margin-top:3px}
 
   /* Roadmap */
   .week{margin-bottom:14px}
@@ -84,13 +85,13 @@
   .week-head h3{margin:0;font-size:16px}
   .week-head .goal{font-size:13px;color:var(--muted);margin-top:1px}
   .week-head .chev{margin-left:auto;color:var(--muted);transition:.2s;font-size:13px}
-  .week-head .mini{font-size:12px;font-weight:700;color:var(--g2);margin-left:auto;margin-right:10px}
+  .week-head .mini{font-size:12px;font-weight:700;color:var(--accent);margin-left:auto;margin-right:10px}
   .week.open .chev{transform:rotate(180deg)}
   .week-body{display:none;padding:6px 8px 4px}
   .week.open .week-body{display:block}
   .task{display:flex;gap:12px;align-items:flex-start;padding:12px 12px;border-radius:11px;transition:.12s}
   .task:hover{background:var(--soft)}
-  .task input{appearance:none;width:21px;height:21px;border:2px solid #cfd2e0;border-radius:6px;flex:none;
+  .task input{appearance:none;width:21px;height:21px;border:2px solid #8F84A8;border-radius:6px;flex:none;
     margin-top:1px;cursor:pointer;position:relative;transition:.15s}
   .task input:checked{background:var(--grad);border-color:transparent}
   .task input:checked:after{content:"✓";position:absolute;inset:0;display:flex;align-items:center;
@@ -104,20 +105,20 @@
   .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
   .chip{border:1px solid var(--line);background:var(--card);color:var(--muted);font-weight:600;font-size:13px;
     padding:8px 14px;border-radius:999px;cursor:pointer;transition:.12s}
-  .chip:hover{border-color:#c9ccda;color:var(--ink)}
+  .chip:hover{border-color:#8F84A8;color:var(--ink)}
   .chip.active{background:var(--ink);color:#fff;border-color:var(--ink)}
   .prompt{background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);
     padding:16px 18px;margin-bottom:13px}
   .prompt .ph{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:9px}
   .prompt h4{margin:0;font-size:14.5px}
-  .prompt .meta{font-size:12px;color:var(--g2);font-weight:600;margin-top:3px}
+  .prompt .meta{font-size:12px;color:var(--accent);font-weight:600;margin-top:3px}
   .ptext{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:12px 13px;
-    font-size:13px;color:#33384a;font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
+    font-size:13px;color:#1B191F;font-family:"SFMono-Regular",ui-monospace,Menlo,Consolas,monospace;
     line-height:1.55;white-space:pre-wrap}
   .copy{border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:600;font-size:12.5px;
     padding:7px 13px;border-radius:9px;cursor:pointer;flex:none;display:flex;align-items:center;gap:6px;transition:.12s}
   .copy:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
-  .copy.ok{background:#1f9d55;color:#fff;border-color:#1f9d55}
+  .copy.ok{background:#2E6149;color:#fff;border-color:#2E6149}
 
   /* Workflows */
   .flow{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);
@@ -127,11 +128,11 @@
   .step{display:flex;gap:14px;padding-bottom:16px;position:relative}
   .step:last-child{padding-bottom:0}
   .step:not(:last-child):before{content:"";position:absolute;left:15px;top:32px;bottom:-2px;width:2px;background:var(--line)}
-  .step .dot{width:32px;height:32px;border-radius:50%;background:var(--soft);border:2px solid var(--g2);
-    color:var(--g2);font-weight:750;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px;z-index:1}
+  .step .dot{width:32px;height:32px;border-radius:50%;background:var(--soft);border:2px solid var(--accent);
+    color:var(--accent);font-weight:750;display:flex;align-items:center;justify-content:center;flex:none;font-size:13px;z-index:1}
   .step .sc h5{margin:0 0 2px;font-size:14px}
   .step .sc p{margin:0;font-size:13px;color:var(--muted)}
-  .step .sc .tool{display:inline-block;font-size:11.5px;font-weight:700;color:var(--g1);background:#eaf1ff;
+  .step .sc .tool{display:inline-block;font-size:11.5px;font-weight:700;color:var(--accent);background:#DCD4ED;
     padding:2px 8px;border-radius:6px;margin-top:5px}
 
   /* Gem builder */
@@ -153,7 +154,7 @@
   .gem-body{display:none;padding:0 18px 18px}
   .gem.open .gem-body{display:block}
   .gem-body .lbl{font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:.3px;
-    color:var(--g2);margin:12px 0 5px}
+    color:var(--accent);margin:12px 0 5px}
 
   /* Habits */
   .habit{display:flex;gap:13px;padding:14px 0;border-bottom:1px solid var(--line)}
@@ -161,32 +162,33 @@
   .habit .hi{font-size:20px;flex:none;width:30px;text-align:center}
   .habit h4{margin:0 0 2px;font-size:14.5px}
   .habit p{margin:0;font-size:13.5px;color:var(--muted)}
-  .callout{background:linear-gradient(115deg,rgba(66,133,244,.08),rgba(217,101,112,.08));
+  .callout{background:linear-gradient(115deg,rgba(104,64,166,.10),rgba(104,64,166,.18));
     border:1px solid var(--line);border-radius:14px;padding:16px 18px;font-size:13.5px}
   .callout b{color:var(--ink)}
   .foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
-  a.reset{color:var(--g2);cursor:pointer;font-weight:600;text-decoration:none}
+  a.reset{color:var(--accent);cursor:pointer;font-weight:600;text-decoration:none}
 
   /* ---------- dark mode ---------- */
   [data-theme="dark"]{
     color-scheme:dark;
-    --ink:#E6E8F0;
-    --muted:#9AA1B3;
-    --line:#2C3043;
-    --bg:#0E1018;
-    --card:#171A26;
-    --soft:#1F2435;
+    --accent:#AD96E0;
+    --ink:#E7E0F6;
+    --muted:#AEA6BE;
+    --line:#3B3647;
+    --bg:#16141A;
+    --card:#201D25;
+    --soft:#2A2633;
     --shadow:0 1px 3px rgba(0,0,0,.4),0 8px 24px rgba(0,0,0,.45);
   }
   /* active/hover states use --ink as a fill in light mode; give them a brand fill in dark */
-  [data-theme="dark"] .tab.active{background:var(--g2);color:#fff}
-  [data-theme="dark"] .chip.active{background:var(--g2);color:#fff;border-color:var(--g2)}
-  [data-theme="dark"] .copy:hover{background:var(--g2);color:#fff;border-color:var(--g2)}
+  [data-theme="dark"] .tab.active{background:var(--btn);color:#fff}
+  [data-theme="dark"] .chip.active{background:var(--btn);color:#fff;border-color:var(--accent)}
+  [data-theme="dark"] .copy:hover{background:var(--btn);color:#fff;border-color:var(--accent)}
   /* hardcoded light values that must flip */
-  [data-theme="dark"] .ptext{color:#C7CCDB}
-  [data-theme="dark"] .task input{border-color:#3A3F55}
-  [data-theme="dark"] .chip:hover{border-color:#3A3F55}
-  [data-theme="dark"] .step .sc .tool{background:rgba(66,133,244,.16)}
+  [data-theme="dark"] .ptext{color:#E7E0F6}
+  [data-theme="dark"] .task input{border-color:#6A6180}
+  [data-theme="dark"] .chip:hover{border-color:#6A6180}
+  [data-theme="dark"] .step .sc .tool{background:rgba(173,150,224,.16)}
 
   #theme-toggle{
     position:fixed;top:14px;right:14px;z-index:50;
@@ -195,8 +197,8 @@
     border:1px solid var(--line);border-radius:999px;
     padding:8px 13px;cursor:pointer;box-shadow:var(--shadow);
   }
-  #theme-toggle:hover{border-color:var(--g2)}
-  #theme-toggle:focus-visible{outline:3px solid var(--g2);outline-offset:2px}
+  #theme-toggle:hover{border-color:var(--accent)}
+  #theme-toggle:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 </style>
 <script>
   /* apply saved/OS theme before paint */
@@ -361,40 +363,40 @@ const ROADMAP = [
 ];
 
 const PROMPTS = [
-  {cat:"Research & prep", color:"p-blue", where:"Gemini app · Deep Research",
+  {cat:"Research & prep", color:"p-indigo", where:"Gemini app · Deep Research",
    title:"Pre-call account brief",
    text:"Act as a sales researcher. Brief me on [Company] before a discovery call. Cover: what they do, their industry and likely priorities this year, any recent news, and 3 sharp questions I should ask about their challenges. Keep it to one page, plain language."},
-  {cat:"Research & prep", color:"p-blue", where:"Gmail side panel",
+  {cat:"Research & prep", color:"p-indigo", where:"Gmail side panel",
    title:"Catch up on a relationship",
    text:"Summarize my email history with [contact name]. What's the current status, what have I promised them, and what's the best next step? List any open questions I still owe a reply on."},
-  {cat:"Email & outreach", color:"p-purple", where:"Gmail · Help me write",
+  {cat:"Email & outreach", color:"p-violet", where:"Gmail · Help me write",
    title:"Warm intro email",
    text:"Write a short, warm outreach email to a [role] at a [industry] company introducing [product]. Open with a problem they likely care about, keep it under 120 words, friendly but professional, and end with one clear call to action to book 20 minutes. No hype."},
-  {cat:"Email & outreach", color:"p-purple", where:"Gmail / Docs side panel",
+  {cat:"Email & outreach", color:"p-violet", where:"Gmail / Docs side panel",
    title:"Tighten a draft",
    text:"Rewrite this email to be clearer and more customer-focused. Cut jargon and filler, keep my friendly tone, and make the ask obvious. Keep it under 130 words:\n\n[paste your draft]"},
-  {cat:"Explain a product", color:"p-pink", where:"Docs side panel (with the spec in the doc)",
+  {cat:"Explain a product", color:"p-plum", where:"Docs side panel (with the spec in the doc)",
    title:"Plain-language one-pager",
    text:"Turn the content in this document into a one-pager a non-technical customer could understand. Structure it as: a one-sentence summary, 'What it does', 'Why it matters to you', and '3 ways you'd use it day to day'. Avoid jargon; confident, friendly tone."},
-  {cat:"Explain a product", color:"p-pink", where:"Docs / Gemini app",
+  {cat:"Explain a product", color:"p-plum", where:"Docs / Gemini app",
    title:"Customer-ready FAQ",
    text:"Create a clear FAQ of 8–10 questions a customer new to [product] would actually ask, with short jargon-free answers. Include at least two about pricing/onboarding and one about how it compares to doing nothing."},
-  {cat:"Meetings & follow-up", color:"p-amber", where:"Gemini app / Docs (paste notes)",
+  {cat:"Meetings & follow-up", color:"p-green", where:"Gemini app / Docs (paste notes)",
    title:"Follow-up from notes",
    text:"Using these meeting notes, draft a follow-up email. Thank them, recap what we agreed in 3–4 bullets, list action items with owners and dates, and propose a clear next step. Warm, concise tone:\n\n[paste meeting notes]"},
-  {cat:"Meetings & follow-up", color:"p-amber", where:"Gemini app",
+  {cat:"Meetings & follow-up", color:"p-green", where:"Gemini app",
    title:"Pull out my commitments",
    text:"From these notes, list every commitment or promise I personally made, and turn each into a checklist item with a suggested due date:\n\n[paste notes]"},
-  {cat:"Content & decks", color:"p-purple", where:"Slides side panel",
+  {cat:"Content & decks", color:"p-violet", where:"Slides side panel",
    title:"Customer overview deck",
    text:"Create a 6-slide customer-facing overview of [product] using our company template: (1) the problem, (2) the solution, (3) how it works, (4) three key benefits, (5) a short customer example, (6) next steps. Minimal text per slide."},
-  {cat:"Content & decks", color:"p-purple", where:"Docs / Gemini app",
+  {cat:"Content & decks", color:"p-violet", where:"Docs / Gemini app",
    title:"Repurpose one asset into many",
    text:"Take this one-pager and repurpose it into: 3 short LinkedIn posts (different angles), 2 follow-up email snippets, and one 30-second talk track I could use on a call:\n\n[paste one-pager]"},
-  {cat:"Data & analysis", color:"p-blue", where:"Sheets side panel",
+  {cat:"Data & analysis", color:"p-indigo", where:"Sheets side panel",
    title:"Make sense of campaign data",
    text:"Analyze this sheet. Tell me which channel drove the most qualified leads, the trend over the last 3 months, anything that looks off, and 3 specific things I should change next month. Explain it like I'm not a data analyst."},
-  {cat:"Data & analysis", color:"p-blue", where:"Sheets Canvas",
+  {cat:"Data & analysis", color:"p-indigo", where:"Sheets Canvas",
    title:"Interactive pipeline dashboard",
    text:"Using this pipeline data, build an interactive dashboard showing deals by stage and total value by stage, plus a simple view of what's likely to close this quarter."}
 ];

@@ -49,7 +49,7 @@ The goal was a working tool, not a static document. So it was built with:
 
 ### Step 4 — Brand it so it feels like Gemini
 
-The look uses a blue → purple → pink → amber gradient echoing Gemini's identity, clean white cards, rounded corners, and Material-style spacing — so a new user feels they're in the right universe.
+The look uses the collection's Royal violet palette: a deep-to-mid violet header gradient, pale violet cards, rounded corners, and Material-style spacing. Earlier versions used a multicolor gradient echoing Gemini's identity.
 
 ---
 
@@ -116,7 +116,7 @@ Interactivity & design:
   visits, and update a circular progress ring at the top showing % complete.
   Include a "reset progress" link.
 - Copy-to-clipboard buttons on every prompt and Gem.
-- Gemini-style aesthetic: a blue→purple→pink→amber gradient, clean white cards,
+- Royal violet aesthetic: a #3A2270 to #7E54BF header gradient, pale violet (#F0EAFC) cards,
   rounded corners, generous spacing. Mobile-friendly.
 - Keep all content data-driven (store tasks/prompts/workflows/Gems as simple
   lists in the script) so it's easy to edit later.
