@@ -80,14 +80,14 @@ The HTML is a **single self-contained file** (~228KB) with no external dependenc
 
 ### CSS custom properties (design tokens)
 Defined in `:root`. Use these for any new styled elements (do not hardcode hex):
-`--navy --blue --blue-lt --teal-dk --teal-lt --mint-lt --mint-dk --amber --amber-mid --amber-lt --green --red --slate --muted --text --bg --bg-alt --border`
+`--violet-dk --violet --violet-lt --teal-dk --teal-lt --mint-lt --mint-dk --amber --amber-mid --amber-lt --green --red --slate --muted --text --bg --bg-alt --border`
 
-Palette intent: navy/blue = primary/structure; teal = allied-operators; amber/mint = economic-impact & US-alternative column tints; red = Canada highlight & warnings.
+Palette intent: violet = primary/structure; teal = allied-operators; amber/mint = economic-impact & US-alternative column tints; red = Canada highlight & warnings.
 
 ### Key CSS rules to know
 - `.section-nav{position:sticky;top:0;z-index:100}` — the sticky nav. **This is why scroll offset matters.**
 - `h2[id],div[id],section[id]{scroll-margin-top:56px}` — makes anchored jumps clear the sticky nav.
-- `main>.container>h2:not(.latest-header)` — boxed section headers (added July 6, 2026): #EBF4FF background, 1px #C7DBF4 border, 4px `var(--blue)` left accent, 4px radius, same shape as `h2.latest-header` (which keeps its amber palette). #EBF4FF/#C7DBF4 are user-specified accents outside the token list; each section keeps its own theme emoji.
+- `main>.container>h2:not(.latest-header)` — boxed section headers (added July 6, 2026): #F0EAFC background, 1px #BFB5D3 border, 4px `var(--violet)` left accent, 4px radius, same shape as `h2.latest-header` (which uses a deeper #CFC0EC violet so dated updates stand out); each section keeps its own theme emoji.
 - `h2#tldr,h2#caveats,h2#invest` — pink override (user-specified July 6, 2026): #F2CCFC background with #E3AEF2 border and #A21CAF left accent/chevron for the TL;DR, Key Caveats, and Investment Landscape headers.
 - `.callout` / `.callout-kf` (key finding) / `.callout-warn` (red, investment disclaimer) / `.callout-note` — blockquotes become these.
 - `.data-table` — applied to every `<table>`.
@@ -105,7 +105,7 @@ Palette intent: navy/blue = primary/structure; teal = allied-operators; amber/mi
 **B. NATO spending horizontal bar chart** (`natoChart` canvas, `natoSetYear()` global)
 - 7-year toggle: 2020/2021/2022/2023/2024/2025/2026(est.).
 - Data hardcoded in a `NATO` array (16 countries, each with `name`, `flag`, `isCanada`, and `y2020`–`y2026`).
-- **Canada bars rendered red (#D62828), all others blue (#1B4F8A).**
+- **Canada bars rendered red (#D62828), all others violet (#6840A6).**
 - **Bars re-sort high→low by the selected year on every toggle** (sorts a copy: `NATO.slice().sort((a,b)=>b[yearKey]-a[yearKey])`).
 - Custom `thresholdPlugin` (Chart.js plugin, `afterDatasetsDraw`) draws **2% and 3.5% dashed lines ON TOP of bars**, with label chips pinned to the **top** of the plot area (in a 28px `layout.padding.top` strip) so they never collide with the x-axis. Labels are horizontally clamped to stay inside the canvas.
 - x-axis titled "Defence spending (% of GDP)"; max 5.8.
@@ -117,7 +117,7 @@ Palette intent: navy/blue = primary/structure; teal = allied-operators; amber/mi
 
 **D. Section-collapse IIFE** (added July 6, 2026; generalized to ALL sections same day; sits after script C, before the footer)
 - Runtime progressive enhancement: at load, walks every `h2` that is a direct child of `main > .container` (`:scope > h2` — every document section, including each dated Latest-Developments block), moves its following siblings up to the next `h2` into a generated `<div class="sec-body">`, adds class `sec-toggle` to the h2, and makes it a click/Enter/Space toggle with `role="button"`, `tabindex="0"`, `aria-expanded`, `aria-controls`.
-- **Default state (per user, July 6, 2026):** every section starts COLLAPSED except `h2#tldr` — the page loads as the TL;DR plus a scannable list of boxed section titles. (`id="latest"` no longer affects defaults; it remains the nav anchor, and nav jumps auto-expand their target.) A `.collapsed` class on both h2 and body drives the CSS (`.sec-body.collapsed{display:none}` + inline rotating `▾` chevron via `h2.sec-toggle::after`, amber-tinted on latest headers).
+- **Default state (per user, July 6, 2026):** every section starts COLLAPSED except `h2#tldr` — the page loads as the TL;DR plus a scannable list of boxed section titles. (`id="latest"` no longer affects defaults; it remains the nav anchor, and nav jumps auto-expand their target.) A `.collapsed` class on both h2 and body drives the CSS (`.sec-body.collapsed{display:none}` + inline rotating `▾` chevron via `h2.sec-toggle::after`, dark violet on latest headers).
 - Injects **"Expand all / Collapse all"** links (`span.nav-tools`) at the right end of the sticky nav.
 - Monkey-patches `window.scrollToId` so nav/anchor jumps into a collapsed section expand it first.
 - **The `/cad-defense-update` authoring format is intentionally unchanged** — updates keep writing plain `h2.latest-header + <p>… + callout-kf + <hr />` blocks; the IIFE wraps whatever it finds, so new dated blocks become collapsible automatically. Every section must have an `h2` title to participate (the `framing` h2 was added for this reason). No-JS and print render fully expanded (`@media print` forces `.sec-body{display:block}` and hides the chevron).
@@ -127,7 +127,7 @@ Palette intent: navy/blue = primary/structure; teal = allied-operators; amber/mi
 - Markdown CANNOT render this (it uses `\|` escapes that break the table extension), so it is **hand-built HTML injected at build time**, NOT produced by the markdown converter.
 - 3 toggle views via `setView()`: **Platform Overview** / **Canadian Economic Impact** / **Competitive Intelligence**. Each `<col>`, `<th>`, `<td>` carries a `data-view` attribute (`always`/`platform`/`economic`/`competitive`/`both`); JS shows/hides by Set membership.
 - Column 0 (the "#" column) intentionally has `data-view="always"`.
-- Color-coded columns: economic (mint/green tint), US-alternative (amber tint), country-of-origin (blue tint), allied-operators (teal tint).
+- Color-coded columns: economic (mint/green tint), US-alternative (amber tint), country-of-origin (violet tint), allied-operators (teal tint).
 - Inline icons: ✅ = US selected for that program; ❌ = US lost; ⚠️ = unverified.
 
 
@@ -241,7 +241,7 @@ These decisions were established over the project's lifetime. Preserve them unle
 10. **Representative, not exhaustive** country sets are flagged as such (NATO chart = 16 countries; Iceland excluded).
 
 ### Visual/interaction
-11. **Canada always red** (#D62828) in the NATO chart; others blue.
+11. **Canada always red** (#D62828) in the NATO chart; others violet (#6840A6).
 12. **NATO chart bars re-sort high→low** by the selected year.
 13. **Threshold lines (2%, 3.5%) draw on top of bars; labels at the top strip** (never colliding with the x-axis). This was iterated several times — the final solution is `afterDatasetsDraw` + `layout.padding.top:28` + horizontal clamping.
 14. **Sticky-nav offset:** all jump links use `scrollToId()` (measures nav height) + CSS `scroll-margin-top:56px`. Never use bare `scrollIntoView()` for nav (headings would hide behind the sticky bar).
@@ -334,6 +334,8 @@ The report was built and refined over an extended session. Major milestones, in 
 
 18. **Delivery-window update (August 14, 2026)**: added a new `⚡ Latest Developments: August 14, 2026` block on top; moved `id="latest"` off the July 19 header. Fourteen flagged entries + a `callout-kf`, from three research agents (Canada / Europe-NATO / Asia) run under the upgraded protocol (backfill pass Jul 5-19, all-32 official-readout sweep, negative-claim rule); the Europe agent was interrupted by a session limit and resumed to completion. CONFIRMED anchors: Canada first GCAP observer (quadrilateral joint statement, London, Jul 21; gov.uk + canada.ca + mod.go.jp; UK signatory Wes Streeting); Telesat ESCP-P definitive contract (signed Jul 31, announced Aug 4: C$2.3B base / up to C$2.7B, 69 MDA-built satellites, DIA's first multi-billion definitive contract); TKMS trilateral planning event at Kiel + "negotiations in coming weeks" (TKMS, Aug 10); Danish battalion into the Canadian-led Latvia brigade (Forsvaret, ~Aug 12-14); France's revised LPM validated by the Constitutional Council (Aug 6); SAFE disbursements Greece (Jul 23) + Estonia €351.6M (Aug 12) + Ukraine €3.47B (Aug 3); Japan white paper (Aug 4); Hanwha record Q2 (Jul 31, corrected from the catalyst table's expected Aug 7); Pitch Black concluded (Aug 7). REPORTED/verified-negative: NO public US export approval for Germany's Tomahawks despite the August commitment (checked against DSCA/notification trackers; explicitly framed as absence-of-public-record, not refusal); Patriot licence walked back by Aug 11; fighter review entangled with Canada-US trade talks (50% tariff threat effective Aug 19; McGuinty on record Aug 10); no second Canadian SAFE award (date-unrestricted verification); no FFLIT/LUV signatures; no SPA ministerial round (official text has end-2026 target, no 60-day clause); Hormuz unresolved, Europe-led mission undeployed. Secondary touch-ups: eyebrow → "August 2026"; methodology line "as of August 2026"; catalyst table (Telesat row → signed; Hanwha row → released Jul 31 with record results; fighter row → trade-talks entanglement; CPSP row → Kiel planning); watch cards (CPSP Kiel event, Fighter GCAP-confirmed + tariff clock, SAFE no-second-award note, M-346 CAE-Leonardo Farnborough note); two new timeline rows (Jul 21 GCAP, Aug 4 Telesat); "Last curated" → August 14. Markdown got the condensed parallel block. Per user style memory, no em dashes in new prose. Full QA re-run: PASS.
 
+19. **Royal violet recolor (December 6, 2026)**: the whole report moved from navy/blue to the collection's Royal violet palette (`STYLE_GUIDE.md`). Tokens renamed: `--navy` to `--violet-dk`, `--blue` to `--violet`, `--blue-lt` to `--violet-lt`. Latest headers and key-finding callouts moved from amber/cream to violet. Deliberately unchanged: Canada red in the NATO chart, the pink TL;DR / Caveats / Investment headers, red warnings, and the mint / amber / teal column tints. No content changed.
+
 ---
 
 ## 8. ONE-SHOT RECREATION PROMPT
@@ -390,7 +392,7 @@ REQUIRED INTERACTIVITY (3 inline <script> IIFEs, each guarding `typeof Chart`):
 - Spend-destination DOUGHNUT (canvas#spendChart2, setScenario2()): toggle TKMS vs Hanwha CPSP
   scenarios; data hardcoded; safeDraw() fallback; aria-label.
 - NATO spending HORIZONTAL BAR (canvas#natoChart, natoSetYear()): 7-year toggle 2020–2026;
-  Canada bars RED (#D62828), others blue (#1B4F8A); BARS RE-SORT high→low by selected year;
+  Canada bars RED (#D62828), others violet (#6840A6); BARS RE-SORT high→low by selected year;
   custom afterDatasetsDraw plugin draws 2% and 3.5% dashed lines ON TOP of bars with label chips
   pinned to the TOP plot strip (layout.padding.top:28) and horizontally clamped so they never
   touch the x-axis; x-axis titled; legend + clickable source links + data-vintage methodology
@@ -402,7 +404,7 @@ LAYOUT/STYLE:
 - Sticky "Jump to" nav (.section-nav, position:sticky top:0). Nav order MUST match document order.
   Every nav link shares its section's theme emoji and uses scrollToId(). Add
   `h2[id],div[id],section[id]{scroll-margin-top:56px}`.
-- Use CSS custom properties for all colors (navy/blue/teal/amber/mint/green/red/slate/muted +
+- Use CSS custom properties for all colors (violet-dk/violet/violet-lt/teal/amber/mint/green/red/slate/muted +
   bg/border tokens). Blockquotes → .callout / .callout-kf (key finding) / .callout-warn (red).
 - Header: eyebrow "Defence Policy Analysis · Canada · June 2026"; h1 = title; subtitle
   "Capability Gap Analysis · Spend Destination · Alliance Integration · European Perspectives".
