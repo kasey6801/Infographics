@@ -1,6 +1,6 @@
 # Infographics Style Guide
 
-The shared design language for this collection: a warm "field guide" look (paper and ink),
+The shared design language for this collection: a "field guide" look in Royal violet,
 built as fully self-contained single HTML files. Distilled from the landing page, the WARP
 "What can your ISP see?" guide, and the Book Club guide. Use it as the default for new pages.
 
@@ -11,35 +11,51 @@ built as fully self-contained single HTML files. Distilled from the landing page
   If a library is unavoidable (for example Chart.js), vendor it inline into a `<script>`.
 - **System font stack only. Never Google Fonts.**
 - **No em dashes** in prose. Use commas, colons, periods, or middots.
+- **Define every acronym.** Spell out the full term on first use with the short form in
+  parentheses, then use the short form thereafter: `gigawatts (GW)`, `gross domestic product
+  (GDP)`. This applies to units, currencies, organisations, and technical terms alike, and it
+  applies in figure captions and `.src` source labels as well as in body prose. Two carve-outs:
+  verbatim titles in the reference list keep the source's own wording, and a page that uses many
+  short forms should also carry an **Abbreviations** block in the footer so any label can be
+  decoded without hunting for its first use. Chemical formulae and model designations
+  (`CO<sub>2</sub>`, `CAP-1400`) still get a gloss on first use.
 - **MIT License footer** on every page, linking to the repo `LICENSE`.
 - **Accessibility:** semantic HTML, `aria-label` on icon buttons, visible `:focus-visible`
-  outlines (stamp-red), strong contrast.
+  outlines (`--accent`), strong contrast.
 - **External links:** `target="_blank" rel="noopener"`. Consider
   `<meta name="referrer" content="no-referrer">`.
 
-## Palette
+## Palette: Royal violet
 
-Warm paper-and-ink tones, declared as CSS variables in `:root`.
+The palette for every page in the collection. Declare it as CSS variables in `:root`.
 
 ```css
 :root{
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
-  --paper:#E9E1CF;     /* page background        */
-  --paper-2:#E1D8C2;   /* secondary surface      */
-  --card:#F3EDDD;      /* card surface           */
-  --ink:#1C1A15;       /* text, bold borders, inverted-panel backgrounds */
-  --ink-soft:#4A463C;  /* muted text             */
-  --line:#C5BAA0;      /* subtle borders/dividers*/
-  --stamp-red:#B23A2E; /* primary accent: links, eyebrows */
+  --paper:#E4DEF3;     /* page background        */
+  --paper-2:#DCD4ED;   /* secondary surface      */
+  --card:#F0EAFC;      /* card surface           */
+  --ink:#1B191F;       /* text, bold borders     */
+  --ink-soft:#484450;  /* muted text             */
+  --line:#BFB5D3;      /* subtle borders/dividers*/
+  --accent:#6840A6;    /* primary accent: links, eyebrows, focus outlines */
   --seal-green:#2E6149;/* secondary accent: .md links, "safe" */
-  --warp:#E8590C;      /* optional sparing brand-orange */
-  --shadow:0 2px 0 rgba(28,26,21,.14); /* hard "printed" offset shadow */
+  --alert:#B23A2E;     /* warnings and "exposed" only, never decoration */
+  --shadow:0 2px 0 rgba(27,25,31,.14); /* hard "printed" offset shadow */
+  /* the same in light and dark, so do not override these in dark mode */
+  --btn:#6840A6;       --btn-text:#F0EAFC;    /* buttons, step circles */
+  --panel:#1B191F;     --panel-text:#E4DEF3;  /* inverted panels, pre blocks */
 }
 ```
 
 The `body` sits on `--paper` with two faint radial gradients: a soft white highlight at the
 top-left and a soft dark tint at the bottom-right.
+
+- **Red means warning.** Purple took over links and buttons, so red is free to carry meaning.
+- **Put `--alert` text on `--card` or `--paper`, not `--paper-2`.** On `--paper-2` in light mode
+  its contrast is 4.15:1, below the 4.5:1 minimum. Every other text color passes on all three
+  surfaces in both modes.
 
 ## Typography and layout
 
@@ -60,13 +76,13 @@ top-left and a soft dark tint at the bottom-right.
   (`margin-top:auto`). Cap descriptions at four lines with `-webkit-line-clamp:4` so cards stay
   uniform. **Never shrink the font to make a card fit; cap the text instead.**
 - **Card action links:** a mono `.82rem` row with a top-border divider, for example
-  `Open guide →` (stamp-red) and `How this was made (.md) →` (seal-green). Link `.md` writeups
+  `Open guide →` (`--accent`) and `How this was made (.md) →` (`--seal-green`). Link `.md` writeups
   to the GitHub rendered blob view, not the raw file.
-- **Inverted dark panels** (terminal, logbook, emphasis blocks): `background:var(--ink)` with
-  `color:var(--paper)`. Keep these dark in dark mode.
-- **CTA buttons and numbered-step circles:** stamp-red background with cream (`#F3EDDD`) text.
+- **Inverted dark panels** (terminal, logbook, emphasis blocks): `background:var(--panel)` with
+  `color:var(--panel-text)`. These stay dark in dark mode.
+- **CTA buttons and numbered-step circles:** `--btn` background with `--btn-text` text.
 - **Code:** inline `code` with a faint tinted background; `pre` blocks dark
-  (`#1C1A15` background, `#E9E1CF` text) in both themes.
+  (`--panel` background, `--panel-text` text) in both themes.
 
 ## Dark mode (standard on every page)
 
@@ -75,16 +91,17 @@ Override the variables under `[data-theme="dark"]` on `<html>`:
 ```css
 [data-theme="dark"]{
   color-scheme:dark;
-  --paper:#17150F; --paper-2:#1F1B14; --card:#221E17;
-  --ink:#ECE3D0;   --ink-soft:#B3AA96; --line:#403829;
-  --stamp-red:#E08A7C; --seal-green:#69B294;
+  --paper:#16141A; --paper-2:#1D1A22; --card:#201D25;
+  --ink:#E7E0F6;   --ink-soft:#AEA6BE; --line:#3B3647;
+  --accent:#AD96E0; --seal-green:#69B294; --alert:#E08A7C;
   --shadow:0 2px 0 rgba(0,0,0,.45);
 }
 ```
 
 - Fix hardcoded literals in dark: tone the body white-gradient highlight down to about `.04`,
   flip any hardcoded light backgrounds to dark surfaces and dark-on-light text to light, and
-  keep red **button** backgrounds at `#B23A2E` so cream text stays high-contrast.
+  keep **button** backgrounds on `--btn`, not the lighter dark-mode `--accent`, so their text
+  stays high-contrast.
 - **Toggle:** a fixed top-right `#theme-toggle` button (mono) showing `🌙 Dark` / `☀️ Light`.
 - **No flash:** a head `<script>` sets the theme before paint from `localStorage('theme')`,
   falling back to `matchMedia('(prefers-color-scheme: dark)')`. The click handler flips
@@ -93,6 +110,17 @@ Override the variables under `[data-theme="dark"]` on `<html>`:
   deliberately dark-first page (for example a developer dashboard) may invert this default.
 - **Chart.js:** canvas colors are set in JavaScript and CSS cannot reach them. Use neutral
   axis and grid colors that read in both themes, or re-render the charts on toggle.
+
+## When color carries meaning
+
+Keep colors that tell the reader something, even where they fall outside the palette:
+
+- **Red and green** for exposed/safe, mistakes, deprecations, and warnings (WARP guide, Chess Tutor).
+- **EV green and ICE orange** in the cost comparison.
+- **CAD-NATO report:** Canada is always red (`#D62828`) in the NATO chart, the TL;DR, Caveats, and
+  Investment headers are pink, and table columns keep their mint, amber, and teal tints.
+
+If a caption or instruction names a color ("marked in purple"), update it with the color.
 
 ## Project conventions
 
