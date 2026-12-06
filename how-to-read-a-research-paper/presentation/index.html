@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="A 16-slide visual companion to the guide How to Read a Research Paper, with speaker notes.">
+<title>Reading Research Papers: A Visual Guide · Infographics</title>
+<script>
+/* set the theme before paint; light is the absence of data-theme */
+(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}if(t==='dark'){document.documentElement.setAttribute('data-theme','dark');}}catch(e){}})();
+</script>
+<style>
+:root{
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,"Liberation Mono",monospace;
+  --paper:#E4DEF3; --paper-2:#DCD4ED; --card:#F0EAFC;
+  --ink:#1B191F; --ink-soft:#484450; --line:#BFB5D3;
+  --accent:#6840A6; --seal-green:#2E6149; --alert:#B23A2E;
+  --btn:#6840A6; --btn-text:#F0EAFC; --panel:#1B191F; --panel-text:#E4DEF3;
+  --shadow:0 2px 0 rgba(27,25,31,.14);
+  --v1:#C3B4E2; --v2:#A48DD4; --v3:#8566BF; --tint:#D6C8F2; --ok-tint:#CFE3D8; --no-tint:#F3D5D2;
+  --panel-2:#2C2735; --panel-line:#71678A; --panel-soft:#C9C1DA; --panel-accent:#BDA9EA; --k:.5;
+}
+[data-theme="dark"]{
+  color-scheme:dark;
+  --paper:#16141A; --paper-2:#1D1A22; --card:#201D25;
+  --ink:#E7E0F6; --ink-soft:#AEA6BE; --line:#3B3647;
+  --accent:#AD96E0; --seal-green:#69B294; --alert:#E08A7C;
+  --shadow:0 2px 0 rgba(0,0,0,.45);
+  --v1:#4B4163; --v2:#6C5A99; --v3:#8D76C4; --tint:#30283F; --ok-tint:#20382E; --no-tint:#46292A;
+}
+[data-theme="dark"] .slide{--card:#2A2632; --line:#4A4359}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:var(--sans);color:var(--ink);line-height:1.6;background:var(--paper-2)}
+a{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.top{display:flex;align-items:center;gap:1rem;padding:12px 18px;min-height:56px}
+.top a{font:600 .8rem var(--mono);text-decoration:none}.top a:hover{text-decoration:underline}
+.top h1{font-size:.95rem;font-weight:750;margin:0;flex:1;text-align:center;line-height:1.25}
+button,select{font:600 .82rem var(--mono);background:var(--card);color:var(--ink);border:1.5px solid var(--ink);border-radius:6px;padding:.5rem .75rem;cursor:pointer;min-height:40px}
+button:disabled{opacity:.45;cursor:default}
+#next{background:var(--btn);color:var(--btn-text);border-color:var(--btn)}
+#deck{outline-offset:4px;background:var(--paper-2)}
+.frame{position:relative;width:calc(1920px*var(--k));height:calc(1080px*var(--k));margin:0 auto;overflow:hidden;border-radius:6px;box-shadow:0 0 0 1.5px var(--ink),0 6px 24px rgba(0,0,0,.18)}
+.slide{position:absolute;left:0;top:0;width:1920px;height:1080px;transform:scale(var(--k));transform-origin:0 0;line-height:1.25}
+.slide :is(p,h1,h2,h3,hr){margin:0}.slide hr{border:0;width:100%}
+.slide :is(h1,h2){font-weight:850!important;letter-spacing:-.02em}.slide h3{letter-spacing:-.01em}.slide h3 span{margin-right:6px}.slide :is(h1,p){text-wrap:pretty}.slide h1{text-wrap:balance}
+.slide svg{flex:none}.slide a{color:inherit;text-decoration-thickness:2px;text-underline-offset:5px}
+.ic{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cx{position:absolute;left:0;top:0;pointer-events:none}.ca{align-self:center}.cx path,.ca path{fill:none;stroke:var(--ink-soft);stroke-width:3}.sh path,.ah{fill:var(--ink-soft)}
+.bar{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:.6rem;padding:14px 18px}
+.bar output{font:700 .9rem var(--mono);min-width:4.6rem;text-align:center}.bar select{max-width:min(360px,60vw)}
+.below{max-width:900px;margin:0 auto;padding:0 20px 40px}
+#notes{background:var(--card);border:1.5px solid var(--ink);border-radius:8px;box-shadow:var(--shadow);padding:1rem 1.2rem;margin:0 0 1.2rem}
+#notes h2{font:600 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 .4rem}#notes p{margin:0}
+.hint{font-size:.88rem;color:var(--ink-soft);text-align:center;margin:0 0 1.2rem}.phone{display:none}
+details{border-top:1.5px solid var(--line);padding:.8rem 0}summary{cursor:pointer;font-weight:700}
+.abbr{columns:2;column-gap:2rem;font-size:.88rem;margin:.6rem 0 0}.abbr div{break-inside:avoid;margin:.3rem 0}.abbr dt{display:inline;font-weight:700}.abbr dd{display:inline;margin:0 0 0 .4rem;color:var(--ink-soft)}
+footer{border-top:2px solid var(--ink);padding-top:.9rem;font-size:.9rem;color:var(--ink-soft)}
+:fullscreen#stage{background:var(--paper-2);display:flex;flex-direction:column;justify-content:center}
+:fullscreen#stage .bar{display:none}:fullscreen#stage .frame{border-radius:0;box-shadow:none}
+@media(max-width:640px){.top{flex-wrap:wrap;justify-content:space-between;padding:10px 14px;gap:.4rem 1rem}.top h1{order:3;flex:1 0 100%;text-align:left}.frame{border-radius:0}.bar{padding:12px 10px;gap:.5rem}.abbr{columns:1}.keys{display:none}.phone{display:block}.bar select{order:9;width:100%;min-width:0;max-width:100%}}
+@page{size:13.333in 7.5in;margin:0}
+@media print{
+  :root{--k:.66666!important}html,body{background:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .top,.bar,.below{display:none!important}.frame,.frame[hidden]{display:block!important;width:1280px;height:719px;margin:0;border-radius:0;box-shadow:none;break-after:page;break-inside:avoid}.frame:last-of-type{break-after:auto}
+  .slide{transform:none;zoom:.6666;position:static}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5.5" markerHeight="5.5" orient="auto"><path class="ah" d="M0 0L10 5L0 10z"/></marker><symbol id="i-Users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20v-1.5a5 5 0 0 1 5-5h3a5 5 0 0 1 5 5V20"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4M18 14a5 5 0 0 1 3.5 4.7V20"/></symbol><symbol id="i-Link" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="3"/><circle cx="18.5" cy="12" r="3"/><path d="M8.5 12h7"/></symbol><symbol id="i-Search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></symbol><symbol id="i-Chart" viewBox="0 0 24 24"><path d="M3 21h18M6 17v-5M12 17V5M18 17V9"/></symbol><symbol id="i-CheckCircle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m7.8 12.3 2.9 2.9 5.6-6"/></symbol><symbol id="i-Check" viewBox="0 0 24 24"><path d="m4 12.5 5.2 5.2L20 6.5"/></symbol><symbol id="i-Warning" viewBox="0 0 24 24"><path d="M12 3.5 22 20.5H2z"/><path d="M12 10v4.5M12 17.4v.2"/></symbol><symbol id="i-Lightbulb" viewBox="0 0 24 24"><path d="M9 17.5c0-2.4-3.5-3.8-3.5-8a6.5 6.5 0 0 1 13 0c0 4.2-3.5 5.6-3.5 8z"/><path d="M9.5 21h5"/></symbol><symbol id="i-Tool" viewBox="0 0 24 24"><path d="M20.6 7.2a5 5 0 0 1-6.7 6.1L7 20.2a2.26 2.26 0 0 1-3.2-3.2l6.9-6.9a5 5 0 0 1 6.1-6.7l-3 3 .6 3.2 3.2.6z"/></symbol><symbol id="i-Chat" viewBox="0 0 24 24"><path d="M3 4.5h18v12H11l-5 4v-4H3z"/><path d="M7.5 9h9M7.5 12.3h5.5"/></symbol><symbol id="i-Verified" viewBox="0 0 24 24"><path d="M6 2.5h9l4 4v15H6z"/><path d="m9 13.5 2.4 2.4 4.4-4.8"/></symbol><symbol id="i-Book" viewBox="0 0 24 24"><path d="M12 6C9.5 4 6 3.8 2.5 4.5v14C6 17.8 9.5 18 12 20c2.5-2 6-2.2 9.5-1.500v-14C18 3.8 14.5 4 12 6zM12 6v14"/></symbol><symbol id="i-Key" viewBox="0 0 24 24"><circle cx="7.5" cy="12" r="4.5"/><path d="M12 12h9.500M18 12v4"/></symbol></defs></svg>
+<header class="top"><a href="../">← Back to the guide</a><h1>Reading Research Papers: A Visual Guide</h1><button id="theme-toggle" type="button" aria-label="Switch to dark mode">🌙 Dark</button></header>
+<main>
+<div id="stage">
+<div id="deck" role="region" aria-roledescription="slide deck" aria-label="Slides" tabindex="-1">
+<div class="frame">
+<section class="slide" id="s-cover" aria-label="Slide 1 of 16: How to Read a Research Paper" style="background:var(--panel);color:var(--panel-text);padding:128px;display:flex;flex-direction:column;justify-content:space-between;gap:40px">
+<div style="display:flex;flex-direction:column;gap:32px">
+<p style="font-size:24px;font-weight:700;letter-spacing:3px;color:var(--panel-accent)">A VISUAL COMPANION TO THE GUIDE</p>
+<h1 style="font-size:120px;font-weight:700;line-height:1.05;color:var(--panel-text);width:1400px">How to Read a Research Paper</h1>
+<p style="font-size:32px;line-height:1.4;color:var(--panel-soft);width:1200px">Six steps, eleven habits, and the questions that decide how far to trust a paper</p>
+</div>
+<div style="display:flex;flex-direction:row;align-items:flex-start;gap:0px">
+<div style="width:160px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<p style="width:88px;height:88px;border-radius:50%;background:var(--panel-2);border:2px solid var(--panel-line);font-size:36px;font-weight:700;text-align:center;line-height:84px;color:var(--panel-text)">1</p>
+<p style="font-size:24px;color:var(--panel-soft);text-align:center">Goal</p>
+</div>
+<div style="width:120px;height:88px;display:flex;flex-direction:column;justify-content:center"><div style="height:4px;background:var(--panel-line)"></div></div>
+<div style="width:160px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<p style="width:88px;height:88px;border-radius:50%;background:var(--panel-2);border:2px solid var(--panel-line);font-size:36px;font-weight:700;text-align:center;line-height:84px;color:var(--panel-text)">2</p>
+<p style="font-size:24px;color:var(--panel-soft);text-align:center">Triage</p>
+</div>
+<div style="width:120px;height:88px;display:flex;flex-direction:column;justify-content:center"><div style="height:4px;background:var(--panel-line)"></div></div>
+<div style="width:160px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<p style="width:88px;height:88px;border-radius:50%;background:var(--panel-2);border:2px solid var(--panel-line);font-size:36px;font-weight:700;text-align:center;line-height:84px;color:var(--panel-text)">3</p>
+<p style="font-size:24px;color:var(--panel-soft);text-align:center">Design</p>
+</div>
+<div style="width:120px;height:88px;display:flex;flex-direction:column;justify-content:center"><div style="height:4px;background:var(--panel-line)"></div></div>
+<div style="width:160px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<p style="width:88px;height:88px;border-radius:50%;background:var(--btn);border:2px solid var(--panel-accent);font-size:36px;font-weight:700;text-align:center;line-height:84px;color:var(--btn-text)">4</p>
+<p style="font-size:24px;font-weight:700;color:var(--panel-accent);text-align:center">Methods</p>
+</div>
+<div style="width:120px;height:88px;display:flex;flex-direction:column;justify-content:center"><div style="height:4px;background:var(--panel-line)"></div></div>
+<div style="width:160px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<p style="width:88px;height:88px;border-radius:50%;background:var(--panel-2);border:2px solid var(--panel-line);font-size:36px;font-weight:700;text-align:center;line-height:84px;color:var(--panel-text)">5</p>
+<p style="font-size:24px;color:var(--panel-soft);text-align:center">Results</p>
+</div>
+<div style="width:120px;height:88px;display:flex;flex-direction:column;justify-content:center"><div style="height:4px;background:var(--panel-line)"></div></div>
+<div style="width:160px;display:flex;flex-direction:column;align-items:center;gap:16px">
+<p style="width:88px;height:88px;border-radius:50%;background:var(--panel-2);border:2px solid var(--panel-line);font-size:36px;font-weight:700;text-align:center;line-height:84px;color:var(--panel-text)">6</p>
+<p style="font-size:24px;color:var(--panel-soft);text-align:center">Judge</p>
+</div>
+</div>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-process" aria-label="Slide 2 of 16: The whole process on one page" style="background:var(--paper);color:var(--ink);padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">The whole process on one page</h2>
+<p style="font-size:32px;line-height:1.4;color:var(--ink-soft)">Most papers stop at step 2. Step 4 decides how far to trust the rest.</p>
+<div style="position:relative;width:1664px;height:600px">
+<div style="position:absolute;left:0px;top:20px;width:480px;height:200px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)"><span style="color:var(--accent)">1</span> Set your goal</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Skim, learn a field, or weigh evidence for a decision?</p>
+</div>
+<div style="position:absolute;left:592px;top:20px;width:480px;height:200px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)"><span style="color:var(--accent)">2</span> First pass</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">10 minutes: title, abstract, figures, conclusion</p>
+</div>
+<div style="position:absolute;left:1184px;top:20px;width:480px;height:200px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)"><span style="color:var(--accent)">3</span> Name the design</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Experiment, observation, review, benchmark, or argument?</p>
+</div>
+<div style="position:absolute;left:0px;top:380px;width:480px;height:200px;background:var(--tint);border:3px solid var(--accent);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)"><span style="color:var(--accent)">4</span> Appraise methods</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Who, how compared, what measured, who graded</p>
+</div>
+<div style="position:absolute;left:592px;top:380px;width:480px;height:200px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)"><span style="color:var(--accent)">5</span> Read the results</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Effect sizes and intervals, not just p-values</p>
+</div>
+<div style="position:absolute;left:1184px;top:380px;width:480px;height:200px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:28px 32px;display:flex;flex-direction:column;gap:10px">
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)"><span style="color:var(--accent)">6</span> Judge and record</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Do the claims fit the design? Write three sentences.</p>
+</div>
+<svg class="cx" aria-hidden="true" viewBox="0 0 1664 600" width="1664" height="600"><path d="M480 120L592 120" marker-end="url(#arr)"/><path d="M1072 120L1184 120" marker-end="url(#arr)"/><path d="M1424 220L1424 300"/><path d="M1424 300L240 300"/><path d="M240 300L240 380" marker-end="url(#arr)"/><path d="M480 480L592 480" marker-end="url(#arr)"/><path d="M1072 480L1184 480" marker-end="url(#arr)"/></svg>
+</div>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-passes" aria-label="Slide 3 of 16: Read in passes, not front to back" style="background:var(--paper);color:var(--ink);padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Read in passes, not front to back</h2>
+<p style="font-size:32px;line-height:1.4;color:var(--ink-soft)">Stop after any pass. Most papers only need the first.</p>
+<div style="display:flex;flex-direction:column;gap:48px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px">
+<div style="width:400px;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Pass 1 · Triage</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Title, abstract, headings, figures, conclusion</p>
+</div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<div style="width:30px;height:64px;background:var(--v3);border-radius:8px"></div>
+<p style="font-size:28px;font-weight:700;color:var(--ink);width:400px">5–10 minutes</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px">
+<div style="width:400px;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Pass 2 · Content</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Whole paper, skip proofs, study every figure</p>
+</div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<div style="width:180px;height:64px;background:var(--v3);border-radius:8px"></div>
+<p style="font-size:28px;font-weight:700;color:var(--ink);width:400px">Up to 1 hour</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px">
+<div style="width:400px;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Pass 3 · Depth</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Re-create the study; challenge each assumption</p>
+</div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px">
+<div style="display:flex;flex-direction:row">
+<div style="width:180px;height:64px;background:var(--v3);border-radius:8px 0px 0px 8px"></div>
+<div style="width:720px;height:64px;background:var(--v1);border-radius:0px 8px 8px 0px"></div>
+</div>
+<p style="font-size:28px;font-weight:700;line-height:1.3;color:var(--ink);width:300px">1 h experienced, 4–5 h first-timers</p>
+</div>
+</div>
+</div>
+<div style="flex:1"></div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px">
+<div style="width:48px;height:24px;background:var(--v1);border-radius:6px"></div>
+<p style="font-size:24px;color:var(--ink-soft)">This shade is the extra time a first-timer needs for a deep read. Bars to scale; one hour = the Pass 2 bar.</p>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--ink-soft)">Times from S. Keshav, “How to Read a Paper” (2007, rev. 2016)</p>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-anatomy" aria-label="Slide 4 of 16: Where the weight sits in a paper" style="background:var(--paper-2);color:var(--ink);padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Where the weight sits in a paper</h2>
+<p style="font-size:32px;line-height:1.4;color:var(--ink-soft)">Bar height shows how much each section should shape your judgment.</p>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:row;gap:13px;border-bottom:3px solid var(--ink-soft)">
+<div style="width:170px;height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px"><p style="font-size:24px;font-weight:700;color:var(--ink-soft)">Low</p><div style="width:120px;height:80px;background:var(--v1);border-radius:8px 8px 0px 0px"></div></div>
+<div style="width:170px;height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px"><p style="font-size:24px;font-weight:700;color:var(--ink-soft)">Triage</p><div style="width:120px;height:80px;background:var(--v1);border-radius:8px 8px 0px 0px"></div></div>
+<div style="width:170px;height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px"><p style="font-size:24px;font-weight:700;color:var(--ink-soft)">Medium</p><div style="width:120px;height:160px;background:var(--v2);border-radius:8px 8px 0px 0px"></div></div>
+<div style="width:170px;height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px"><p style="font-size:24px;font-weight:700;color:var(--accent)">Highest</p><div style="width:120px;height:320px;background:var(--accent);border-radius:8px 8px 0px 0px"></div></div>
+<div style="width:170px;height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px"><p style="font-size:24px;font-weight:700;color:var(--ink-soft)">High</p><div style="width:120px;height:240px;background:var(--v3);border-radius:8px 8px 0px 0px"></div></div>
+<div style="width:170px;height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px"><p style="font-size:24px;font-weight:700;color:var(--ink-soft)">Medium</p><div style="width:120px;height:160px;background:var(--v2);border-radius:8px 8px 0px 0px"></div></div>
+<div style="width:170px;height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px"><p style="font-size:24px;font-weight:700;color:var(--ink-soft)">High</p><div style="width:120px;height:240px;background:var(--v3);border-radius:8px 8px 0px 0px"></div></div>
+<div style="width:170px;height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px"><p style="font-size:24px;font-weight:700;color:var(--ink-soft)">Medium</p><div style="width:120px;height:160px;background:var(--v2);border-radius:8px 8px 0px 0px"></div></div>
+<div style="width:170px;height:360px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:8px"><p style="font-size:24px;font-weight:700;color:var(--ink-soft)">Low</p><div style="width:120px;height:80px;background:var(--v1);border-radius:8px 8px 0px 0px"></div></div>
+</div>
+<div style="display:flex;flex-direction:row;gap:13px">
+<p style="width:170px;font-size:24px;font-weight:700;text-align:center;color:var(--ink)">Title</p>
+<p style="width:170px;font-size:24px;font-weight:700;text-align:center;color:var(--ink)">Abstract</p>
+<p style="width:170px;font-size:24px;font-weight:700;text-align:center;color:var(--ink)">Intro</p>
+<p style="width:170px;font-size:24px;font-weight:700;text-align:center;color:var(--accent)">Methods</p>
+<p style="width:170px;font-size:24px;font-weight:700;text-align:center;color:var(--ink)">Results</p>
+<p style="width:170px;font-size:24px;font-weight:700;text-align:center;color:var(--ink)">Discussion</p>
+<p style="width:170px;font-size:24px;font-weight:700;text-align:center;color:var(--ink)">Limitations</p>
+<p style="width:170px;font-size:24px;font-weight:700;text-align:center;color:var(--ink)">Funding</p>
+<p style="width:170px;font-size:24px;font-weight:700;text-align:center;color:var(--ink)">References</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:24px;background:var(--card);border-left:8px solid var(--accent);border-radius:16px;padding:28px 36px">
+<svg class="ic" aria-hidden="true" style="color:var(--accent);width:48px;height:48px"><use href="#i-Lightbulb"/></svg>
+<p style="font-size:32px;line-height:1.4;color:var(--ink)">In AI papers, the Evaluation section and the appendices do the Methods’ job.</p>
+</div>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-design-tree" aria-label="Slide 5 of 16: Name the design before you judge it" style="background:var(--paper);color:var(--ink);padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Name the design before you judge it</h2>
+<div style="position:relative;width:1664px;height:680px">
+<div style="position:absolute;left:0px;top:230px;width:400px;height:140px;background:var(--paper-2);border:3px solid var(--v3);border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;justify-content:center;gap:6px">
+<h3 style="font-size:32px;font-weight:700;line-height:1.2;color:var(--ink)">Q1. What was the aim?</h3>
+</div>
+<div style="position:absolute;left:560px;top:0px;width:480px;height:220px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:30px;font-weight:700;line-height:1.2;color:var(--ink)">Describe → Descriptive</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Case reports, surveys, qualitative studies</p>
+<p style="font-size:24px;line-height:1.35;font-weight:700;color:var(--ink-soft)">Shows what, not why</p>
+</div>
+<div style="position:absolute;left:560px;top:330px;width:480px;height:170px;background:var(--paper-2);border:3px solid var(--v3);border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;gap:6px">
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Measure a relationship →</p>
+<h3 style="font-size:30px;font-weight:700;line-height:1.2;color:var(--ink)">Q2. Did researchers assign the exposure?</h3>
+</div>
+<div style="position:absolute;left:1200px;top:120px;width:464px;height:210px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;gap:6px">
+<h3 style="font-size:30px;font-weight:700;line-height:1.2;color:var(--ink)">Yes → Experimental</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Random: RCT, crossover RCT</p>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Not random: quasi-experiment</p>
+<p style="font-size:24px;line-height:1.35;font-weight:700;color:var(--ink-soft)">Can test cause and effect</p>
+</div>
+<div style="position:absolute;left:1200px;top:380px;width:464px;height:300px;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:24px 28px;display:flex;flex-direction:column;gap:4px">
+<h3 style="font-size:30px;font-weight:700;line-height:1.2;color:var(--ink)">No → Observational</h3>
+<p style="font-size:24px;line-height:1.35;font-weight:700;color:var(--accent)">Q3. When was the outcome measured?</p>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">After exposure: cohort</p>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Same time: cross-sectional</p>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Looking back: case-control</p>
+<p style="font-size:24px;line-height:1.35;font-weight:700;color:var(--ink-soft)">Shows association, not cause</p>
+</div>
+<svg class="cx" aria-hidden="true" viewBox="0 0 1664 680" width="1664" height="680"><path d="M400 300L480 300"/><path d="M480 110L480 415"/><path d="M480 110L560 110" marker-end="url(#arr)"/><path d="M480 415L560 415" marker-end="url(#arr)"/><path d="M1040 415L1120 415"/><path d="M1120 225L1120 530"/><path d="M1120 225L1200 225" marker-end="url(#arr)"/><path d="M1120 530L1200 530" marker-end="url(#arr)"/></svg>
+</div>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-ai-designs" aria-label="Slide 6 of 16: AI papers add four more designs" style="background:var(--paper-2);color:var(--ink);padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">AI papers add four more designs</h2>
+<p style="font-size:32px;line-height:1.4;color:var(--ink-soft)">They test systems, not people, so the questions change.</p>
+<div style="display:flex;flex-direction:row;gap:32px">
+<div style="flex:1;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:14px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:64px;height:64px"><use href="#i-Tool"/></svg>
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Method paper</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Proposes a technique and tests it against baselines</p>
+<hr style="border-top:2px solid var(--line)">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;color:var(--accent)">WATCH FOR</p>
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">Weak baselines; benchmark subsets that suit the method</p>
+</div>
+<div style="flex:1;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:14px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:64px;height:64px"><use href="#i-Chart"/></svg>
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Benchmark</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Builds a test set and scores existing systems</p>
+<hr style="border-top:2px solid var(--line)">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;color:var(--accent)">WATCH FOR</p>
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">Does it measure what it claims? Test items leaking into training</p>
+</div>
+<div style="flex:1;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:14px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:64px;height:64px"><use href="#i-Search"/></svg>
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Audit</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Checks whether a system behaves as claimed</p>
+<hr style="border-top:2px solid var(--line)">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;color:var(--accent)">WATCH FOR</p>
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">How targets were chosen; whether the auditors’ tools were checked</p>
+</div>
+<div style="flex:1;background:var(--card);border:2px solid var(--line);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:14px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:64px;height:64px"><use href="#i-Chat"/></svg>
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Position paper</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Argues for a view or agenda; runs no new test</p>
+<hr style="border-top:2px solid var(--line)">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;color:var(--accent)">WATCH FOR</p>
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">Opinion versus evidence, the strongest objections, self-citation</p>
+</div>
+</div>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-methods" aria-label="Slide 7 of 16: Appraise the methods with five questions" style="background:var(--paper);color:var(--ink);padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Appraise the methods with five questions</h2>
+<p style="font-size:32px;line-height:1.4;color:var(--ink-soft)">Top row: any study. Bottom row: the same question for an AI paper.</p>
+<div style="display:grid;grid-template-columns:repeat(5, 1fr);gap:24px">
+<div style="background:var(--card);border:2px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Users"/></svg>
+<h3 style="font-size:30px;font-weight:700;line-height:1.2;color:var(--ink)">Who was studied?</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Recruitment, exclusions, dropouts</p>
+</div>
+<div style="background:var(--card);border:2px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Link"/></svg>
+<h3 style="font-size:30px;font-weight:700;line-height:1.2;color:var(--ink)">How were groups compared?</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Random? Blinded? Confounders?</p>
+</div>
+<div style="background:var(--card);border:2px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Search"/></svg>
+<h3 style="font-size:30px;font-weight:700;line-height:1.2;color:var(--ink)">What was measured?</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Pre-stated, validated outcomes</p>
+</div>
+<div style="background:var(--card);border:2px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Chart"/></svg>
+<h3 style="font-size:30px;font-weight:700;line-height:1.2;color:var(--ink)">How was it analysed?</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Effect sizes and intervals</p>
+</div>
+<div style="background:var(--card);border:2px solid var(--line);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:10px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-CheckCircle"/></svg>
+<h3 style="font-size:30px;font-weight:700;line-height:1.2;color:var(--ink)">Do claims fit the design?</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">No causal claims from correlation</p>
+</div>
+<div style="background:var(--paper-2);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;color:var(--accent)">IN AI PAPERS</p>
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">Full benchmark or a subset?</p>
+</div>
+<div style="background:var(--paper-2);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;color:var(--accent)">IN AI PAPERS</p>
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">Test data kept apart from training?</p>
+</div>
+<div style="background:var(--paper-2);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;color:var(--accent)">IN AI PAPERS</p>
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">Who or what did the grading?</p>
+</div>
+<div style="background:var(--paper-2);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;color:var(--accent)">IN AI PAPERS</p>
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">Several runs, with spread?</p>
+</div>
+<div style="background:var(--paper-2);border-radius:16px;padding:28px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;color:var(--accent)">IN AI PAPERS</p>
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">Results shown, not just said?</p>
+</div>
+</div>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-counts" aria-label="Slide 8 of 16: Turn percentages into counts" style="background:var(--paper-2);color:var(--ink);padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Turn percentages into counts</h2>
+<div style="display:flex;flex-direction:row;gap:112px;align-items:flex-start">
+<div style="width:600px;display:flex;flex-direction:column;gap:12px">
+<p style="font-size:24px;font-weight:700;letter-spacing:2px;color:var(--accent)">CLEO PAPER, CIKM 2026</p>
+<p style="font-size:120px;font-weight:700;line-height:1;color:var(--ink)">1.2 pts</p>
+<p style="font-size:32px;line-height:1.4;color:var(--ink-soft)">behind the best baseline: 83.8% vs 85.0% passed</p>
+<svg class="sh" aria-hidden="true" width="32" height="64" viewBox="0 0 32 64"><path d="M9.6 0H22.4V48.0H32L16.0 64L0 48.0H9.6z"/></svg>
+<p style="font-size:120px;font-weight:700;line-height:1;color:var(--accent)">≈ 3</p>
+<p style="font-size:32px;line-height:1.4;color:var(--ink-soft)">questions out of 240 held out</p>
+<p style="font-size:28px;font-style:italic;line-height:1.35;color:var(--ink-soft)">The authors read it as “practical parity rather than a ranking.”</p>
+</div>
+<div style="width:952px;display:flex;flex-direction:column;gap:16px">
+<svg role="img" aria-label="A grid of 240 squares, one per held-out question; three highlighted squares show the size of the 1.2-point gap" width="952" height="568" viewBox="0 0 952 568"><defs><pattern id="pt-q" x="0" y="0" width="48" height="48" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="40" height="40" rx="6" style="fill:var(--v1)"/></pattern></defs><rect x="0" y="0" width="952" height="568" fill="url(#pt-q)"/><rect x="816" y="528" width="40" height="40" rx="6" style="fill:var(--accent)"/><rect x="864" y="528" width="40" height="40" rx="6" style="fill:var(--accent)"/><rect x="912" y="528" width="40" height="40" rx="6" style="fill:var(--accent)"/></svg>
+<p style="font-size:24px;color:var(--ink-soft)">Each square is one held-out question. The three highlighted squares are the whole gap.</p>
+</div>
+</div>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-samples" aria-label="Slide 9 of 16: Big numbers aren’t always big samples" style="background:var(--paper);color:var(--ink);padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Big numbers aren’t always big samples</h2>
+<div style="display:flex;flex-direction:row;align-items:center;gap:40px">
+<div style="width:620px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:112px;font-weight:700;line-height:1;color:var(--v3)">~150,000</p>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">conversations in the political-debate paper’s controlled experiments</p>
+</div>
+<svg class="sh" aria-hidden="true" width="64" height="32" viewBox="0 0 64 32"><path d="M0 9.6V22.4H48.0V32L64 16.0L48.0 0V9.6z"/></svg>
+<div style="width:320px;display:flex;flex-direction:column;gap:8px">
+<p style="font-size:112px;font-weight:700;line-height:1;color:var(--accent)">62</p>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">propositions they were built on</p>
+</div>
+<div style="flex:1;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:28px 32px">
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">Conversations on one proposition aren’t independent, so the authors cluster their standard errors by proposition.</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;align-items:center;gap:16px">
+<svg role="img" aria-label="Sixty-two clusters, each a large dot for a proposition surrounded by a ring of small dots for conversations" width="1280" height="320" viewBox="0 0 1280 320"><defs><pattern id="pt-c" x="0" y="0" width="80" height="80" patternUnits="userSpaceOnUse"><circle cx="64" cy="40" r="3.5" style="fill:var(--v3)"/><circle cx="59.4" cy="54.1" r="3.5" style="fill:var(--v3)"/><circle cx="47.4" cy="62.8" r="3.5" style="fill:var(--v3)"/><circle cx="32.6" cy="62.8" r="3.5" style="fill:var(--v3)"/><circle cx="20.6" cy="54.1" r="3.5" style="fill:var(--v3)"/><circle cx="16" cy="40" r="3.5" style="fill:var(--v3)"/><circle cx="20.6" cy="25.9" r="3.5" style="fill:var(--v3)"/><circle cx="32.6" cy="17.2" r="3.5" style="fill:var(--v3)"/><circle cx="47.4" cy="17.2" r="3.5" style="fill:var(--v3)"/><circle cx="59.4" cy="25.9" r="3.5" style="fill:var(--v3)"/><circle cx="40" cy="40" r="8" style="fill:var(--accent)"/></pattern></defs><rect x="0" y="0" width="1280" height="320" fill="url(#pt-c)"/><rect x="1120" y="240" width="160" height="80" style="fill:var(--paper)"/></svg>
+<p style="font-size:24px;color:var(--ink-soft)">Each large dot is one proposition; its ring stands for the roughly 2,400 conversations built on it, on average. Dots are illustrative.</p>
+</div>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-grading" aria-label="Slide 10 of 16: Ask who did the grading" style="background:var(--paper-2);color:var(--ink);padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Ask who did the grading</h2>
+<p style="font-size:32px;line-height:1.4;color:var(--ink-soft)">Both papers used AI models to score outputs. Only one validated them.</p>
+<div style="display:flex;flex-direction:row;gap:48px">
+<div style="flex:1;background:var(--card);border:3px solid var(--seal-green);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:20px">
+<svg class="ic" aria-hidden="true" style="color:var(--seal-green);width:64px;height:64px"><use href="#i-CheckCircle"/></svg>
+<div style="display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Political-debate paper</h3>
+<p style="font-size:24px;color:var(--ink-soft)">Preprint, arXiv 2611.02908</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:row;align-items:flex-start;gap:16px"><svg class="ic" aria-hidden="true" style="color:var(--seal-green);width:36px;height:36px"><use href="#i-Check"/></svg><p style="font-size:28px;line-height:1.35;color:var(--ink)">AI judges checked against 100 human-labelled responses</p></div>
+<div style="display:flex;flex-direction:row;align-items:flex-start;gap:16px"><svg class="ic" aria-hidden="true" style="color:var(--seal-green);width:36px;height:36px"><use href="#i-Check"/></svg><p style="font-size:28px;line-height:1.35;color:var(--ink)">Agreement reported: macro-F1 of 87.4 on response labels</p></div>
+<div style="display:flex;flex-direction:row;align-items:flex-start;gap:16px"><svg class="ic" aria-hidden="true" style="color:var(--seal-green);width:36px;height:36px"><use href="#i-Check"/></svg><p style="font-size:28px;line-height:1.35;color:var(--ink)">No model grades its own outputs</p></div>
+<p style="font-size:24px;font-weight:700;color:var(--ink);background:var(--ok-tint);border-radius:24px;padding:10px 24px;align-self:flex-start">Grader validated</p>
+</div>
+<div style="flex:1;background:var(--card);border:3px solid var(--alert);border-radius:20px;padding:36px;display:flex;flex-direction:column;gap:20px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:20px">
+<svg class="ic" aria-hidden="true" style="color:var(--alert);width:64px;height:64px"><use href="#i-Warning"/></svg>
+<div style="display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">CLEO paper</h3>
+<p style="font-size:24px;color:var(--ink-soft)">CIKM 2026 proceedings</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:row;align-items:flex-start;gap:16px"><svg class="ic" aria-hidden="true" style="color:var(--alert);width:36px;height:36px"><use href="#i-Warning"/></svg><p style="font-size:28px;line-height:1.35;color:var(--ink)">One AI judge, spot-checked by experts and product managers</p></div>
+<div style="display:flex;flex-direction:row;align-items:flex-start;gap:16px"><svg class="ic" aria-hidden="true" style="color:var(--alert);width:36px;height:36px"><use href="#i-Warning"/></svg><p style="font-size:28px;line-height:1.35;color:var(--ink)">“Not validated systematically,” in the authors’ words</p></div>
+<div style="display:flex;flex-direction:row;align-items:flex-start;gap:16px"><svg class="ic" aria-hidden="true" style="color:var(--alert);width:36px;height:36px"><use href="#i-Warning"/></svg><p style="font-size:28px;line-height:1.35;color:var(--ink)">The system was tuned against an AI judge’s scores</p></div>
+<p style="font-size:24px;font-weight:700;color:var(--ink);background:var(--no-tint);border-radius:24px;padding:10px 24px;align-self:flex-start">Grader not validated</p>
+</div>
+</div>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)"><b>Look for:</b> agreement with human labels on a sample, and no model grading its own work.</p>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-status" aria-label="Slide 11 of 16: Preprint or peer reviewed? Check first" style="background:var(--paper);color:var(--ink);padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Preprint or peer reviewed? Check first</h2>
+<div style="display:flex;flex-direction:row;gap:96px;align-items:flex-start">
+<div style="width:748px;display:flex;flex-direction:column;gap:16px">
+<svg role="img" aria-label="Fifty squares for the first 50 papers on the listing; 13 highlighted squares are the papers that named a venue" width="748" height="368" viewBox="0 0 748 368"><defs><pattern id="pt-w" x="0" y="0" width="76" height="76" patternUnits="userSpaceOnUse"><rect x="0" y="0" width="64" height="64" rx="8" style="fill:var(--v1)"/></pattern></defs><rect x="0" y="0" width="748" height="368" fill="url(#pt-w)"/><rect x="0" y="0" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="76" y="0" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="152" y="0" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="228" y="0" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="304" y="0" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="380" y="0" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="456" y="0" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="532" y="0" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="608" y="0" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="684" y="0" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="0" y="76" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="76" y="76" width="64" height="64" rx="8" style="fill:var(--accent)"/><rect x="152" y="76" width="64" height="64" rx="8" style="fill:var(--accent)"/></svg>
+<div style="display:flex;flex-direction:row;align-items:baseline;gap:20px">
+<p style="font-size:96px;font-weight:700;line-height:1;color:var(--accent)">13 of 50</p>
+</div>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">papers on the 2 November 2026 cs.AI listing named a venue. Three of those were workshops.</p>
+</div>
+<div style="flex:1;display:flex;flex-direction:column;gap:24px">
+<p style="font-size:32px;line-height:1.4;color:var(--ink)">On an arXiv abstract page, read the Comments and Journal-ref fields:</p>
+<div style="display:flex;flex-direction:row;align-items:center;gap:20px">
+<p style="width:280px;font-size:24px;font-weight:700;color:var(--ink);background:var(--paper-2);border-radius:24px;padding:10px 20px">“Accepted at …”</p>
+<svg class="sh" aria-hidden="true" width="48" height="24" viewBox="0 0 48 24"><path d="M0 7.199999999999999V16.799999999999997H36.0V24L48 12.0L36.0 0V7.199999999999999z"/></svg>
+<p style="flex:1;font-size:28px;line-height:1.35;color:var(--ink-soft)">Passed review somewhere</p>
+</div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:20px">
+<p style="width:280px;font-size:24px;font-weight:700;color:var(--ink);background:var(--paper-2);border-radius:24px;padding:10px 20px">“Submitted to …”</p>
+<svg class="sh" aria-hidden="true" width="48" height="24" viewBox="0 0 48 24"><path d="M0 7.199999999999999V16.799999999999997H36.0V24L48 12.0L36.0 0V7.199999999999999z"/></svg>
+<p style="flex:1;font-size:28px;line-height:1.35;color:var(--ink-soft)">Not reviewed yet</p>
+</div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:20px">
+<p style="width:280px;font-size:24px;font-weight:700;color:var(--ink);background:var(--paper-2);border-radius:24px;padding:10px 20px">“… Workshop”</p>
+<svg class="sh" aria-hidden="true" width="48" height="24" viewBox="0 0 48 24"><path d="M0 7.199999999999999V16.799999999999997H36.0V24L48 12.0L36.0 0V7.199999999999999z"/></svg>
+<p style="flex:1;font-size:28px;line-height:1.35;color:var(--ink-soft)">A lighter bar than the main track</p>
+</div>
+<div style="background:var(--tint);border-radius:16px;padding:24px 28px">
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">Status is context, not a verdict. One published journal paper we tested reported no uncertainty at all.</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--ink-soft)">Sources: arXiv cs.AI recent submissions, 2 Nov 2026; arXiv moderation policy (“not a peer-review process”)</p>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-sources-map" aria-label="Slide 12 of 16: Where to find research" style="background:var(--paper);color:var(--ink);padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Where to find research</h2>
+<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="background:var(--tint);border-radius:12px;padding:16px 24px;display:flex;flex-direction:column;gap:4px">
+<p style="font-size:24px;font-weight:800;letter-spacing:2px;color:var(--ink)">PREPRINT SERVERS</p>
+<p style="font-size:24px;color:var(--ink-soft)">Newest work, not peer reviewed</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--accent);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://arxiv.org/" target="_blank" rel="noopener"><span style="color:var(--ink)">arXiv</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Physics, maths, CS, statistics</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">3M+ papers; moderated only</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--accent);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://socopen.org/" target="_blank" rel="noopener"><span style="color:var(--ink)">SocArXiv</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Social sciences</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Univ. of Maryland; runs on OSF</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--accent);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://www.ssrn.com/" target="_blank" rel="noopener"><span style="color:var(--ink)">SSRN</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Economics, law, business</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Owned by Elsevier since 2016</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--accent);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://www.biorxiv.org/" target="_blank" rel="noopener"><span style="color:var(--ink)">bioRxiv &amp; medRxiv</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Life sciences and health</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Run by openRxiv; screened only</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="background:var(--paper-2);border-radius:12px;padding:16px 24px;display:flex;flex-direction:column;gap:4px">
+<p style="font-size:24px;font-weight:800;letter-spacing:2px;color:var(--ink)">SEARCH TOOLS</p>
+<p style="font-size:24px;color:var(--ink-soft)">Find work across both kinds</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--v3);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://scholar.google.com/" target="_blank" rel="noopener"><span style="color:var(--ink)">Google Scholar</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Articles, theses, books, case law</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Mixes reviewed and unreviewed</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--v3);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://openalex.org/" target="_blank" rel="noopener"><span style="color:var(--ink)">OpenAlex</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Open catalog of scholarly works</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Free, nonprofit, CC0 data</p>
+</div>
+<div style="background:var(--paper-2);border-radius:12px;padding:20px;display:flex;flex-direction:row;align-items:flex-start;gap:16px">
+<svg class="ic" aria-hidden="true" style="color:var(--accent);width:36px;height:36px"><use href="#i-Lightbulb"/></svg>
+<p style="font-size:24px;line-height:1.35;color:var(--ink)">Search here, then open the full text and check its status.</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="background:var(--panel);border-radius:12px;padding:16px 24px;display:flex;flex-direction:column;gap:4px">
+<p style="font-size:24px;font-weight:800;letter-spacing:2px;color:var(--panel-text)">REVIEWED INDEXES</p>
+<p style="font-size:24px;color:var(--panel-soft)">Journals that passed review</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--ink);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" rel="noopener"><span style="color:var(--ink)">PubMed</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Biomedicine and health</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">40M+ citations, from the NLM</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--ink);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://doaj.org/" target="_blank" rel="noopener"><span style="color:var(--ink)">DOAJ</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Open access journals, all fields</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Indexes peer-reviewed journals</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--ink);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)">Library databases</h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Subscription journals, full text</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Access through your institution</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--ink-soft)">Facts from each service’s own About page, checked 3 Nov 2026; SSRN ownership: Physics Today, May 2016</p>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-sources-dba" aria-label="Slide 13 of 16: Where to find research for a DBA" style="background:var(--paper);color:var(--ink);padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Where to find research for a DBA</h2>
+<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:32px">
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="background:var(--paper-2);border-radius:12px;padding:16px 24px;display:flex;flex-direction:column;gap:4px">
+<p style="font-size:24px;font-weight:800;letter-spacing:2px;color:var(--ink)">SEARCH THE LITERATURE</p>
+<p style="font-size:24px;color:var(--ink-soft)">Global databases, via your library</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--v3);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)">Scopus</h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Elsevier’s citation index</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">More titles than Web of Science</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--v3);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)">Web of Science</h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Clarivate’s citation index</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Home of the Impact Factor</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--v3);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)">Business databases</h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Business Source, ABI/INFORM</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">EBSCO and ProQuest, via libraries</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--v3);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)">ProQuest Dissertations</h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Dissertations &amp; Theses Global</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Prior doctoral work, 1743 onward</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="background:var(--panel);border-radius:12px;padding:16px 24px;display:flex;flex-direction:column;gap:4px">
+<p style="font-size:24px;font-weight:800;letter-spacing:2px;color:var(--panel-text)">RANK THE JOURNALS</p>
+<p style="font-size:24px;color:var(--panel-soft)">They rate journals, not papers</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--ink);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)">FT50</h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Financial Times research list</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Revised April 2026; contested</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--ink);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://charteredabs.org/academic-journal-guide/academic-journal-guide-2024" target="_blank" rel="noopener"><span style="color:var(--ink)">ABS Journal Guide 2024</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Ratings across business fields</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Chartered ABS; login to view</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--ink);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://aisnet.org/research/seniorscholarsbasket/" target="_blank" rel="noopener"><span style="color:var(--ink)">AIS Senior Scholars’ list</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">11 top information systems titles</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Last revised February 2023</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--ink);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)">Public-sector journals</h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">e.g. Gov’t Information Quarterly</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Outside most business rankings</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:column;gap:12px">
+<div style="background:var(--tint);border-radius:12px;padding:16px 24px;display:flex;flex-direction:column;gap:4px">
+<p style="font-size:24px;font-weight:800;letter-spacing:2px;color:var(--ink)">CATCH EARLY WORK</p>
+<p style="font-size:24px;color:var(--ink-soft)">Newer than journals, less vetted</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--accent);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://ssrn.com/index.cfm/en/mrn/" target="_blank" rel="noopener"><span style="color:var(--ink)">SSRN</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Economics, law, management</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Open access; mostly unreviewed</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--accent);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://www.nber.org/papers" target="_blank" rel="noopener"><span style="color:var(--ink)">NBER Working Papers</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">1,200+ economics papers a year</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Circulated before peer review</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--accent);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://aom.org/research/journals/proceedings" target="_blank" rel="noopener"><span style="color:var(--ink)">AOM Proceedings</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Academy of Management meeting</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Free abstracts of every paper</p>
+</div>
+<div style="background:var(--card);border-left:6px solid var(--accent);border-radius:12px;padding:12px 20px;display:flex;flex-direction:column;gap:2px">
+<h3 style="font-size:28px;font-weight:700;line-height:1.2;color:var(--ink)"><a href="https://hicssdg.ctg.albany.edu/60/Adoption%20and%20Implementation%20of%20AI%20in%20the%20Public%20Sector%20Minitrack/" target="_blank" rel="noopener"><span style="color:var(--ink)">HICSS</span></a></h3>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">Information systems conference</p>
+<p style="font-size:24px;line-height:1.3;color:var(--ink-soft)">2027 track: AI in public sector</p>
+</div>
+</div>
+</div>
+<p style="position:absolute;left:128px;bottom:64px;width:1664px;font-size:24px;color:var(--ink-soft)">Sources: providers’ own pages; Scopus vs Web of Science: CASRAI; FT50 change: Poets&amp;Quants, 8 May 2026. Checked 3 Nov 2026</p>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-find-verify" aria-label="Slide 14 of 16: Find it, then check what you found" style="background:var(--paper-2);color:var(--ink);padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Find it, then check what you found</h2>
+<p style="font-size:32px;line-height:1.4;color:var(--ink-soft)">Search tools find papers. They don’t tell you whether a paper was reviewed.</p>
+<div style="display:flex;flex-direction:row;align-items:stretch;gap:16px">
+<div style="flex:1;background:var(--card);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px">
+<p style="width:48px;height:48px;border-radius:50%;background:var(--btn);font-size:24px;font-weight:800;text-align:center;line-height:48px;color:var(--btn-text)">1</p>
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Search"/></svg>
+</div>
+<h3 style="font-size:32px;font-weight:700;line-height:1.2;color:var(--ink)">Search</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Google Scholar or OpenAlex, using the field’s own terms</p>
+</div>
+<svg class="ca" aria-hidden="true" width="64" height="24" viewBox="0 0 64 24"><path d="M0 12H62" marker-end="url(#arr)"/></svg>
+<div style="flex:1;background:var(--card);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px">
+<p style="width:48px;height:48px;border-radius:50%;background:var(--btn);font-size:24px;font-weight:800;text-align:center;line-height:48px;color:var(--btn-text)">2</p>
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Book"/></svg>
+</div>
+<h3 style="font-size:32px;font-weight:700;line-height:1.2;color:var(--ink)">Open</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Read the full text on the preprint server or the publisher’s site</p>
+</div>
+<svg class="ca" aria-hidden="true" width="64" height="24" viewBox="0 0 64 24"><path d="M0 12H62" marker-end="url(#arr)"/></svg>
+<div style="flex:1;background:var(--card);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px">
+<p style="width:48px;height:48px;border-radius:50%;background:var(--btn);font-size:24px;font-weight:800;text-align:center;line-height:48px;color:var(--btn-text)">3</p>
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Verified"/></svg>
+</div>
+<h3 style="font-size:32px;font-weight:700;line-height:1.2;color:var(--ink)">Check status</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">A Journal-ref or DOI? Is the venue a reviewed journal or conference?</p>
+</div>
+<svg class="ca" aria-hidden="true" width="64" height="24" viewBox="0 0 64 24"><path d="M0 12H62" marker-end="url(#arr)"/></svg>
+<div style="flex:1;background:var(--card);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:12px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:16px">
+<p style="width:48px;height:48px;border-radius:50%;background:var(--btn);font-size:24px;font-weight:800;text-align:center;line-height:48px;color:var(--btn-text)">4</p>
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Link"/></svg>
+</div>
+<h3 style="font-size:32px;font-weight:700;line-height:1.2;color:var(--ink)">Cite what you read</h3>
+<p style="font-size:24px;line-height:1.35;color:var(--ink-soft)">Prefer the published version; otherwise cite the preprint and its version</p>
+</div>
+</div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:20px;background:var(--tint);border-radius:16px;padding:24px 32px">
+<svg class="ic" aria-hidden="true" style="color:var(--alert);width:40px;height:40px"><use href="#i-Warning"/></svg>
+<p style="font-size:28px;line-height:1.35;color:var(--ink)">Preprints change. arXiv numbers each version (v1, v2 …), so note which one you read.</p>
+</div>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-habits" aria-label="Slide 15 of 16: Six habits for first-time readers" style="background:var(--paper-2);color:var(--ink);padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--ink)">Six habits for first-time readers</h2>
+<div style="display:grid;grid-template-columns:repeat(3, 1fr);gap:32px">
+<div style="background:var(--card);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Key"/></svg>
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Set your goal</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Skim, learn, or decide? The goal sets the depth.</p>
+</div>
+<div style="background:var(--card);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Book"/></svg>
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Read in passes</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Title, abstract, figures and conclusion first.</p>
+</div>
+<div style="background:var(--card);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Chart"/></svg>
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Unpack every figure</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Axes, units, what’s compared, take-home point.</p>
+</div>
+<div style="background:var(--card);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Search"/></svg>
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Keep a glossary</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Mark unknown terms; look them up before pass two.</p>
+</div>
+<div style="background:var(--card);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px">
+<svg class="ic" aria-hidden="true" style="color:var(--accent);width:48px;height:48px"><use href="#i-Warning"/></svg>
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Hunt for the limits</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Check Discussion, footnotes and end checklists.</p>
+</div>
+<div style="background:var(--card);border-radius:20px;padding:32px;display:flex;flex-direction:column;gap:10px">
+<svg class="ic" aria-hidden="true" style="color:var(--v3);width:48px;height:48px"><use href="#i-Chat"/></svg>
+<h3 style="font-size:36px;font-weight:700;line-height:1.2;color:var(--ink)">Explain it to someone</h3>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">If you can’t explain it simply, read it again.</p>
+</div>
+</div>
+<p style="font-size:28px;line-height:1.35;color:var(--ink-soft)">Five more habits, each with a worked example, are in the guide’s tips section.</p>
+</section>
+</div>
+<div class="frame" hidden>
+<section class="slide" id="s-summary" aria-label="Slide 16 of 16: After every paper, write three sentences" style="background:var(--panel);color:var(--panel-text);padding:128px;display:flex;flex-direction:column;gap:40px">
+<h2 style="font-size:72px;font-weight:700;line-height:1.1;color:var(--panel-text)">After every paper, write three sentences</h2>
+<p style="font-size:24px;font-weight:700;letter-spacing:3px;color:var(--panel-accent)">EXAMPLE: THE CLEO PAPER</p>
+<div style="display:flex;flex-direction:column;gap:24px">
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px">
+<p style="width:320px;font-size:32px;font-weight:700;color:var(--btn-text);background:var(--btn);border-radius:16px;padding:20px 28px">Finding</p>
+<div style="flex:1;background:var(--panel-2);border-radius:16px;padding:24px 32px"><p style="font-size:28px;font-style:italic;line-height:1.35;color:var(--panel-text)">A 3,000-line agent harness came within 1.2 points of the strongest baseline.</p></div>
+</div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px">
+<p style="width:320px;font-size:32px;font-weight:700;color:var(--btn-text);background:var(--btn);border-radius:16px;padding:20px 28px">Design</p>
+<div style="flex:1;background:var(--panel-2);border-radius:16px;padding:24px 32px"><p style="font-size:28px;font-style:italic;line-height:1.35;color:var(--panel-text)">Industry method paper; one model held fixed; 240 held-out questions.</p></div>
+</div>
+<div style="display:flex;flex-direction:row;align-items:center;gap:32px">
+<p style="width:320px;font-size:32px;font-weight:700;color:var(--btn-text);background:var(--btn);border-radius:16px;padding:20px 28px">Main weakness</p>
+<div style="flex:1;background:var(--panel-2);border-radius:16px;padding:24px 32px"><p style="font-size:28px;font-style:italic;line-height:1.35;color:var(--panel-text)">Graded by an AI judge that was spot-checked, not systematically validated.</p></div>
+</div>
+</div>
+<div style="flex:1"></div>
+<p style="font-size:28px;line-height:1.35;color:var(--panel-soft)">The full guide, checklist and test results: <a href="../"><span style="color:var(--panel-accent)">How to Read a Research Paper</span></a></p>
+</section>
+</div>
+</div>
+<div class="bar">
+<button type="button" id="prev">← Back</button><output id="pos" aria-live="polite">1 / 16</output><button type="button" id="next">Next →</button>
+<select id="jump" aria-label="Go to slide"><option value="0">1. How to Read a Research Paper</option><option value="1">2. The whole process on one page</option><option value="2">3. Read in passes, not front to back</option><option value="3">4. Where the weight sits in a paper</option><option value="4">5. Name the design before you judge it</option><option value="5">6. AI papers add four more designs</option><option value="6">7. Appraise the methods with five questions</option><option value="7">8. Turn percentages into counts</option><option value="8">9. Big numbers aren’t always big samples</option><option value="9">10. Ask who did the grading</option><option value="10">11. Preprint or peer reviewed? Check first</option><option value="11">12. Where to find research</option><option value="12">13. Where to find research for a DBA</option><option value="13">14. Find it, then check what you found</option><option value="14">15. Six habits for first-time readers</option><option value="15">16. After every paper, write three sentences</option></select>
+<button type="button" id="tnotes" aria-expanded="true" aria-controls="notes">Hide notes</button><button type="button" id="full">Full screen</button><button type="button" id="print">Print</button>
+</div>
+</div>
+<div class="below">
+<noscript><p class="hint">Moving between slides needs JavaScript. <a href="../">The written guide</a> works without it.</p></noscript>
+<div id="notes"><h2>Speaker notes</h2>
+<p>This deck introduces the written guide, How to Read a Research Paper. It is built for visual learners: every slide carries one picture, and the guide holds the detail. The six circles are the whole process; step 4, appraising the methods, is highlighted because it decides how far to trust everything else.</p>
+<p hidden>Walk the six boxes in order. Step 1 sets how deep you go. Step 2 is Keshav’s ten-minute first pass, and most papers end there. Step 3 names the design, which caps what the paper can claim. Step 4, highlighted, is where trust is decided: who or what was studied, how comparisons were made, what was measured, and, in AI papers, who or what did the grading. Step 5 reads results for size, not just significance. Step 6 checks that the conclusions fit the design and ends with a three-sentence note. Position papers, which argue rather than test, skip steps 4 and 5.</p>
+<p hidden>This is Keshav’s three-pass method. The bars are drawn to scale, which is the point: the first pass is tiny compared with the third. Pass 1 tells you what kind of paper it is and whether it’s worth more time. Pass 2 lets you explain the argument and evidence to someone else. Pass 3, re-creating the work in your head, is for papers you’ll rely on or review. Keshav estimates the third pass at about an hour for an experienced reader and four to five hours for a beginner, so a slow deep read is normal, not a sign you’re doing it wrong.</p>
+<p hidden>The bars rank sections by how much they should move your judgment, following the anatomy table in the guide. Methods is highest because it decides whether everything else can be trusted. Results and Limitations come next. The abstract is for triage only: reading the abstract is not reading the paper. Keep Results and Discussion apart in your head: Results is what the data showed, Discussion is what the authors think it means. In AI and computer science papers, the section called Method describes what was built, not how it was tested; look for Evaluation or Experimental Setup and the appendices instead.</p>
+<p hidden>This decision tree follows the three questions used by Oxford’s Centre for Evidence-Based Medicine. First: did the study set out to describe something, or to measure a relationship? Descriptive studies show what is happening, not why. Second: if it measured a relationship, did the researchers assign the exposure? If yes, it is experimental and can test cause and effect, best of all when assignment was random. If no, it is observational, and the third question, when the outcome was measured, separates cohort, cross-sectional and case-control designs. Observational studies show association, not cause. The design sets the ceiling on what a paper can claim.</p>
+<p hidden>The nine AI papers used to test the guide rarely fit the clinical design tree, so the guide adds four types. Method papers propose a technique and compare it with baselines; check that competitors got fair tuning and that the benchmark wasn’t trimmed to suit. Benchmark papers build a test; the test itself is the instrument, so ask whether it measures what it claims and whether its items leaked into training data. Audits check whether a system behaves as claimed. Position papers argue rather than test: there are no Methods or Results, so judge the reasoning. In the knowledge-centric AI paper we tested, about one in six references included the senior author, which is worth noticing when that work is cited as evidence.</p>
+<p hidden>Read each column top to bottom: the top card is the question for any study, the bottom card is how the same question looks in an AI paper. Who was studied becomes which data, and whether the full benchmark was used. How groups were compared becomes whether test data was kept apart from training; Kapoor and Narayanan found data leakage affecting at least 294 papers across 17 fields. What was measured becomes who or what did the grading, since many AI papers use another model as the judge. How it was analysed becomes whether results come from several runs with spread reported. And do the claims fit the design includes checking that results are actually shown, not just described.</p>
+<p hidden>A percentage-point gap sounds meaningful until you turn it back into things. CLEO’s small harness passed 83.8 percent of 240 held-out questions; the strongest baseline passed 85.0 percent. That 1.2-point gap is about three questions, the three highlighted squares. The authors made this arithmetic themselves and called it practical parity rather than a ranking. Do the same whenever a paper reports a gap without the denominator.</p>
+<p hidden>The political-debate paper ran about 150,000 controlled conversations, but they were all built on the 62 propositions of the Political Compass Test. Conversations about the same proposition share a lot, so they are not 150,000 independent observations. The authors handle this correctly by clustering their standard errors by proposition. When you see a huge count, ask how many genuinely independent units sit underneath it. The 2,400 figure is simple division, 150,000 over 62, and the ring of dots is a picture, not data.</p>
+<p hidden>Many AI papers use another AI model to score outputs, which makes the grader part of the measurement. The political-debate paper checked its AI judges against 100 human-labelled responses, reported a macro-F1 of 87.4 for the four-way response labels, and never let a model judge its own outputs. The CLEO paper used one AI judge that domain experts and product managers spot-checked, but the authors say they did not validate it systematically, and the harness was tuned against an AI judge’s scores during development. That doesn’t make CLEO wrong; it means its accuracy figures carry an extra uncertainty the paper doesn’t measure.</p>
+<p hidden>arXiv moderates submissions, but its own help page says moderation is not a peer-review process. So check status before you read. On the abstract page, the Comments and Journal-ref fields tell you whether a paper was accepted somewhere, only submitted, or accepted at a workshop, which is a lighter bar than a main conference track. On the listing we sampled, 13 of the first 50 papers named a venue, and three of those were workshops. Treat status as context, not a verdict: in our tests a journal paper reported no statistical uncertainty at all, while some preprints reported effect sizes and intervals.</p>
+<p hidden>Read the map left to right, from fastest to most vetted. Preprint servers post new work quickly, but nobody has peer reviewed it. arXiv covers physics, maths, computer science, statistics, quantitative biology and finance, economics, and electrical engineering; it holds over three million papers, says its material is not peer reviewed by arXiv, and became an independent nonprofit in 2026 after decades at Cornell. SocArXiv is the social-science counterpart, run at the University of Maryland on the Center for Open Science’s Open Science Framework and moderated by volunteers. SSRN, originally the Social Science Research Network, covers economics, law, business and the social sciences and has been owned by Elsevier since 2016. bioRxiv and medRxiv, run by the nonprofit openRxiv, screen life-science and health preprints but do not peer review them. In the middle, Google Scholar and OpenAlex search across everything, so they mix reviewed and unreviewed work. On the right, PubMed indexes more than 40 million biomedical citations from the US National Library of Medicine, the Directory of Open Access Journals (DOAJ) lists peer-reviewed open access journals, and your institution’s library databases give full text of subscription journals.</p>
+<p hidden>These sources for a Doctor of Business Administration (DBA) are recognized worldwide; most are reached through a university library rather than bought individually. To search the literature, Scopus, Elsevier’s abstract and citation index, generally covers more active titles; Web of Science, from Clarivate, has deep citation history and is the source of the Journal Impact Factor. For comprehensive reviews, search both plus a business database: EBSCO’s Business Source and ProQuest’s ABI/INFORM. ProQuest Dissertations and Theses Global, records from 1743 onward, shows what earlier doctoral students, including DBAs, have already done. To judge journals, business schools use the Financial Times FT50, revised in late April 2026 when the FT dropped Human Relations, the Journal of Business Ethics and Organization Studies and added Academy of Management Annals, American Sociological Review and Psychological Science, a change several deans criticized; the Chartered Association of Business Schools (ABS) Academic Journal Guide 2024; and, for information systems, the Association for Information Systems (AIS) Senior Scholars’ list of 11 journals. Public-sector journals such as Government Information Quarterly sit outside most business rankings, so track them separately. For early work, SSRN hosts working papers in economics, law and management; the National Bureau of Economic Research (NBER) circulates more than 1,200 economics working papers a year before peer review; Academy of Management Proceedings publishes free abstracts of every paper at its annual meeting; and the Hawaii International Conference on System Sciences (HICSS), a major information systems conference, has a 2027 minitrack on AI adoption in the public sector. Rankings rate the journal, not the paper: every study still gets the methods check.</p>
+<p hidden>Four quick moves for every paper you find. Search with Google Scholar or OpenAlex, using the vocabulary the field itself uses. Open the full text, on the preprint server or the publisher’s site; an abstract is not enough. Check its status: an arXiv Journal-ref field, a DOI from a publisher, or a named venue tells you whether it passed review, and for open access journals you can check whether the journal is listed in DOAJ. Then cite what you actually read: the published version if there is one, otherwise the preprint with its version number. arXiv keeps every version, labelled v1, v2 and so on, and papers can change between them.</p>
+<p hidden>These six habits come from the guide’s tips section, which draws on Carey, Steiner and Petri’s “Ten simple rules for reading a scientific paper” and Keshav’s three-pass method. Set a reading goal first, because it decides how deep to go. Read in passes. Work through every figure and table before the text around it. Keep a glossary but don’t stall on each unknown term. Look for limitations wherever they hide: in the Discussion, in footnotes, or in a reproducibility checklist at the end. And explain the paper to someone; if you can’t, that’s the signal to reread. The other five habits, such as turning percentages into counts and asking who did the grading, appear on earlier slides.</p>
+<p hidden>Close every reading with three sentences: what the paper found, how it was designed, and its main weakness. Here is the CLEO paper as an example. Its finding: a harness of about 3,000 lines came within 1.2 points of the strongest baseline. Its design: an industry method paper that held the model fixed and tested on 240 held-out questions. Its main weakness: the answers were graded by an AI judge that was spot-checked but not systematically validated. Three sentences like these, saved in a reference manager, are what you’ll actually use later. The full guide, the one-page checklist and the test results are linked at the bottom of the slide.</p>
+</div>
+<p class="hint keys">Keys: ← and → to move, N for notes, F for full screen.</p>
+<p class="hint phone">Swipe to move. Turn your phone sideways for a larger slide.</p>
+<details><summary>Abbreviations</summary><dl class="abbr"><div><dt>ABI/INFORM</dt><dd>a ProQuest business research database</dd></div><div><dt>ABS</dt><dd>Association of Business Schools</dd></div><div><dt>AI</dt><dd>artificial intelligence</dd></div><div><dt>AIS</dt><dd>Association for Information Systems</dd></div><div><dt>AOM</dt><dd>Academy of Management</dd></div><div><dt>arXiv</dt><dd>a free server for research papers posted without peer review</dd></div><div><dt>CASRAI</dt><dd>Consortia Advancing Standards in Research Administration Information</dd></div><div><dt>CC0</dt><dd>a Creative Commons notice that places work in the public domain</dd></div><div><dt>CIKM</dt><dd>Conference on Information and Knowledge Management</dd></div><div><dt>CLEO</dt><dd>the AI system described in “Optimize the Harness, Not the Model”</dd></div><div><dt>CS, cs.AI</dt><dd>computer science, and arXiv’s artificial intelligence category</dd></div><div><dt>DBA</dt><dd>Doctor of Business Administration</dd></div><div><dt>DOAJ</dt><dd>Directory of Open Access Journals</dd></div><div><dt>DOI</dt><dd>digital object identifier, a permanent link to a paper</dd></div><div><dt>FT50</dt><dd>the Financial Times list of 50 journals</dd></div><div><dt>HICSS</dt><dd>Hawaii International Conference on System Sciences</dd></div><div><dt>Macro-F1</dt><dd>an accuracy score averaged across labels, where 100 is perfect</dd></div><div><dt>NBER</dt><dd>National Bureau of Economic Research</dd></div><div><dt>NLM</dt><dd>US National Library of Medicine</dd></div><div><dt>OSF</dt><dd>Open Science Framework</dd></div><div><dt>RCT</dt><dd>randomised controlled trial</dd></div><div><dt>SSRN</dt><dd>originally the Social Science Research Network</dd></div></dl></details>
+<footer><p><a href="https://github.com/kasey6801/Infographics/blob/main/how-to-read-a-research-paper/Reading-Research-Papers-Explained.md" target="_blank" rel="noopener">How this was made</a> · Released under the <a href="https://github.com/kasey6801/Infographics/blob/main/LICENSE" target="_blank" rel="noopener">MIT License</a>.</p></footer>
+</div>
+</main>
+<script>
+(function(){
+  var r=document.documentElement,b=document.getElementById('theme-toggle');
+  function label(){var d=r.getAttribute('data-theme')==='dark';b.textContent=d?'☀️ Light':'🌙 Dark';b.setAttribute('aria-label',d?'Switch to light mode':'Switch to dark mode');}
+  label();
+  b.addEventListener('click',function(){var d=r.getAttribute('data-theme')==='dark';if(d){r.removeAttribute('data-theme');}else{r.setAttribute('data-theme','dark');}try{localStorage.setItem('theme',d?'light':'dark');}catch(e){}label();});
+})();
+(function(){
+  var $=function(i){return document.getElementById(i);},r=document.documentElement,stage=$('stage'),deck=$('deck');
+  var F=[].slice.call(document.querySelectorAll('.frame')),N=[].slice.call(document.querySelectorAll('#notes p')),cur=0;
+  function fit(){
+    var full=document.fullscreenElement===stage,w=r.clientWidth,h=window.innerHeight,phone=w<=640;
+    var k=full?Math.min(w/1920,h/1080):Math.min((w-(phone?0:36))/1920,Math.max(h-150,240)/1080);
+    r.style.setProperty('--k',k);
+  }
+  function go(i,keep){
+    i=Math.max(0,Math.min(F.length-1,i));cur=i;
+    F.forEach(function(f,j){f.hidden=j!==i;});N.forEach(function(p,j){p.hidden=j!==i;});
+    $('pos').textContent=(i+1)+' / '+F.length;$('jump').value=i;$('prev').disabled=i===0;$('next').disabled=i===F.length-1;
+    if(!keep){try{history.replaceState(null,'','#'+(i+1));}catch(e){}}
+  }
+  function fromHash(){var n=parseInt(location.hash.slice(1),10);go(n>=1&&n<=F.length?n-1:0,true);}
+  function notes(){var n=$('notes');n.hidden=!n.hidden;$('tnotes').textContent=n.hidden?'Show notes':'Hide notes';$('tnotes').setAttribute('aria-expanded',String(!n.hidden));}
+  function full(){if(document.fullscreenElement){document.exitFullscreen();}else if(stage.requestFullscreen){var p=stage.requestFullscreen();if(p&&p.catch){p.catch(function(){});}}}
+  $('prev').addEventListener('click',function(){go(cur-1);});$('next').addEventListener('click',function(){go(cur+1);});
+  $('jump').addEventListener('change',function(){go(+this.value);});$('tnotes').addEventListener('click',notes);$('full').addEventListener('click',full);
+  $('print').addEventListener('click',function(){window.print();});
+  if(!document.fullscreenEnabled){$('full').hidden=true;}
+  document.addEventListener('keydown',function(e){
+    if(e.ctrlKey||e.metaKey||e.altKey||/^(SELECT|INPUT|TEXTAREA)$/.test(e.target.tagName)){return;}
+    var k=e.key,onBtn=/^(BUTTON|A|SUMMARY)$/.test(e.target.tagName);
+    if(k==='ArrowRight'||k==='PageDown'||(k===' '&&!onBtn&&document.fullscreenElement)){go(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){go(cur-1);}
+    else if(k==='Home'){go(0);}else if(k==='End'){go(F.length-1);}
+    else if(k==='n'||k==='N'){notes();}else if(k==='f'||k==='F'){full();}else{return;}
+    e.preventDefault();
+  });
+  var x0=null,y0=0;
+  deck.addEventListener('touchstart',function(e){if(e.touches.length===1){x0=e.touches[0].clientX;y0=e.touches[0].clientY;}else{x0=null;}},{passive:true});
+  deck.addEventListener('touchend',function(e){if(x0===null){return;}var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>45&&Math.abs(dx)>1.5*Math.abs(dy)){go(cur+(dx<0?1:-1));}},{passive:true});
+  /* print in light colors, then restore the reader's theme */
+  var was=null;window.addEventListener('beforeprint',function(){was=r.getAttribute('data-theme');r.removeAttribute('data-theme');});
+  window.addEventListener('afterprint',function(){if(was){r.setAttribute('data-theme',was);}});
+  window.addEventListener('resize',fit);document.addEventListener('fullscreenchange',fit);window.addEventListener('hashchange',fromHash);
+  fit();fromHash();
+})();
+</script>
+</body>
+</html>
