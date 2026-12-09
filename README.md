@@ -19,6 +19,7 @@ its own.
 - `CAD-NATO-Defense-Spending/` — *Canadian NATO Defense Spending* — review of Canada's 2025-2026 military procurement through NATO obligations (folder: `index.html` + explainer `.md`)
 - `CC_games_and_education/Chess_tutor/` · *Chess Tutor*: playable chess game with its own JavaScript engine, tutor arrows, and a post-game accuracy report (folder: `index.html` + explainer `.md`)
 - `CC_games_and_education/Slam_school/` · *Slam School*: Caribbean dominoes with lessons, puzzles, and matches against the computer (folder: `index.html` + explainer `.md`)
+- `CC_games_and_education/Riichi_school/` · *Riichi School*: Japanese mahjong with lessons, puzzles, a table against the computer, and a hand lab (folder: `index.html` + explainer `.md`)
 - `pdu-claims-with-claude/` — *PDU Claim Evaluation* — install &amp; use the pdu-claim-info Claude skill that turns learning content into PMI PDU claim analyses (folder: `index.html` + explainer `.md`)
 - `how-to-read-a-research-paper/` · *How to Read a Research Paper*: a six-step guide with a checklist, plus a 16-slide presentation (folder: `index.html`, `presentation/index.html` + explainer `.md`)
 - `how-this-landing-page-was-made.html` — *How this landing page was made* (a generic GitHub Pages walkthrough; no companion `.md`)
@@ -37,6 +38,7 @@ built. These files lay out the step-by-step process used to create the guide, pl
 - `CAD-NATO-Defense-Spending/CONTEXT_AND_REBUILD_GUIDE.md` — accompanies `CAD-NATO-Defense-Spending/index.html`
 - `CC_games_and_education/Chess_tutor/Chess-Tutor-Explained.md`: accompanies `CC_games_and_education/Chess_tutor/index.html`
 - `CC_games_and_education/Slam_school/Slam-School-Explained.md`: accompanies `CC_games_and_education/Slam_school/index.html`
+- `CC_games_and_education/Riichi_school/Riichi-School-Explained.md`: accompanies `CC_games_and_education/Riichi_school/index.html`
 - `pdu-claims-with-claude/PDU-Claims-With-Claude-Explained.md` — accompanies `pdu-claims-with-claude/index.html`
 - `how-to-read-a-research-paper/Reading-Research-Papers-Explained.md`: accompanies `how-to-read-a-research-paper/index.html` and its presentation
 
