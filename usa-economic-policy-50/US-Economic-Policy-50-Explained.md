@@ -114,8 +114,9 @@ product, and Q3 2026 is the third quarter of 2026.
 Figure 4 also uses tables and pages from outside FRED. A script downloaded them on 12 December 2026,
 together with fresh copies of GDPC1, FYFSGDA188S and USREC. A second download into a separate folder
 on the same day was identical, file for file. The script reads each rate from its document and
-checks 40 passages. It stops if one passage is missing. Figure 3 uses the same rates on long-term
-capital gains as Figure 4, and its rates on short-term capital gains come from the documents below.
+checks 47 passages. It stops if one passage is missing. Figure 3 uses the same rates on long-term
+capital gains as Figure 4. Its rates on short-term capital gains, and the text on the rates that
+most people pay, come from the documents below.
 
 | Measure | Document | Agency | Years used |
 |---|---|---|---|
@@ -128,6 +129,8 @@ capital gains as Figure 4, and its rates on short-term capital gains come from t
 | Top rate on long-term capital gains, and the Treasury effective rate (check) | Taxes paid on capital gains, 1954 to 2014, and its notes | Treasury Office of Tax Analysis | 1991 to 2014 (rates), 1976 to 2014 (check) |
 | Net investment income tax of 3.8% | Net investment income tax page; CRS report IF13231 (May 2026) | IRS, CRS | 2013 to 2026 |
 | Short-term gains taxed as ordinary income, and the one-year holding period | Topic 409; CRS reports R47113 (2022) and 96-769 (2017) | IRS, CRS | 1976 to 2026 (Figure 3) |
+| Rates that most people pay on long-term gains, and the income limits for each rate | Topic 409; net investment income tax page | IRS | 2025 (Figure 3 text) |
+| The 2012 law that made the rates of 15% and lower permanent, except for very high incomes | CRS reports R47113 (2022) and 96-769 (2017) | CRS | 2013 to 2026 (Figure 3 text) |
 | Medicare tax rates | Tax rate history (archived copy, 25 February 2025); Topic 751; Questions and answers for the Additional Medicare Tax | SSA, IRS | 1976 to 2026 |
 | Medicare wage limit | Contribution and benefit base (archived copy, 25 February 2025) | SSA | 1976 to 1993 |
 | Yearly real GDP growth (check) | FRED series A191RL1A225NBEA | BEA | 1976 to 2025 |
@@ -202,6 +205,11 @@ For Figure 4:
   were all 35%.
 - CRS updated report RL34498 on 10 December 2026, with a new title that runs to 2027. Its passage
   on the seven tax rates since 2018 did not change. The source list now names that edition.
+- IRS Topic 409 gives the income limits for one tax year. On 12 December 2026, it gave the limits
+  for 2025, so the text gives the 2025 limits. The build reads each limit from the page and checks
+  that the 15% band starts where the 0% band ends.
+- The American Taxpayer Relief Act has 2012 in its name. The notes to the Treasury table give 2013
+  as the first year of the 20% rate.
 
 ## Method
 
@@ -252,7 +260,11 @@ For Figure 4:
   cause. The two capital gains lines were added on 12 December 2026. The build first redrew the
   income and corporate lines from the Figure 3 data table and checked that they match the page
   exactly. The new lines thus use the same scale. The short-term line follows the income line to
-  2012, and the build draws it over the income line, so both stay visible.
+  2012, and the build draws it over the income line, so both stay visible. The text after the
+  figure gives the rates that most people pay on long-term gains, with the 2025 income limits for
+  each rate, from IRS Topic 409 and the IRS page on the net investment income tax. It also compares
+  the long-term rate with the corporate rate. Before it writes that sentence, the build checks the
+  comparison in every year, with both parts of a split year.
 - **Figure 4.** Three panels on one time scale, with the same year positions as Figure 3. No panel
   has two y-axes.
   - Panel A gives two top federal tax rates as step lines. The rate on wages is the top income tax
@@ -341,10 +353,10 @@ A script checks the report text. It leaves out charts, tables, data tables and t
 
 | Measure | Result |
 |---|---|
-| Sentences checked | 461 |
+| Sentences checked | 472 |
 | Sentences over 25 words | 0 |
 | Probable passive voice | 0 |
-| Average sentence length | 11.7 words |
+| Average sentence length | 11.8 words |
 | Paragraphs over six sentences | 0 |
 
 The script does not treat the periods in initials, such as G. H. W. Bush, as the ends of sentences.
@@ -352,8 +364,8 @@ It also lists causal words such as "caused" and "because" for a manual check. Se
 use them, and each was read again by hand. Four of them use "due" or "since" for money owed or for
 a time, not for a cause.
 
-The 67 sentences added on 12 December 2026, for Figure 4 and for the capital gains rates in Figure
-3, average 14.3 words. The checker counts the text in captions and callouts for these new sentences.
+The 79 sentences added on 12 December 2026, for Figure 4 and for the capital gains rates in Figure
+3, average 14.5 words. The checker counts the text in captions and callouts for these new sentences.
 None is over 25 words, and none uses a causal word. A broader passive-voice test also looks for
 "not" and irregular verbs. It finds no passive voice in the new sentences. On the whole page, it
 finds four older sentences: "jobs that were lost" (twice), "were read as abstracts" and "are not
@@ -366,10 +378,10 @@ STE. They are not a certified ASD-STE100 review.
 
 | Check | Result |
 |---|---|
-| Numbers | On 9 December 2026, after the first revision, the scripts ran again in a separate folder with freshly downloaded data. The new page was identical to the current page, byte for byte. On 12 December 2026, the scripts for Figure 4 and for the Figure 3 capital gains line did the same, with the same result. |
+| Numbers | On 9 December 2026, after the first revision, the scripts ran again in a separate folder with freshly downloaded data. The new page was identical to the current page, byte for byte. On 12 December 2026, the scripts for Figure 4 and for the Figure 3 capital gains lines did the same after each change that day, with the same result. |
 | Agency data | Jobs, the deficit and the debt match the agencies' own data services (see Data). |
-| Figure 4 data | OMB Table 2.1 dollars divided by GDP for each fiscal year (OMB Table 1.2) agree with the Table 2.3 shares to within 0.05 points, and the Table 2.1 parts add up to the total. The budget balance matches the Figure 3 data table in all 51 years, and the recession bands match Figure 3. Growth matches the BEA yearly rate to within 0.1 point. The Treasury effective rate on gains is equal to or higher than the statutory rate in every year. The Figure 3 income rates match IRS Table 23 and CRS report RL34498 in every year, so the short-term rate starts from the same values. |
-| Cited findings | Each finding was matched to the passage read in its source. For Figures 3 and 4, the build checks 40 passages in the source documents. |
+| Figure 4 data | OMB Table 2.1 dollars divided by GDP for each fiscal year (OMB Table 1.2) agree with the Table 2.3 shares to within 0.05 points, and the Table 2.1 parts add up to the total. The budget balance matches the Figure 3 data table in all 51 years, and the recession bands match Figure 3. Growth matches the BEA yearly rate to within 0.1 point. The Treasury effective rate on gains is equal to or higher than the statutory rate in every year. The Figure 3 income rates match IRS Table 23 and CRS report RL34498 in every year, so the short-term rate starts from the same values. The long-term rate is lower than the corporate rate in every year to 2017, and higher from 2018, as the text says. |
+| Cited findings | Each finding was matched to the passage read in its source. For Figures 3 and 4, the build checks 47 passages in the source documents. |
 | Balance | The same dates, measures and tests for both parties. A scan for causal words, each checked by hand. |
 | Links | Every source and data link opens. Publisher and FRED sites block fast automated checks, so the links were tested again one at a time. On 12 December 2026, a script opened all 114 external links one at a time: 96 opened at once, and two UNT archive pages opened on a second try. The 16 digital object identifier (DOI) links return "forbidden" (403) from the publishers to automated checks. The doi.org handle service confirms that each DOI is registered and leads to its journal page. Every link inside the page leads to a target on the page. |
 | Chart colors | A palette checker tested the three chart colors on the chart background in both modes: lightness, color strength, separation for common types of color blindness, separation for normal vision, and contrast. Every pair passes in both modes. The bar color of Figures 3 and 4 has a contrast of 3.0 to 1 on the chart background in both modes, and the checker finds it well apart from each line color, for normal vision and for common types of color blindness. |
@@ -413,13 +425,14 @@ December 2026, these changes followed review of that version:
 | Wealth | The net worth shares of the wealthiest 1% and the bottom 50% in each period box, Figure 8 (now Figure 9) by presidency, and a headline number and a finding in the Summary. |
 
 On 12 December 2026, a second revision added a figure on taxes on labor income and capital income,
-and the rates on short-term and long-term capital gains in Figure 3:
+the rates on short-term and long-term capital gains in Figure 3, and text on the rates that most
+people pay:
 
 | Change | What it added |
 |---|---|
 | Figure 4 | Taxes on labor income and capital income, the budget balance and real GDP growth, in three panels on one time scale, after Figure 3 in The 50-year record. The old Figures 4 to 8 became Figures 5 to 9, and every reference to them changed. |
-| Figure 3 | The top rates on short-term capital gains (a gold dash-dot line) and on long-term capital gains (a gold dotted line, the same series as Figure 4), with columns in the data table, values in the crosshair, and a paragraph on each rate. The budget bars changed from gold to gray violet, because gold is now a line. The caption became two paragraphs. |
-| Text | A section, "Taxes on capital income and labor income", with one paragraph on timing only, and a callout on the limits of the figure. |
+| Figure 3 | The top rates on short-term capital gains (a gold dash-dot line) and on long-term capital gains (a gold dotted line, the same series as Figure 4), with columns in the data table, values in the crosshair, and a paragraph on each rate. The budget bars changed from gold to gray violet, because gold is now a line. The caption became two paragraphs, and it states that most people pay lower rates, such as 15% or less on long-term gains. |
+| Text | A section, "Taxes on capital income and labor income", with one paragraph on timing only, and a callout on the limits of the figure. After Figure 3, two paragraphs on the rates that most people pay on long-term gains, with the 2025 income limits for each rate, and a sentence that compares the long-term rate with the corporate rate. |
 | Financial terms | Labor income, capital income, payroll tax and capital gains tax, each with a government source. The capital gains tax term defines short-term and long-term gains. The section now has 36 terms. |
 | Sources | Seven new sources: OMB Historical Tables 2.1 and 2.3, the Treasury table of taxes paid on capital gains, the archived SSA tax rate pages, and four CRS reports. The IRS Table 23 entry, the BEA glossary entry and the IRS entry gained links. The CRS report on tax brackets now names its December 2026 edition. The list now has 69 sources. |
 | Limits | A limit on taxes on labor and capital, and the retrieval date of the Figure 4 data and the Figure 3 capital gains rates. |
@@ -447,6 +460,8 @@ and the rates on short-term and long-term capital gains in Figure 3:
   of 1969 to 1978, limits on deductions and special rates, such as the rates on collectibles.
 - The holding period that separates short-term and long-term gains was not one year in every year.
   Figure 3 gives the top rate for each type of gain, not the holding period.
+- The income limits for the rates on long-term gains are for 2025, the latest year on IRS Topic 409
+  on 12 December 2026. The limits for other years can differ.
 - The payroll tax line in Figure 4 also includes unemployment taxes, railroad retirement taxes and
   contributions to federal employee retirement, because the OMB tables group them together.
 - The build scripts ran in a temporary folder and are not in this repository. The prompt below
@@ -516,6 +531,9 @@ DATA
 - Top rate on short-term capital gains (Figure 3 only): the top income tax rate, plus the 3.8% net
   investment income tax from 2013. IRS Topic 409 and CRS report R47113 state that short-term gains
   are taxed as ordinary income.
+- Rates that most people pay on long-term gains: read the income limits for the 0%, 15% and 20%
+  rates for the latest tax year from IRS Topic 409, and the limits for the net investment income
+  tax from the IRS page on that tax. Check each passage in the build.
 
 SECTIONS
 1. Summary: five headline numbers and about seven findings. Include the net worth share of the
@@ -525,7 +543,9 @@ SECTIONS
 3. The 50-year record: real output per person with recession bands; inflation and unemployment; a
    table of growth and unemployment by period; a figure with two panels on one time scale, the top
    income and corporate tax rates and the top rates on short-term and long-term capital gains (step
-   lines) above the budget balance as a share of GDP (bars).
+   lines) above the budget balance as a share of GDP (bars). After that figure, state that most
+   people pay 15% or less on long-term gains, give the income limits for each rate, and compare the
+   long-term rate with the corporate rate.
    Then a figure on taxes on capital income and labor income, with three panels on one time scale:
    (A) the top federal tax rates on wages and on long-term capital gains (step lines); (B) payroll,
    corporate income and individual income tax receipts as a share of GDP (lines labeled labor,
