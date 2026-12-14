@@ -4,7 +4,7 @@
 
 ## What this is
 
-A single-page overview of the [Claude Code: Project Process Guide v1.2](https://github.com/kasey6801/learn-by-building/blob/main/ClaudeCode-Getting-Started/ClaudeCode-Getting-Started_v1.2.md), written for project managers who are new to using code as a working tool. It lives at `claude-code-for-project-managers/index.html` in the Infographics collection.
+A single-page overview of the [Claude Code: Project Process Guide v1.3](https://github.com/kasey6801/learn-by-building/blob/main/ClaudeCode-Getting-Started/ClaudeCode-Getting-Started_v1.3.md), written for project managers who are new to using code as a working tool. It lives at `claude-code-for-project-managers/index.html` in the Infographics collection.
 
 ## The angle
 
@@ -33,5 +33,5 @@ The Step 0 design-first phase is framed as planning before execution with five g
 
 ## Sources
 
-- Kasey6801. (2026). *Claude Code: Project process guide v1.2*. GitHub. https://github.com/kasey6801/learn-by-building/blob/main/ClaudeCode-Getting-Started/ClaudeCode-Getting-Started_v1.2.md
+- Kasey6801. (2026). *Claude Code: Project process guide v1.3*. GitHub. https://github.com/kasey6801/learn-by-building/blob/main/ClaudeCode-Getting-Started/ClaudeCode-Getting-Started_v1.3.md
 - Rensin, D. (2026). *Elephants, goldfish, and the new golden age of software engineering*. Medium. https://drensin.medium.com/elephants-goldfish-and-the-new-golden-age-of-software-engineering-c33641a48874
