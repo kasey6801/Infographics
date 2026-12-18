@@ -23,6 +23,7 @@ its own.
 - `pdu-claims-with-claude/` — *PDU Claim Evaluation* — install &amp; use the pdu-claim-info Claude skill that turns learning content into PMI PDU claim analyses (folder: `index.html` + explainer `.md`)
 - `how-to-read-a-research-paper/` · *How to Read a Research Paper*: a six-step guide with a checklist, plus a 16-slide presentation (folder: `index.html`, `presentation/index.html` + explainer `.md`)
 - `usa-economic-policy-50/` · *Fifty Years of U.S. Economic Policy*: growth, jobs, prices, tax rates, deficits and wealth under each president from 1976 to 2026, with peer-reviewed research on cause (folder: `index.html` + explainer `.md`)
+- `Post-quantum-cryptography-overview/` · *Post-Quantum Cryptography Overview*: an overview for executives of quantum computing, the threat to today's encryption, the new NIST standards and the US, Canadian and UK migration deadlines, fact-checked against government sources (folder: `index.html` + explainer `.md`)
 - `how-this-landing-page-was-made.html` — *How this landing page was made* (a generic GitHub Pages walkthrough; no companion `.md`)
 - `about.html` — about the collection and its design principle
 
@@ -43,6 +44,7 @@ built. These files lay out the step-by-step process used to create the guide, pl
 - `pdu-claims-with-claude/PDU-Claims-With-Claude-Explained.md` — accompanies `pdu-claims-with-claude/index.html`
 - `how-to-read-a-research-paper/Reading-Research-Papers-Explained.md`: accompanies `how-to-read-a-research-paper/index.html` and its presentation
 - `usa-economic-policy-50/US-Economic-Policy-50-Explained.md`: accompanies `usa-economic-policy-50/index.html`
+- `Post-quantum-cryptography-overview/How this was made.md`: accompanies `Post-quantum-cryptography-overview/index.html`
 
 On the landing page, each guide's card links to its explained file via the
 "How this was made (.md) →" link (which opens GitHub's rendered view).
